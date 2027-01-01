@@ -190,7 +190,8 @@ async function check(browser) {
   try {
     build(path.join(root,'examples/story.json'),'rain');
     fixture();
-    b=await chromium.launch(launch);
+    // Use a consistent rasterizer for pixel comparisons across redraws.
+    b=await chromium.launch({...launch,args:['--disable-gpu-rasterization']});
     console.log('Chromium',b.version());
     await check(b);
   } finally {
