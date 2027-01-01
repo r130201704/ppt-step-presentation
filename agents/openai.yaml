@@ -1,0 +1,4 @@
+interface:
+  display_name: "动画 HTML PPT 与自动放映"
+  short_description: "把主题和讲稿编排成离线动画，生成逐步讲解和自动放映两个 HTML 版本"
+  default_prompt: "请用 $ppt-step-presentation 根据我的材料设计分镜，先讲概念再展示案例，生成动画式 HTML PPT 和自动放映版。实际验证两份离线文件的动画、字幕和操作。"
