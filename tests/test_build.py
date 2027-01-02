@@ -50,6 +50,45 @@ class BuildTest(unittest.TestCase):
         self.source.write_text(json.dumps(self.story, ensure_ascii=False), encoding="utf-8")
         return builder.build(self.source, self.out, **kwargs)
 
+    def test_theme_default_and_valid_story_values(self):
+        for theme in (None, *builder.THEMES):
+            if theme:
+                self.story["theme"] = theme
+            for path in self.build(force=True):
+                data = json.loads(payload(path))
+                self.assertEqual(data["theme"], theme or "stage")
+
+    def test_invalid_theme_is_rejected_before_writing(self):
+        for invalid in ("", None, [], {}, False, "Stage", "custom"):
+            self.story["theme"] = invalid
+            with self.assertRaisesRegex(ValueError, "theme"):
+                self.build()
+        self.assertFalse(self.out.exists())
+
+    def test_cli_theme_override_preserves_source(self):
+        self.story["theme"] = "paper"
+        self.source.write_text(json.dumps(self.story), encoding="utf-8")
+        cmd = [sys.executable, "-X", "utf8", str(SCRIPT), str(self.source),
+               "--out", str(self.out), "--theme"]
+        subprocess.run(cmd + ["blueprint"], capture_output=True, check=True)
+        for mode in builder.MODES:
+            data = json.loads(payload(self.out / f"deck.{mode}.html"))
+            self.assertEqual(data["theme"], "blueprint")
+        self.assertEqual(json.loads(self.source.read_text(encoding="utf-8")), self.story)
+        self.assertNotEqual(subprocess.run(cmd + ["invalid"], capture_output=True).returncode, 0)
+
+    def test_template_sources_rebuild_in_each_theme(self):
+        for name in ("story", "cat", "coffee"):
+            source = EXAMPLE.with_name(name + ".json")
+            for theme in builder.THEMES:
+                pair = builder.build(source, self.out, name, force=True, theme=theme)
+                self.assertEqual(len(pair), 2)
+                for path in pair:
+                    data = json.loads(payload(path))
+                    self.assertEqual(data["theme"], theme)
+                    self.assertGreaterEqual(len(data["pages"]), 2)
+                    self.assertEqual(len(data["translations"]), 9)
+
     def test_cli_pair_and_force(self):
         self.source.write_text(json.dumps(self.story), encoding="utf-8")
         cmd = [sys.executable, "-X", "utf8", str(SCRIPT), "examples/story.json",
