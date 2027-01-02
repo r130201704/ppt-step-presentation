@@ -41,8 +41,116 @@ function fixture() {
   fs.writeFileSync(file,JSON.stringify({title:'Test', pages}));
   build(file,'fixture');
 }
+// Exercise actual standalone files with no network and no translation service.
+async function checkLanguages(browser) {
+  const story=JSON.parse(fs.readFileSync(path.join(root,'examples/story.json'),'utf8'));
+  const codes=[story.locale,...Object.keys(story.translations)];
+  assert.equal(codes.length,10);
+  const context=await browser.newContext({offline:true,locale:'de-DE',viewport:{width:1280,height:720}});
+  const p=await context.newPage();
+  p.setDefaultTimeout(8000);
+  p.on('pageerror',e=>errors.push(e.message));
+  p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,140))});
+  p.on('request',r=>{if(!/^(file|data|blob):/.test(r.url())) errors.push('Network request')});
+  const url=mode=>pathToFileURL(path.join(tmp,mode,'only.html')).href;
+  const step=async()=>p.evaluate(()=>[document.querySelector('#app').dataset.page,
+    document.querySelector('#app').dataset.step,document.querySelector('#seek').value]);
+  const language=()=>p.locator('html').getAttribute('lang');
+  for(const mode of ['rain.ppt','rain.film']){
+    await p.goto(url(mode));
+    assert.equal(await language(),'de');
+    await p.emulateMedia({reducedMotion:'reduce'});
+    const counter=await p.evaluate(async codes=>{
+      const $=id=>document.getElementById(id);
+      const data=JSON.parse($('story').textContent);
+      const check=(v,key)=>{if(!v)throw Error(key+' @ '+document.documentElement.lang+' '+$('app').dataset.page+'/'+$('app').dataset.step)};
+      const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+      const opts=Array.from($('language').options,o=>o.value);
+      check(codes.length===opts.length&&codes.every(code=>opts.includes(code)),'picker');
+      const controlNames=new Set();
+      let n=0;
+      for(const code of codes){
+        $('language').value=code;
+        $('language').dispatchEvent(new Event('change'));
+        check(document.documentElement.lang===code&&$('source').hidden,'content locale');
+        const dict=data.translations[code];
+        const tr=s=>dict?dict[s]:s;
+        controlNames.add($('language').getAttribute('aria-label')+' '+$('next').textContent);
+        check($('name').textContent===tr(data.title)&&$('subtitle').textContent===tr(data.subtitle),'deck');
+        let t=0;
+        for(const [a,pg] of data.pages.entries()){
+          for(const [b,s] of pg.steps.entries()){
+            if($('app').dataset.mode==='ppt'){
+              if(!b){$('page').value=String(a);$('page').dispatchEvent(new Event('change'))}
+              else $('next').click();
+            }else{
+              $('seek').value=t+s.seconds-.01;
+              $('seek').dispatchEvent(new Event('input'));
+            }
+            t+=s.seconds;
+            await frame();
+            check($('title').textContent===tr(pg.title)&&$('chapter').textContent===tr(pg.chapter),'page');
+            check($('caption').textContent===tr(s.caption),'caption');
+            check($('notes-body').textContent===tr(s.notes),'notes');
+            check($('steps').querySelector('[aria-current]').textContent.endsWith(tr(s.label)),'label');
+            const media=pg.layers.filter(l=>l.from<=b+1&&l.to>=b+1);
+            for(const l of media)check($('drawing').getAttribute('aria-label').includes(tr(l.alt)),'alt');
+            const expected=media.flatMap(l=>Array.from(new DOMParser().parseFromString(
+              '<svg xmlns="http://www.w3.org/2000/svg">'+l.svg+'</svg>','image/svg+xml').querySelectorAll('text'),e=>tr(e.textContent)));
+            const visible=Array.from($('drawing').querySelectorAll('text')).filter(e=>e.getBoundingClientRect().width>0);
+            check(JSON.stringify(visible.map(e=>e.textContent))===JSON.stringify(expected),'SVG labels');
+            const area=$('drawing').getBoundingClientRect();
+            for(const node of visible){
+              const r=node.getBoundingClientRect();
+              check(r.left>=area.left-1&&r.right<=area.right+1&&r.top>=area.top-1&&r.bottom<=area.bottom+1,'outside drawing');
+              check(node.getComputedTextLength()<=Number(node.dataset.fit)+1,'label overflow');
+            }
+            n++;
+          }
+        }
+        dispatchEvent(new Event('beforeprint'));
+        check($('print').querySelector('h2').textContent.includes(tr(data.pages[0].title)),'print');
+        dispatchEvent(new Event('afterprint'));
+      }
+      check(controlNames.size===codes.length,'player translations');
+      return n;
+    },codes);
+    assert.equal(counter,100);
+    console.log('PASS',mode,'10 languages x 10 steps, controls, subtitles, text in diagrams, notes and print');
+    await p.reload();
+    assert.equal(await language(),codes.at(-1));
+    // Both copies may share the preference when opened under the same origin.
+    await p.selectOption('#language','de');
+    await p.emulateMedia({reducedMotion:'no-preference'});
+  }
+  await p.goto(url('rain.film')+'?lang=zh-Hant#film-2-2');
+  assert.equal(await language(),'zh-TW');
+  await p.locator('#seek').evaluate(el=>{el.value=36.5;el.dispatchEvent(new Event('input'))});
+  const paused=await step();
+  await p.click('#full');await p.waitForFunction(()=>!!document.fullscreenElement);
+  await p.selectOption('#language','ja');
+  assert.deepEqual(await step(),paused);
+  assert(await p.evaluate(()=>!!document.fullscreenElement));
+  await p.click('#full');await p.waitForFunction(()=>!document.fullscreenElement);
+  await p.click('#play');await p.waitForFunction(()=>+document.querySelector('#seek').value>36.65);
+  const before=+(await step())[2];
+  await p.selectOption('#language','es');
+  assert.equal(await p.getAttribute('#app','data-running'),'film');
+  await p.waitForFunction(t=>+document.querySelector('#seek').value>t,before);
+  await p.click('#play');
+  assert.equal(await language(),'es');
+  await p.goto(url('fixture.ppt')+'?lang=pt-PT');
+  assert.equal(await language(),'pt-BR');
+  assert(await p.isVisible('#source'));
+  assert.equal(await p.textContent('#caption'),'Start');
+  assert.deepEqual(errors,[]);
+  await context.close();
+  console.log('PASS language preferences, URL override, fullscreen, playback continuity and original text fallback');
+}
+
+
 async function check(browser) {
-  const context = await browser.newContext({offline:true,viewport:{width:1280,height:720}});
+  const context = await browser.newContext({offline:true,locale:'zh-CN',viewport:{width:1280,height:720}});
   const p = await context.newPage();
   p.setDefaultTimeout(5500);
   p.on('pageerror',e=>errors.push(e.message));
@@ -194,6 +302,7 @@ async function check(browser) {
     b=await chromium.launch({...launch,args:['--disable-gpu-rasterization']});
     console.log('Chromium',b.version());
     await check(b);
+    await checkLanguages(b);
   } finally {
     if(b)await b.close();
     fs.rmSync(tmp,{recursive:true,force:true});

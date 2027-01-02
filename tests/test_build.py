@@ -97,6 +97,8 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(payload(ppt), raw)
         story = json.loads(raw)
         self.assertEqual(story["title"], self.story["title"])
+        # Old storyboards omit both language fields and still build the same pair.
+        self.assertEqual((story["locale"], story["translations"]), ("zh-CN", {}))
         page = story["pages"][0]
         self.assertEqual((story["subtitle"], page["chapter"]), ("", ""))
         self.assertEqual(page["steps"][0], dict(self.step, seconds=6, notes=""))
@@ -105,6 +107,90 @@ class BuildTest(unittest.TestCase):
                          [1, 0, 0, 1280, 480, "fade", 0, 0.7])
         self.assertEqual(layer["motion"]["delay"], 0)
         self.assertEqual(layer["motion"]["scale"], 1)
+
+    def test_cli_strings(self):
+        self.story.update(subtitle=" 副标题 ", translations={"en": {"旧标题": "Old title"}})
+        self.page["chapter"] = "章节"
+        self.step["notes"] = "讲稿"
+        self.layer["svg"] = (
+            '<text x="8" data-fit="210"> A &amp; B <tspan dy="5"> 标签 </tspan>尾文</text>'
+            '<text>标签</text><text>  </text>'
+        )
+        (self.source.parent / "pixel.png").write_bytes(base64.b64decode(PNG))
+        self.page["layers"].append({"from": 1, "alt": "图片", "src": "pixel.png"})
+        self.source.write_text(json.dumps(self.story, ensure_ascii=False), encoding="utf-8-sig")
+        before = self.source.read_bytes()
+        result = subprocess.run(
+            [sys.executable, "-X", "utf8", str(SCRIPT), "examples/story.json", "--strings"],
+            cwd=self.root, capture_output=True, encoding="utf-8",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        expected = ["中文 demo", "副标题", "一", "章节", "Start", "第一步", "讲稿",
+                    "圆", "A & B", "标签", "尾文", "图片"]
+        table = json.loads(result.stdout, object_pairs_hook=builder.unique_keys)
+        self.assertEqual(list(table), expected)
+        self.assertEqual(table, dict.fromkeys(expected, ""))
+        self.assertEqual(self.source.read_bytes(), before)
+        self.assertFalse(self.out.exists())
+
+    def test_translations_round_trip_and_script_escaping(self):
+        self.story.update(locale="en", title="Rain")
+        self.page["title"] = "Street"
+        self.step["caption"] = "First step"
+        self.layer.update(alt="Sign", svg='<text data-fit="140">Water</text>')
+        unsafe = '</script><img onerror=alert(1)>&\u2028\u2029@@MODE@@@@STORY@@'
+        self.story["translations"] = {
+            "zh-CN": {"Rain": "雨", "Street": "街道", "Start": "开始", "First step": "第一步",
+                      "Sign": "标志", "Water": unsafe},
+            "pt-BR": {"Rain": "Chuva", "Street": "Rua", "Start": "Início", "First step": "Primeiro passo",
+                      "Sign": "Placa", "Water": "Água"},
+        }
+        ppt, film = self.build()
+        raw = payload(ppt)
+        self.assertEqual(raw, payload(film))
+        self.assertFalse(set("<>&\u2028\u2029").intersection(raw))
+        story = json.loads(raw)
+        self.assertEqual(story["locale"], "en")
+        self.assertEqual(story["translations"], self.story["translations"])
+        page = story["pages"][0]
+        self.assertEqual(page["layers"][0]["svg"], self.layer["svg"])
+        self.assertEqual(page["steps"][0]["caption"], "First step")
+
+    def test_invalid_translations(self):
+        self.layer["svg"] = "<text>半径</text>"
+        valid = {"中文 demo": "Demo", "一": "One", "Start": "Start", "第一步": "First step",
+                 "圆": "Circle", "半径": "Radius"}
+        for patch, error in [
+            ({"locale": "unknown"}, "locale"),
+            ({"translations": []}, "translations"),
+            ({"translations": {"unknown": valid}}, r"translations\.unknown"),
+            ({"locale": "en", "translations": {"en": valid}}, r"translations\.en"),
+            ({"translations": {"en": []}}, r"translations\.en"),
+            ({"translations": {"en": {k: v for k, v in valid.items() if k != "半径"}}}, "缺少.*半径"),
+            ({"translations": {"en": dict(valid, stale="Old")}}, "多出.*stale"),
+        ]:
+            with self.subTest(patch=patch), mock.patch.dict(self.story, patch):
+                with self.assertRaisesRegex(ValueError, error):
+                    self.build()
+        for bad in ("", " \t", None, 3, False, ["Radius"], {}):
+            self.story["translations"] = {"en": valid, "de": {**valid, "半径": bad}}
+            with self.subTest(value=bad), self.assertRaisesRegex(ValueError, r"translations\.de.*半径"):
+                self.build()
+        self.assertFalse(self.out.exists())
+
+    def test_svg_data_fit(self):
+        self.layer["svg"] = '<text data-fit="1">A</text><text data-fit="1280">B</text>'
+        for path in self.build():
+            svg = json.loads(payload(path))["pages"][0]["layers"][0]["svg"]
+            self.assertEqual(svg, self.layer["svg"])
+        for value in ("", "0", "-1", "01", "1.5", "1e2", " 10", "20px", "1281", "10000"):
+            with self.subTest(width=value), self.assertRaisesRegex(ValueError, "data-fit"):
+                self.layer["svg"] = f'<text data-fit="{value}">A</text>'
+                self.build(force=True)
+        for svg in ('<rect data-fit="20"/>', '<text><tspan data-fit="20">A</tspan></text>'):
+            with self.subTest(svg=svg), self.assertRaisesRegex(ValueError, "data-fit"):
+                self.layer["svg"] = svg
+                self.build(force=True)
 
     def test_motion_scale(self):
         self.layer["motion"] = {"dx": 60, "dy": -10, "seconds": 2, "scale": 1.5}
