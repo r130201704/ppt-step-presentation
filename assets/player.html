@@ -26,9 +26,22 @@ button[aria-pressed="true"]{color:var(--mint);border-color:var(--mint)}
 #brand svg{color:var(--mint);width:26px;flex:none}
 #brand #mode-name{margin-left:auto;color:var(--mint);white-space:nowrap}
 .stage{position:relative;flex:none;container-type:inline-size;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 20px 80px #01101040}
-.stage header{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:1.5cqw 3.05cqw 0;color:var(--mint);font-weight:700;font-size:1.32cqw}
+.stage header{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.96cqw 3.05cqw 0;color:var(--mint);font-weight:700;font-size:1.32cqw}
+#chapter{flex:1;min-width:0;overflow-wrap:anywhere}
+#locale-picker{display:inline-flex;align-items:center;gap:.42em;color:var(--mint);position:relative;font-size:clamp(13px,1.15cqw,18px)}
+#locale-picker svg{position:absolute;width:1.25em;height:1.25em;left:.58em;pointer-events:none}
+#language{padding:.3em .52em .3em 2.15em;border-radius:.62em;background:#123635;max-width:44vw}
+#language option{color:var(--fg);background:var(--panel)}
+#source{color:var(--gold);font-size:.86em;line-height:1.3}
+#brand strong,#subtitle{overflow-wrap:anywhere}
+#brand #mode-name{max-width:33%;white-space:normal;text-align:right}
+:lang(ko){word-break:keep-all}
+#drawing:lang(ko){font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+#drawing:lang(ja){font-family:"Yu Gothic","Meiryo",sans-serif}
+#drawing:lang(zh-TW){font-family:"Microsoft JhengHei","PingFang TC",sans-serif}
+#drawing:not(:lang(zh)):not(:lang(ko)):not(:lang(ja)){font-family:Arial,system-ui,sans-serif}
 #counter{color:var(--dim);white-space:nowrap}
-h1{padding:.46cqw 3.05cqw 1.15cqw;font-size:3.13cqw;letter-spacing:-.02em;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
+h1{padding:.56cqw 3.05cqw 1.15cqw;font-size:3.13cqw;letter-spacing:-.02em;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
 #visual{position:relative;width:100%}
 #drawing{display:block;width:100%;height:auto;aspect-ratio:8/3;background:#0b2424;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
 #caption{display:flex;align-items:center;min-height:6.45cqw;margin:0 3.05cqw;font-size:1.8cqw;line-height:1.43;font-weight:610;text-wrap:pretty;overflow-wrap:anywhere;padding:.65cqw 0 .87cqw;border-top:1px solid var(--border)}
@@ -67,15 +80,25 @@ h1{padding:.46cqw 3.05cqw 1.15cqw;font-size:3.13cqw;letter-spacing:-.02em;line-h
 @media(max-width:720px) and (orientation:portrait){
  #app{width:100%;padding:8px;min-height:100svh;gap:9px}
  #brand strong{font-size:13px}
+ .stage header{gap:.45em;flex-wrap:wrap}
+ #chapter{flex-basis:auto;max-width:65%}
+ #locale-picker{font-size:12px}
+ #language{max-width:46vw}
+ #source{width:100%}
+ #counter{margin-left:auto}
  #brand{gap:6px;font-size:12px}
  .stage{border-radius:10px}
  .stage header{padding-top:3cqw;font-size:3.15cqw}
  h1{padding:2.4cqw 3cqw;font-size:5.15cqw}
- #steps{gap:5px;padding-bottom:4px}
+ #steps{gap:4px;padding-bottom:3px}
+ #steps:not(:has(button:nth-child(5))){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+ #steps:not(:has(button:nth-child(5))) button{white-space:normal;line-height:1.12;overflow-wrap:anywhere;padding:.32em .4em;gap:.3em}
+ #steps:has(button:nth-child(3):last-child) button:last-child{grid-column:1/-1}
  #steps button{font-size:12px;padding:.51em .63em}
  #caption{font-size:clamp(14px,3.85cqw,20px);min-height:4.9em;padding-block:2cqw}
- #controls{gap:8px 6px;font-size:13px}
- #page{max-width:48vw}
+ #controls{gap:6px;font-size:12px}
+ #controls button,#page{padding:.4em .5em}
+ #page{max-width:43vw}
  #transport{gap:6px}
  #notes{font-size:14px;width:96%;padding:14px 18px}
  #zoom{display:inline-block}
@@ -85,6 +108,11 @@ h1{padding:.46cqw 3.05cqw 1.15cqw;font-size:3.13cqw;letter-spacing:-.02em;line-h
 }
 @media(max-height:510px) and (orientation:landscape){
  #brand,#help{display:none}
+ #locale-picker{font-size:11px}
+ #language{padding-block:.2em}
+ #controls button,#controls select{font-size:11px;padding:.25em .42em}
+ .stage header{font-size:12px}
+ #cue{font-size:11px}
  #app{padding:4px 1%;gap:4px}
  #controls,.cluster{gap:4px;font-size:12px}
  #steps button{font-size:11px;padding:.28em .4em}
@@ -109,7 +137,14 @@ h1{padding:.46cqw 3.05cqw 1.15cqw;font-size:3.13cqw;letter-spacing:-.02em;line-h
 <main id="app" tabindex="-1" data-mode="@@MODE@@">
  <div id="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25V7h4v18zm8 0V7l17 9z" fill="currentColor"/></svg><strong id="name"></strong><span id="subtitle"></span><span id="mode-name"></span></div>
  <article class="stage" id="stage" aria-labelledby="title">
-  <header><span id="chapter"></span><span id="counter"></span></header>
+  <header>
+   <span id="chapter"></span><span id="source" hidden></span><span id="counter"></span>
+   <label id="locale-picker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+     <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.5 6.5Q12 9 19.5 6.5M4.5 17.5Q12 15 19.5 17.5"/>
+    </svg><select id="language" aria-label="语言"></select>
+   </label>
+  </header>
   <h1 id="title"></h1>
   <nav id="steps" aria-label="本页步骤"></nav>
   <div id="visual"><svg id="drawing" viewBox="0 0 1280 480" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div>
@@ -139,6 +174,487 @@ h1{padding:.46cqw 3.05cqw 1.15cqw;font-size:3.13cqw;letter-spacing:-.02em;line-h
 const $ = id=>document.getElementById(id);
 const app=$('app'), stage=$('stage'), sound=$('sound'), fig=$('drawing');
 const model=JSON.parse($('story').textContent);
+const messages={
+  "zh-CN": {
+    "name": "简体中文",
+    "language": "语言",
+    "slide": "第 # 页",
+    "step": "第 # 步",
+    "back": "上一步",
+    "next": "下一步",
+    "previous": "上一页",
+    "forward": "下一页",
+    "notes": "讲稿",
+    "close": "关闭讲稿",
+    "expand": "放大",
+    "shrink": "还原",
+    "full": "全屏",
+    "exit": "退出全屏",
+    "toSlides": "切换到 PPT",
+    "toFilm": "切换到动画",
+    "slides": "逐步演示",
+    "film": "动画放映",
+    "play": "播放",
+    "pause": "暂停",
+    "replay": "重播",
+    "auto": "页内连播",
+    "halt": "停止连播",
+    "replaySlide": "重播本页",
+    "reset": "重置本页",
+    "voiceOn": "旁白已开",
+    "voiceOff": "旁白已关",
+    "stepNav": "本页步骤",
+    "controls": "播放控制",
+    "jump": "跳转页面",
+    "timeline": "动画进度",
+    "newSlide": "进入下一页的第一步",
+    "keyboard": "← → 逐步回看或推进 · Page Up / Page Down 翻页 · 空格推进或播放 · Home / End 首尾页 · F 全屏",
+    "noAudio": "旁白无法播放，将按字幕时间继续。",
+    "noFull": "当前浏览器不支持页面全屏，请使用浏览器的全屏快捷键。",
+    "original": "内容语言"
+  },
+  "en": {
+    "name": "English",
+    "language": "Language",
+    "slide": "Slide #",
+    "step": "Step #",
+    "back": "Back",
+    "next": "Next step",
+    "previous": "Prev slide",
+    "forward": "Next slide",
+    "notes": "Notes",
+    "close": "Close notes",
+    "expand": "Zoom in",
+    "shrink": "Fit",
+    "full": "Full screen",
+    "exit": "Exit full screen",
+    "toSlides": "Switch to slides",
+    "toFilm": "Switch to film",
+    "slides": "Live slides",
+    "film": "Autoplay",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "auto": "Play slide",
+    "halt": "Stop",
+    "replaySlide": "Replay slide",
+    "reset": "Reset slide",
+    "voiceOn": "Voice on",
+    "voiceOff": "Voice off",
+    "stepNav": "Slide steps",
+    "controls": "Playback controls",
+    "jump": "Go to slide",
+    "timeline": "Timeline",
+    "newSlide": "Start the next slide",
+    "keyboard": "← → Step · Page Up / Page Down Slide · Space Advance or play · Home / End First or last slide · F Full screen",
+    "noAudio": "Narration unavailable. Playback will follow the captions.",
+    "noFull": "Use your browser’s full-screen shortcut.",
+    "original": "Content language"
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "language": "語言",
+    "slide": "第 # 頁",
+    "step": "第 # 步",
+    "back": "上一步",
+    "next": "下一步",
+    "previous": "上一頁",
+    "forward": "下一頁",
+    "notes": "講稿",
+    "close": "關閉講稿",
+    "expand": "放大",
+    "shrink": "還原",
+    "full": "全螢幕",
+    "exit": "結束全螢幕",
+    "toSlides": "切換至簡報",
+    "toFilm": "切換至動畫",
+    "slides": "逐步簡報",
+    "film": "動畫放映",
+    "play": "播放",
+    "pause": "暫停",
+    "replay": "重播",
+    "auto": "本頁連播",
+    "halt": "停止連播",
+    "replaySlide": "重播本頁",
+    "reset": "重設本頁",
+    "voiceOn": "旁白已開啟",
+    "voiceOff": "旁白已關閉",
+    "stepNav": "本頁步驟",
+    "controls": "播放控制",
+    "jump": "跳至頁面",
+    "timeline": "播放進度",
+    "newSlide": "從下一頁的第一步開始",
+    "keyboard": "← → 切換步驟 · Page Up / Page Down 翻頁 · 空白鍵推進或播放 · Home / End 首尾頁 · F 全螢幕",
+    "noAudio": "無法播放旁白，將依字幕時間繼續播放。",
+    "noFull": "請使用瀏覽器的全螢幕快速鍵。",
+    "original": "內容語言"
+  },
+  "ja": {
+    "name": "日本語",
+    "language": "言語",
+    "slide": "スライド #",
+    "step": "ステップ #",
+    "back": "前の手順",
+    "next": "次の手順",
+    "previous": "前のページ",
+    "forward": "次のページ",
+    "notes": "ノート",
+    "close": "ノートを閉じる",
+    "expand": "拡大",
+    "shrink": "元に戻す",
+    "full": "全画面",
+    "exit": "全画面を終了",
+    "toSlides": "スライドに切替",
+    "toFilm": "動画に切替",
+    "slides": "手動再生",
+    "film": "自動再生",
+    "play": "再生",
+    "pause": "一時停止",
+    "replay": "もう一度",
+    "auto": "このページを再生",
+    "halt": "停止",
+    "replaySlide": "このページを再生",
+    "reset": "最初に戻す",
+    "voiceOn": "音声オン",
+    "voiceOff": "音声オフ",
+    "stepNav": "スライドの手順",
+    "controls": "再生操作",
+    "jump": "ページに移動",
+    "timeline": "再生位置",
+    "newSlide": "次のページの最初の手順へ",
+    "keyboard": "← → ステップ · Page Up / Page Down ページ移動 · スペースで進む／再生 · Home / End 最初／最後 · F 全画面",
+    "noAudio": "音声を再生できないため、字幕の時間に合わせて続けます。",
+    "noFull": "ブラウザの全画面ショートカットをお使いください。",
+    "original": "本文の言語"
+  },
+  "ko": {
+    "name": "한국어",
+    "language": "언어",
+    "slide": "슬라이드 #",
+    "step": "단계 #",
+    "back": "이전 단계",
+    "next": "다음 단계",
+    "previous": "이전 장",
+    "forward": "다음 장",
+    "notes": "발표 노트",
+    "close": "발표 노트 닫기",
+    "expand": "확대",
+    "shrink": "원래 크기",
+    "full": "전체 화면",
+    "exit": "전체 화면 종료",
+    "toSlides": "슬라이드로 전환",
+    "toFilm": "자동 재생으로 전환",
+    "slides": "단계별 발표",
+    "film": "자동 재생",
+    "play": "재생",
+    "pause": "일시 정지",
+    "replay": "다시 재생",
+    "auto": "이 장 재생",
+    "halt": "중지",
+    "replaySlide": "이 장 다시 재생",
+    "reset": "이 장 초기화",
+    "voiceOn": "해설 켜짐",
+    "voiceOff": "해설 꺼짐",
+    "stepNav": "슬라이드 단계",
+    "controls": "재생 도구",
+    "jump": "슬라이드 이동",
+    "timeline": "재생 위치",
+    "newSlide": "다음 장 첫 단계로 이동",
+    "keyboard": "← → 단계 이동 · Page Up / Page Down 슬라이드 이동 · 스페이스 진행 또는 재생 · Home / End 처음 또는 끝 · F 전체 화면",
+    "noAudio": "해설을 재생할 수 없어 자막 시간에 맞춰 계속합니다.",
+    "noFull": "브라우저의 전체 화면 단축키를 사용하세요.",
+    "original": "콘텐츠 언어"
+  },
+  "es": {
+    "name": "Español",
+    "language": "Idioma",
+    "slide": "Diapositiva #",
+    "step": "Paso #",
+    "back": "Atrás",
+    "next": "Avanzar",
+    "previous": "Anterior",
+    "forward": "Siguiente",
+    "notes": "Notas",
+    "close": "Cerrar notas",
+    "expand": "Ampliar",
+    "shrink": "Ajustar",
+    "full": "Pantalla completa",
+    "exit": "Salir de pantalla completa",
+    "toSlides": "Modo manual",
+    "toFilm": "Modo automático",
+    "slides": "Presentación manual",
+    "film": "Reproducción automática",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "replay": "Repetir",
+    "auto": "Reproducir página",
+    "halt": "Detener",
+    "replaySlide": "Repetir página",
+    "reset": "Reiniciar página",
+    "voiceOn": "Voz activada",
+    "voiceOff": "Voz desactivada",
+    "stepNav": "Pasos de la diapositiva",
+    "controls": "Controles de reproducción",
+    "jump": "Ir a la diapositiva",
+    "timeline": "Posición de reproducción",
+    "newSlide": "Primer paso de la siguiente diapositiva",
+    "keyboard": "← → Paso · Re Pág / Av Pág Diapositiva · Espacio Avanzar o reproducir · Inicio / Fin Primera o última · F Pantalla completa",
+    "noAudio": "No se puede reproducir la voz. Se usará el tiempo de los subtítulos.",
+    "noFull": "Usa el atajo de pantalla completa del navegador.",
+    "original": "Idioma del contenido"
+  },
+  "fr": {
+    "name": "Français",
+    "language": "Langue",
+    "slide": "Diapositive #",
+    "step": "Étape #",
+    "back": "Reculer",
+    "next": "Avancer",
+    "previous": "Page préc.",
+    "forward": "Page suiv.",
+    "notes": "Notes",
+    "close": "Fermer les notes",
+    "expand": "Agrandir",
+    "shrink": "Ajuster",
+    "full": "Plein écran",
+    "exit": "Quitter le plein écran",
+    "toSlides": "Mode manuel",
+    "toFilm": "Mode auto",
+    "slides": "Présentation manuelle",
+    "film": "Lecture automatique",
+    "play": "Lire",
+    "pause": "Pause",
+    "replay": "Revoir",
+    "auto": "Lire la diapo",
+    "halt": "Arrêter",
+    "replaySlide": "Revoir la diapo",
+    "reset": "Réinitialiser",
+    "voiceOn": "Voix activée",
+    "voiceOff": "Voix coupée",
+    "stepNav": "Étapes de la diapositive",
+    "controls": "Commandes de lecture",
+    "jump": "Aller à la diapositive",
+    "timeline": "Position de lecture",
+    "newSlide": "Première étape de la diapositive suivante",
+    "keyboard": "← → Étape · Page ↑ / Page ↓ Diapo · Espace Avancer ou lire · Début / Fin Première ou dernière · F Plein écran",
+    "noAudio": "La narration est indisponible. La lecture suivra les sous-titres.",
+    "noFull": "Utilisez le raccourci plein écran de votre navigateur.",
+    "original": "Langue du contenu"
+  },
+  "de": {
+    "name": "Deutsch",
+    "language": "Sprache",
+    "slide": "Folie #",
+    "step": "Schritt #",
+    "back": "Zurück",
+    "next": "Weiter",
+    "previous": "Folie zurück",
+    "forward": "Folie vor",
+    "notes": "Notizen",
+    "close": "Notizen schließen",
+    "expand": "Vergrößern",
+    "shrink": "Einpassen",
+    "full": "Vollbild",
+    "exit": "Vollbild beenden",
+    "toSlides": "Zu den Folien",
+    "toFilm": "Zum Film",
+    "slides": "Folienvortrag",
+    "film": "Automatische Wiedergabe",
+    "play": "Start",
+    "pause": "Pause",
+    "replay": "Wiederholen",
+    "auto": "Folie abspielen",
+    "halt": "Stopp",
+    "replaySlide": "Folie wiederholen",
+    "reset": "Zurücksetzen",
+    "voiceOn": "Ton an",
+    "voiceOff": "Ton aus",
+    "stepNav": "Schritte der Folie",
+    "controls": "Wiedergabesteuerung",
+    "jump": "Zur Folie springen",
+    "timeline": "Wiedergabeposition",
+    "newSlide": "Erster Schritt der nächsten Folie",
+    "keyboard": "← → Schritt · Bild ↑ / Bild ↓ Folie · Leertaste Weiter oder Start · Pos1 / Ende Erste oder letzte Folie · F Vollbild",
+    "noAudio": "Der Ton ist nicht verfügbar. Die Wiedergabe folgt den Untertiteln.",
+    "noFull": "Verwende die Vollbildtaste des Browsers.",
+    "original": "Inhaltssprache"
+  },
+  "pt-BR": {
+    "name": "Português (Brasil)",
+    "language": "Idioma",
+    "slide": "Slide #",
+    "step": "Etapa #",
+    "back": "Voltar",
+    "next": "Avançar",
+    "previous": "Slide anterior",
+    "forward": "Próximo slide",
+    "notes": "Notas",
+    "close": "Fechar notas",
+    "expand": "Ampliar",
+    "shrink": "Ajustar",
+    "full": "Tela cheia",
+    "exit": "Sair da tela cheia",
+    "toSlides": "Modo manual",
+    "toFilm": "Modo automático",
+    "slides": "Apresentação manual",
+    "film": "Reprodução automática",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "replay": "Repetir",
+    "auto": "Reproduzir slide",
+    "halt": "Parar",
+    "replaySlide": "Repetir slide",
+    "reset": "Reiniciar slide",
+    "voiceOn": "Narração ativa",
+    "voiceOff": "Sem narração",
+    "stepNav": "Etapas do slide",
+    "controls": "Controles de reprodução",
+    "jump": "Ir para o slide",
+    "timeline": "Posição da reprodução",
+    "newSlide": "Primeira etapa do próximo slide",
+    "keyboard": "← → Etapa · Page Up / Page Down Slide · Espaço Avançar ou reproduzir · Home / End Primeiro ou último · F Tela cheia",
+    "noAudio": "A narração não está disponível. A reprodução seguirá as legendas.",
+    "noFull": "Use o atalho de tela cheia do navegador.",
+    "original": "Idioma do conteúdo"
+  },
+  "ru": {
+    "name": "Русский",
+    "language": "Язык",
+    "slide": "Слайд #",
+    "step": "Шаг #",
+    "back": "Шаг назад",
+    "next": "Шаг вперёд",
+    "previous": "Пред. слайд",
+    "forward": "След. слайд",
+    "notes": "Заметки",
+    "close": "Закрыть заметки",
+    "expand": "Увеличить",
+    "shrink": "По размеру",
+    "full": "Во весь экран",
+    "exit": "Выйти из полного экрана",
+    "toSlides": "К слайдам",
+    "toFilm": "Автопоказ",
+    "slides": "Ручной показ",
+    "film": "Автопоказ",
+    "play": "Пуск",
+    "pause": "Пауза",
+    "replay": "Повторить",
+    "auto": "Показ слайда",
+    "halt": "Стоп",
+    "replaySlide": "Повтор слайда",
+    "reset": "Сначала",
+    "voiceOn": "Звук вкл.",
+    "voiceOff": "Звук выкл.",
+    "stepNav": "Шаги слайда",
+    "controls": "Управление показом",
+    "jump": "Перейти к слайду",
+    "timeline": "Позиция воспроизведения",
+    "newSlide": "Первый шаг следующего слайда",
+    "keyboard": "← → Шаг · Page Up / Page Down Слайд · Пробел Далее или пуск · Home / End Первый или последний · F Во весь экран",
+    "noAudio": "Озвучка недоступна. Показ продолжится по времени субтитров.",
+    "noFull": "Используйте клавишу полноэкранного режима браузера.",
+    "original": "Язык материала"
+  }
+};
+// Language affects the text and SVG labels only. It never resets the timeline.
+const original=model.locale||'zh-CN';
+const translations=model.translations||{};
+const picker=$('language');
+let language, contentLanguage, ui, dictionary;
+const preference='ppt-step-presentation.lang.'+model.title;
+function languageFor(code){
+  const key=String(code||'').toLowerCase().replaceAll('_','-');
+  if(/^zh($|-)/.test(key))return /(^|-)(hant|tw|hk|mo)($|-)/.test(key)?'zh-TW':'zh-CN';
+  if(/^pt($|-)/.test(key))return 'pt-BR';
+  return Object.keys(messages).find(x=>x===key.split('-')[0]);
+}
+function tr(value){
+  if(!value||!dictionary)return value;
+  const key=value.trim();
+  return Object.hasOwn(dictionary,key)?dictionary[key]:value;
+}
+function notice(kind){
+  $('notice').dataset.kind=kind;
+  $('notice').textContent=ui[kind]||'';
+}
+function translateDrawing(inner){
+  // Text runs are assigned as plain text. The translated string cannot insert SVG.
+  for(const node of inner.querySelectorAll('text')){
+    const width=Number(node.getAttribute('data-fit'))||node.getComputedTextLength();
+    if(dictionary){
+      const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+      let run;
+      while((run=walker.nextNode())){
+        const key=run.data.trim();
+        if(key)run.data=run.data.replace(key,()=>tr(key));
+      }
+    }
+    const measured=node.getComputedTextLength();
+    if(!width||measured<=width+.1||node.hasAttribute('textLength'))continue;
+    const font=Number(node.getAttribute('font-size'));
+    if(font&&!node.querySelector('tspan')){
+      const adjusted=Math.max(font*.76,Math.floor(font*width/measured));
+      node.setAttribute('font-size',adjusted);
+      if(!node.hasAttribute('dominant-baseline')&&!node.hasAttribute('dy'))node.setAttribute('dy',(adjusted-font)*.33);
+    }
+    if(node.getComputedTextLength()>width+.1){
+      node.setAttribute('textLength',width);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+  }
+}
+function applyLanguage(code){
+  language=code;ui=messages[language];
+  contentLanguage=Object.hasOwn(translations,language)?language:original;
+  dictionary=translations[contentLanguage];
+  document.documentElement.lang=language;
+  picker.value=language;
+  $('source').hidden=contentLanguage===language;
+  $('source').textContent=ui.original+' · '+messages[contentLanguage].name;
+  for(const id of ['name','subtitle','chapter','title','notes-title','notes-body','caption','page','drawing']){
+    $(id).setAttribute('lang',contentLanguage);
+  }
+  const labels={language:'language',page:'jump',close:'close',steps:'stepNav',controls:'controls',seek:'timeline'};
+  for(const [id,key] of Object.entries(labels))$(id).setAttribute('aria-label',ui[key]);
+  $('name').textContent=tr(model.title);
+  $('subtitle').textContent=tr(model.subtitle);
+  $('help').textContent=ui.keyboard;
+  $('back').title=ui.back+' (←)';
+  $('prev-page').title=ui.previous+' (Page Up)';
+  $('next-page').title=ui.forward+' (Page Down)';
+  $('back').textContent=ui.back;
+  $('next').textContent=ui.next;
+  $('prev-page').textContent=ui.previous;
+  $('next-page').textContent=ui.forward;
+  $('speaker').textContent=ui.notes;
+  $('zoom').textContent=$('visual').classList.contains('zoomed')?ui.shrink:ui.expand;
+  $('full').textContent=document.fullscreenElement?ui.exit:ui.full;
+  if($('notice').dataset.kind)notice($('notice').dataset.kind);
+  $('page').replaceChildren(...pages.map((pg,i)=>new Option((i+1)+' · '+tr(pg.chapter&&pages.filter(other=>other.chapter===pg.chapter).length===1?pg.chapter:pg.title),String(i))));
+  if(pos>=0){
+    const x=$('visual').scrollLeft;
+    page=-1;select(pos);render(pos,absolute);controls();
+    $('visual').scrollLeft=x;
+  }
+}
+function initLanguages(){
+  for(const [code,item] of Object.entries(messages)){
+    const opt=new Option(item.name,code);opt.lang=code;picker.add(opt);
+  }
+  let saved;
+  try{saved=localStorage.getItem(preference)}catch{}
+  const requested=languageFor(new URLSearchParams(location.search).get('lang'));
+  const candidates=(navigator.languages||[navigator.language]).map(languageFor);
+  const preferred=candidates.find(c=>c===original||Object.hasOwn(translations,c));
+  applyLanguage(requested||languageFor(saved)||preferred||original);
+  picker.onchange=()=>{
+    applyLanguage(picker.value);
+    try{localStorage.setItem(preference,language)}catch{}
+    app.focus({preventScroll:true});
+  };
+}
+
+
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const small=matchMedia('(max-width:720px) and (orientation:portrait)');
 const svgNS='http://www.w3.org/2000/svg';
@@ -151,7 +667,7 @@ const all=[],first=[],pages=model.pages;
 let duration=0;
 pages.forEach((p,i)=>{
   first.push(all.length);
-  $('page').add(new Option((i+1)+'　'+p.title,String(i)));
+
   p.steps.forEach((step,j)=>{
     const start=duration;
     duration+=step.seconds;
@@ -182,6 +698,7 @@ function mountDrawing(target,pg){
       size.append(inner);outer.append(size);
     }else outer.append(inner);
     target.append(outer);
+    if(def.svg)translateDrawing(inner);
     let reveal=null;
     if(def.enter==='reveal'){
       const clip=svg('clipPath');clip.id=target.id+'-reveal-'+k;reveal=svg('rect');
@@ -210,7 +727,7 @@ function paint(list,n,t,still=false){
     const m=d.motion, mv=m?eased(part(m.delay,m.seconds)):0;
     const start=d.enter==='none'||d.enter==='draw'||d.enter==='reveal'?1:v;
     const opacity=(d!==anchor&&!still&&!reduced.matches&&sec<d.delay)?0:start;
-    if(opacity>0&&(!reveal||v>0)&&(d.enter!=='grow'||v>0))names.push(d.alt.trim());
+    if(opacity>0&&(!reveal||v>0)&&(d.enter!=='grow'||v>0))names.push(tr(d.alt).trim());
     outer.setAttribute('opacity',opacity);
     outer.setAttribute('transform','translate('+((m?m.dx*mv:0)-(d.enter==='slide'?68*r:0))+' '+((m?m.dy*mv:0)+(d.enter==='rise'?32*r:0))+')');
     if(size)size.style.transform='scale('+(1+(m.scale-1)*mv)+')';
@@ -228,7 +745,7 @@ function paint(list,n,t,still=false){
       }
     }
   }
-  return [...new Set(names)].map(s=>/[。！？.!?]$/.test(s)?s:s+'。').join(' ');
+  return [...new Set(names)].map(s=>/[。！？.!?]$/.test(s)?s:s+(/^zh|^ja/.test(contentLanguage)?'。':'.')).join(' ');
 }
 function fit(){
   cancelAnimationFrame(lastFit);
@@ -251,11 +768,11 @@ function select(i){
   const changed=p!==page;
   if(changed){
     page=p;layers=mountDrawing(fig,p);
-    $('title').textContent=pg.title;$('chapter').textContent=pg.chapter||model.title;
-    $('page').value=String(p);$('counter').textContent='第 '+(p+1)+' / '+pages.length+' 页';
+    $('title').textContent=tr(pg.title);$('chapter').textContent=tr(pg.chapter||model.title);
+    $('page').title=tr(pg.title);$('page').value=String(p);$('counter').textContent=ui.slide.replace('#',(p+1)+' / '+pages.length);
     $('visual').scrollLeft=0;
     rail=pg.steps.map((s,k)=>{
-      const b=create('button');b.append(create('b',String(k+1).padStart(2,'0')),document.createTextNode(s.label));
+      const b=create('button');b.lang=contentLanguage;b.append(create('b',String(k+1).padStart(2,'0')),document.createTextNode(tr(s.label)));
       b.onclick=()=>navigate(first[p]+k);return b;
     });
     $('steps').replaceChildren(...rail);
@@ -264,15 +781,15 @@ function select(i){
   rail.forEach((b,k)=>{if(k===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
   const railBox=$('steps').getBoundingClientRect(),rb=rail[j].getBoundingClientRect();
   if(rb.left<railBox.left||rb.right>railBox.right)$('steps').scrollLeft+=rb.left-railBox.left-(railBox.width-rb.width)/2;
-  $('notes-title').textContent=(j+1)+'　'+step.label;
-  $('notes-body').textContent=step.notes||step.caption;
+  $('notes-title').textContent=(j+1)+'　'+tr(step.label);
+  $('notes-body').textContent=tr(step.notes||step.caption);
   $('notes').scrollTop=0;
-  $('caption').textContent=step.caption;
-  $('cue').textContent=(j+1)+' / '+pg.steps.length+' 步';
+  $('caption').textContent=tr(step.caption);
+  $('cue').textContent=ui.step.replace('#',(j+1)+' / '+pg.steps.length);
   $('back').disabled=i===0;$('next').disabled=i===last;
   $('prev-page').disabled=p===0;$('next-page').disabled=p===pages.length-1;
   $('next').classList.toggle('turn',i===endPage(p)&&i!==last);
-  $('next').title=i===endPage(p)&&i!==last?'进入下一页的第一步':'右方向键或空格';
+  $('next').title=i===endPage(p)&&i!==last?ui.newSlide:ui.next+' (→)';
   fit();
 }
 function render(i,t){
@@ -287,17 +804,17 @@ function render(i,t){
 }
 function controls(){
   app.dataset.mode=mode;app.dataset.running=running||'paused';
-  $('mode-name').textContent=film()?'动画放映':'逐步演示';
+  $('mode-name').textContent=film()?ui.film:ui.slides;
   $('transport').hidden=!film();$('auto').hidden=film();
-  $('swap').textContent=film()?'切换到 PPT':'切换到动画';
-  $('play').textContent=running?'暂停':absolute>=duration?'重播':'播放';
-  $('auto').textContent=running==='page'?'停止连播':'页内连播';
+  $('swap').textContent=film()?ui.toSlides:ui.toFilm;
+  $('play').textContent=running?ui.pause:absolute>=duration?ui.replay:ui.play;
+  $('auto').textContent=running==='page'?ui.halt:ui.auto;
   $('auto').setAttribute('aria-pressed',String(running==='page'));
   $('voice').hidden=!hasNarration;
-  $('voice').textContent=sound.muted?'旁白已关':'旁白已开';
+  $('voice').textContent=sound.muted?ui.voiceOff:ui.voiceOn;
   $('voice').setAttribute('aria-pressed',String(!sound.muted));
-  $('reset').textContent=film()?'重播本页':'重置本页';
-  document.title=model.title+' · '+$('mode-name').textContent;
+  $('reset').textContent=film()?ui.replaySlide:ui.reset;
+  document.title=tr(model.title)+' · '+$('mode-name').textContent;
   fit();
 }
 function stop(){
@@ -336,7 +853,7 @@ function run(i,kind,offset){
       syncing=true;anim=requestAnimationFrame(tick);
     }).catch(()=>{
       if(token!==serial)return;
-      $('notice').textContent='旁白无法播放，按字幕时间继续。';silent();
+      notice('noAudio');silent();
     });
   }else silent();
 }
@@ -406,12 +923,12 @@ $('voice').onclick=()=>{
     else if(all[pos].step.audio)run(pos,'step',0);
   }
 };
-$('zoom').onclick=()=>{$('zoom').setAttribute('aria-pressed',String($('visual').classList.toggle('zoomed')));$('zoom').textContent=$('visual').classList.contains('zoomed')?'还原':'放大'};
+$('zoom').onclick=()=>{$('zoom').setAttribute('aria-pressed',String($('visual').classList.toggle('zoomed')));$('zoom').textContent=$('visual').classList.contains('zoomed')?ui.shrink:ui.expand};
 $('full').onclick=async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await app.requestFullscreen()}
-  catch{$('notice').textContent='当前浏览器不支持页面全屏，可使用浏览器的全屏快捷键。'}
+  catch{notice('noFull')}
 };
-document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'退出全屏':'全屏';fit()});
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?ui.exit:ui.full;fit()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
 document.addEventListener('keydown',e=>{
   if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
@@ -432,13 +949,16 @@ window.addEventListener('beforeprint',()=>{
   const out=$('print');out.replaceChildren();
   all.forEach(({p,j,step},i)=>{
     const section=create('section'),v=svg('svg');v.id='print-'+i;v.setAttribute('viewBox','0 0 1280 480');
-    section.append(create('h2',pages[p].title+' · '+step.label),v,create('p',step.caption));
-    if(step.notes&&step.notes!==step.caption)section.append(create('p',step.notes));
+    section.lang=contentLanguage;
+    v.lang=contentLanguage;
+    section.append(create('h2',tr(pages[p].title)+' · '+tr(step.label)),v,create('p',tr(step.caption)));
+    if(step.notes&&step.notes!==step.caption)section.append(create('p',tr(step.notes)));
     out.append(section);paint(mountDrawing(v,p),j+1,all[i].end,true);
   });
 });
 window.addEventListener('afterprint',()=>$('print').replaceChildren());
-$('seek').max=String(duration);$('name').textContent=model.title;$('subtitle').textContent=model.subtitle;
+$('seek').max=String(duration);
+initLanguages();
 const match=location.hash.match(/^#(ppt|film)(?:-(\d+)(?:-(\d+))?)?$/);
 if(match)mode=match[1];
 const p0=Math.min(pages.length-1,Math.max(0,Number(match?.[2]||1)-1));
