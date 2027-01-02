@@ -1,0 +1,576 @@
+{
+  "locale": "zh-CN",
+  "title": "一杯咖啡的全球旅行",
+  "subtitle": "从巴西到葡萄牙",
+  "pages": [
+    {
+      "title": "红果怎样变成远渡重洋的生豆？",
+      "chapter": "从巴西到葡萄牙",
+      "steps": [
+        {
+          "label": "采收红果",
+          "caption": "在巴西的咖啡园里，工人摘下成熟的红果。咖啡豆就藏在果肉里。",
+          "notes": "请看枝头。我们把咖啡树的种子叫作咖啡豆。",
+          "seconds": 8
+        },
+        {
+          "label": "取出生豆",
+          "caption": "这批果实去掉果皮和果肉，洗净、干燥后再脱壳，露出浅绿色的生豆。",
+          "notes": "这里简化了水洗法。其他处理法的干燥顺序可能不同。",
+          "seconds": 8
+        },
+        {
+          "label": "跨越大西洋",
+          "caption": "生豆装袋后从巴西出港，乘船横渡大西洋，抵达葡萄牙。",
+          "notes": "沿金线看船的去向。航线为示意，不代表实时船位或贸易数据。",
+          "seconds": 8
+        }
+      ],
+      "layers": [
+        {
+          "from": 1,
+          "alt": "从巴西到葡萄牙",
+          "svg": "<rect x='449' y='7' width='825' height='464' rx='26' fill='#113943'/><path d='M490 17 v444' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M564 17 v444' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M638 17 v444' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M712 17 v444' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M786 17 v444' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M860 17 v444' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M934 17 v444' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M1008 17 v444' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M1082 17 v444' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M1156 17 v444' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M1230 17 v444' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M461 55 h800' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M461 114 h800' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M461 173 h800' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M461 232 h800' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M461 291 h800' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M461 350 h800' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M461 409 h800' fill='none' stroke='#1d4a51' stroke-width='1' stroke-linejoin='round' stroke-linecap='round'/><path d='M452 35 L489 32 503 70 521 88 551 89 562 122 578 147 595 161 585 169 569 153 557 126 541 124 533 147 522 159 502 167 491 187 490 200 507 210 528 203 531 211 507 223 528 230 537 246 551 252 564 247 568 255 547 260 523 250 511 233 486 227 464 215 452 207 Z' fill='#3a7763' stroke='#72b596' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/><path d='M572 252 L582 234 610 224 637 228 655 222 677 235 703 242 727 257 747 270 763 277 771 289 798 295 824 302 838 314 821 326 816 345 802 355 792 369 774 376 762 397 735 416 716 448 711 469 641 469 638 433 624 399 620 369 610 352 592 338 574 334 565 318 548 295 558 284 568 268 Z' fill='#3a7763' stroke='#72b596' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/><path d='M1269 132 L1237 139 1205 135 1180 144 1150 148 1140 139 1117 135 1107 124 1081 121 1051 125 1032 133 1015 129 998 141 990 155 977 167 964 184 957 205 947 220 951 234 962 246 979 264 999 271 1029 267 1065 262 1105 270 1100 294 1115 323 1128 356 1144 391 1162 416 1184 420 1205 406 1218 381 1229 356 1248 334 1251 307 1268 284 Z' fill='#3a7763' stroke='#72b596' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/><path d='M1269 17 L1195 17 1173 38 1132 47 1096 50 1070 61 1043 66 1022 70 1043 84 1034 92 999 90 994 118 1008 123 1024 118 1046 105 1057 94 1084 92 1100 107 1116 109 1094 87 1114 83 1131 103 1148 110 1163 109 1159 91 1197 93 1231 99 1269 115 Z' fill='#3a7763' stroke='#72b596' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/><path d='M1011 57 L1030 60 1053 53 1037 37 1039 25 1020 31 1026 43 Z' fill='#3a7763' stroke='#72b596' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/><path d='M988 54 L996 39 1009 42 1006 53 Z' fill='#3a7763' stroke='#72b596' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/><path d='M558 207 L579 204 L607 214 L590 218 L575 211Z M611 218 L627 217 L639 224 L619 224Z' fill='#79ae83' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><g transform='translate(1150 240) rotate(0) scale(0.7)'><path d='M-24 0 Q-12 -10 0 0 T24 0' fill='none' stroke='#81b390' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(1175 275) rotate(0) scale(0.7)'><path d='M-24 0 Q-12 -10 0 0 T24 0' fill='none' stroke='#81b390' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(1150 310) rotate(0) scale(0.7)'><path d='M-24 0 Q-12 -10 0 0 T24 0' fill='none' stroke='#81b390' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(1175 240) rotate(0) scale(0.7)'><path d='M-24 0 Q-12 -10 0 0 T24 0' fill='none' stroke='#81b390' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(1150 275) rotate(0) scale(0.7)'><path d='M-24 0 Q-12 -10 0 0 T24 0' fill='none' stroke='#81b390' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(1175 310) rotate(0) scale(0.7)'><path d='M-24 0 Q-12 -10 0 0 T24 0' fill='none' stroke='#81b390' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(694 104) rotate(0) scale(0.93)'><path d='M0 -41 L8 -8 31 0 8 8 0 41 -8 8 -31 0 -8 -8 Z' fill='#ffefd0' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 -41 L8 -8 0 0 Z M0 41 L-8 8 0 0 Z' fill='#ffcb71' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><ellipse cx='0' cy='0' rx='4' ry='4' fill='#102c32'/></g><rect x='593' y='299' width='188' height='50' rx='25' fill='#102c32'/><text x='687' y='334' text-anchor='middle' font-size='29' data-fit='168' font-weight='700' fill='#ffefd0'>巴西</text><path d='M779 324 L819 328' fill='none' stroke='#ffcb71' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/><ellipse cx='819' cy='328' rx='11' ry='11' fill='#102c32'/><ellipse cx='819' cy='328' rx='7' ry='7' fill='#ffcb71'/><rect x='1022' y='54' width='216' height='50' rx='25' fill='#102c32'/><text x='1130' y='89' text-anchor='middle' font-size='29' data-fit='196' font-weight='700' fill='#ffefd0'>葡萄牙</text><path d='M1027 92 L994 111' fill='none' stroke='#ffcb71' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/><ellipse cx='994' cy='111' rx='11' ry='11' fill='#102c32'/><ellipse cx='994' cy='111' rx='7' ry='7' fill='#ffcb71'/><rect x='765.5' y='406' width='305' height='50' rx='25' fill='#102c32'/><text x='918' y='441' text-anchor='middle' font-size='29' data-fit='285' font-weight='700' fill='#ffefd0'>示例航线</text><path d='M29 183 Q166 55 376 81' fill='none' stroke='#955631' stroke-width='16' stroke-linejoin='round' stroke-linecap='round'/><path d='M30 177 Q151 54 370 78' fill='none' stroke='#deb072' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/><g transform='translate(118 110) rotate(198) scale(0.74)'><path d='M0 0 Q41 -74 154 0 Q51 75 0 0' fill='#30906a' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 0 Q46 -67 154 0 Q65 -11 0 0' fill='#6fc887' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 0 Q61 -7 148 0 M44 0 L68 21 M60 -2 L87 -23 M79 -3 L100 14' fill='none' stroke='#abe199' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(170 97) rotate(-31) scale(0.9)'><path d='M0 0 Q41 -74 154 0 Q51 75 0 0' fill='#30906a' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 0 Q46 -67 154 0 Q65 -11 0 0' fill='#6fc887' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 0 Q61 -7 148 0 M44 0 L68 21 M60 -2 L87 -23 M79 -3 L100 14' fill='none' stroke='#abe199' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(240 82) rotate(23) scale(1.1)'><path d='M0 0 Q41 -74 154 0 Q51 75 0 0' fill='#30906a' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 0 Q46 -67 154 0 Q65 -11 0 0' fill='#6fc887' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 0 Q61 -7 148 0 M44 0 L68 21 M60 -2 L87 -23 M79 -3 L100 14' fill='none' stroke='#abe199' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(83 136) rotate(85) scale(0.81)'><path d='M0 0 Q41 -74 154 0 Q51 75 0 0' fill='#30906a' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 0 Q46 -67 154 0 Q65 -11 0 0' fill='#6fc887' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 0 Q61 -7 148 0 M44 0 L68 21 M60 -2 L87 -23 M79 -3 L100 14' fill='none' stroke='#abe199' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(253 82) rotate(85) scale(0.83)'><path d='M0 0 Q41 -74 154 0 Q51 75 0 0' fill='#30906a' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 0 Q46 -67 154 0 Q65 -11 0 0' fill='#6fc887' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 0 Q61 -7 148 0 M44 0 L68 21 M60 -2 L87 -23 M79 -3 L100 14' fill='none' stroke='#abe199' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(336 78) rotate(-27) scale(0.58)'><path d='M0 0 Q41 -74 154 0 Q51 75 0 0' fill='#30906a' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 0 Q46 -67 154 0 Q65 -11 0 0' fill='#6fc887' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 0 Q61 -7 148 0 M44 0 L68 21 M60 -2 L87 -23 M79 -3 L100 14' fill='none' stroke='#abe199' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g><path d='M125 126 l-9 -54' fill='none' stroke='#deb072' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><g transform='translate(125 126) rotate(-13) scale(0.8)'><ellipse cx='0' cy='1' rx='30' ry='34' fill='#8d2d29'/><ellipse cx='-3' cy='-4' rx='27' ry='29' fill='#e94830'/><ellipse cx='-6' cy='-8' rx='22' ry='23' fill='#ff6543'/><ellipse cx='-12' cy='-16' rx='8' ry='5' fill='#ffb490'/><ellipse cx='0' cy='30' rx='5' ry='3' fill='#662820'/></g><path d='M152 170 l-9 -54' fill='none' stroke='#deb072' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><g transform='translate(152 170) rotate(13) scale(0.9400000000000001)'><ellipse cx='0' cy='1' rx='30' ry='34' fill='#8d2d29'/><ellipse cx='-3' cy='-4' rx='27' ry='29' fill='#e94830'/><ellipse cx='-6' cy='-8' rx='22' ry='23' fill='#ff6543'/><ellipse cx='-12' cy='-16' rx='8' ry='5' fill='#ffb490'/><ellipse cx='0' cy='30' rx='5' ry='3' fill='#662820'/></g><path d='M179 142 l-9 -54' fill='none' stroke='#deb072' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><g transform='translate(179 142) rotate(-13) scale(0.8)'><ellipse cx='0' cy='1' rx='30' ry='34' fill='#8d2d29'/><ellipse cx='-3' cy='-4' rx='27' ry='29' fill='#e94830'/><ellipse cx='-6' cy='-8' rx='22' ry='23' fill='#ff6543'/><ellipse cx='-12' cy='-16' rx='8' ry='5' fill='#ffb490'/><ellipse cx='0' cy='30' rx='5' ry='3' fill='#662820'/></g><path d='M206 162 l-9 -54' fill='none' stroke='#deb072' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><g transform='translate(206 162) rotate(13) scale(0.9400000000000001)'><ellipse cx='0' cy='1' rx='30' ry='34' fill='#8d2d29'/><ellipse cx='-3' cy='-4' rx='27' ry='29' fill='#e94830'/><ellipse cx='-6' cy='-8' rx='22' ry='23' fill='#ff6543'/><ellipse cx='-12' cy='-16' rx='8' ry='5' fill='#ffb490'/><ellipse cx='0' cy='30' rx='5' ry='3' fill='#662820'/></g><path d='M233 134 l-9 -54' fill='none' stroke='#deb072' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><g transform='translate(233 134) rotate(-13) scale(0.8)'><ellipse cx='0' cy='1' rx='30' ry='34' fill='#8d2d29'/><ellipse cx='-3' cy='-4' rx='27' ry='29' fill='#e94830'/><ellipse cx='-6' cy='-8' rx='22' ry='23' fill='#ff6543'/><ellipse cx='-12' cy='-16' rx='8' ry='5' fill='#ffb490'/><ellipse cx='0' cy='30' rx='5' ry='3' fill='#662820'/></g><path d='M260 178 l-9 -54' fill='none' stroke='#deb072' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><g transform='translate(260 178) rotate(13) scale(0.9400000000000001)'><ellipse cx='0' cy='1' rx='30' ry='34' fill='#8d2d29'/><ellipse cx='-3' cy='-4' rx='27' ry='29' fill='#e94830'/><ellipse cx='-6' cy='-8' rx='22' ry='23' fill='#ff6543'/><ellipse cx='-12' cy='-16' rx='8' ry='5' fill='#ffb490'/><ellipse cx='0' cy='30' rx='5' ry='3' fill='#662820'/></g><path d='M287 126 l-9 -54' fill='none' stroke='#deb072' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><g transform='translate(287 126) rotate(-13) scale(0.8)'><ellipse cx='0' cy='1' rx='30' ry='34' fill='#8d2d29'/><ellipse cx='-3' cy='-4' rx='27' ry='29' fill='#e94830'/><ellipse cx='-6' cy='-8' rx='22' ry='23' fill='#ff6543'/><ellipse cx='-12' cy='-16' rx='8' ry='5' fill='#ffb490'/><ellipse cx='0' cy='30' rx='5' ry='3' fill='#662820'/></g><path d='M314 170 l-9 -54' fill='none' stroke='#deb072' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><g transform='translate(314 170) rotate(13) scale(0.9400000000000001)'><ellipse cx='0' cy='1' rx='30' ry='34' fill='#8d2d29'/><ellipse cx='-3' cy='-4' rx='27' ry='29' fill='#e94830'/><ellipse cx='-6' cy='-8' rx='22' ry='23' fill='#ff6543'/><ellipse cx='-12' cy='-16' rx='8' ry='5' fill='#ffb490'/><ellipse cx='0' cy='30' rx='5' ry='3' fill='#662820'/></g><ellipse cx='215' cy='416' rx='170' ry='17' fill='#061c21'/><path d='M28 227 h373' fill='none' stroke='#346157' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>",
+          "enter": "none",
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "alt": "在巴西的咖啡园里，工人摘下成熟的红果。咖啡豆就藏在果肉里。",
+          "svg": "<g transform='translate(188 186) rotate(-15) scale(1.1)'><ellipse cx='0' cy='1' rx='30' ry='34' fill='#8d2d29'/><ellipse cx='-3' cy='-4' rx='27' ry='29' fill='#e94830'/><ellipse cx='-6' cy='-8' rx='22' ry='23' fill='#ff6543'/><ellipse cx='-12' cy='-16' rx='8' ry='5' fill='#ffb490'/><ellipse cx='0' cy='30' rx='5' ry='3' fill='#662820'/></g>",
+          "enter": "none",
+          "delay": 0,
+          "duration": 0,
+          "motion": {
+            "dx": 26,
+            "dy": 137,
+            "seconds": 2.6,
+            "delay": 0.32,
+            "scale": 1.86
+          }
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "alt": "采收红果",
+          "svg": "<rect x='74.5' y='415' width='281' height='50' rx='25' fill='#102c32'/><text x='215' y='450' text-anchor='middle' font-size='29' data-fit='261' font-weight='700' fill='#ffefd0'>采收红果</text>",
+          "enter": "rise",
+          "delay": 2,
+          "duration": 0.7
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "alt": "这批果实去掉果皮和果肉，洗净、干燥后再脱壳，露出浅绿色的生豆。",
+          "svg": "<path d='M184 264 A63 68 0 1 0 184 390 Q142 328 184 264' fill='#f66c40' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M184 274 A49 55 0 1 0 184 380 Q154 324 184 274' fill='#ffe1a0' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/>",
+          "enter": "fade",
+          "delay": 0,
+          "duration": 0.7,
+          "motion": {
+            "dx": -49,
+            "dy": 0,
+            "seconds": 1.9,
+            "delay": 0,
+            "scale": 1
+          }
+        },
+        {
+          "from": 2,
+          "alt": "这批果实去掉果皮和果肉，洗净、干燥后再脱壳，露出浅绿色的生豆。",
+          "svg": "<g transform='translate(200 327) rotate(23) scale(1.08)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#526842'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#859b65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#c3cd87' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#eaf6ac' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#eaf6ac' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#526842' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#eaf6ac' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(278 318) rotate(-22) scale(1)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#526842'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#859b65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#c3cd87' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#eaf6ac' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#eaf6ac' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#526842' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#eaf6ac' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g><rect x='74.5' y='415' width='281' height='50' rx='25' fill='#102c32'/><text x='215' y='450' text-anchor='middle' font-size='29' data-fit='261' font-weight='700' fill='#ffefd0'>取出生豆</text>",
+          "enter": "zoom",
+          "delay": 0.55,
+          "duration": 0.91
+        },
+        {
+          "from": 3,
+          "alt": "生豆装袋后从巴西出港，乘船横渡大西洋，抵达葡萄牙。",
+          "svg": "<path d='M195 218 L263 218 L245 240 Q284 250 281 300 Q268 319 179 307 Q165 265 209 239Z' fill='#dfaf6c' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M199 241 L246 241' fill='none' stroke='#784d28' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/><g transform='translate(227 276) rotate(22) scale(0.4)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#526842'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#859b65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#c3cd87' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#eaf6ac' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#eaf6ac' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#526842' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#eaf6ac' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g>",
+          "enter": "rise",
+          "delay": 0,
+          "duration": 0.62,
+          "motion": {
+            "dx": 569,
+            "dy": 108,
+            "seconds": 2.2,
+            "delay": 0.67,
+            "scale": 0.57
+          }
+        },
+        {
+          "from": 3,
+          "alt": "沿金线看船的去向。航线为示意，不代表实时船位或贸易数据。",
+          "svg": "<path d='M819 328 L844 337 L959 133 994 111' fill='none' stroke='#ffcb71' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/>",
+          "enter": "draw",
+          "delay": 2.38,
+          "duration": 4.12
+        },
+        {
+          "from": 3,
+          "alt": "生豆装袋后从巴西出港，乘船横渡大西洋，抵达葡萄牙。",
+          "svg": "<g transform='translate(844 331) rotate(-16) scale(0.91)'><path d='M-49 0 H53 L36 23 H-30 Z' fill='#fd714e' stroke='#102c32' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/><rect x='-35' y='-23' width='20' height='23' rx='3' fill='#f9edcc'/><rect x='-30' y='-37' width='9' height='15' rx='1' fill='#ffcb71'/><rect x='-10' y='-16' width='25' height='16' rx='1' fill='#79d8bb'/><rect x='17' y='-16' width='24' height='16' rx='1' fill='#ffcb71'/><path d='M-52 25 Q-44 19 -36 25 T-20 25T-4 25T12 25T28 25T44 25' fill='none' stroke='#ffefd0' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></g>",
+          "enter": "fade",
+          "delay": 2.32,
+          "duration": 0.54,
+          "motion": {
+            "dx": 115,
+            "dy": -204,
+            "seconds": 4.6,
+            "delay": 2.77,
+            "scale": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "生豆怎样变成一杯咖啡？",
+      "chapter": "葡萄牙",
+      "steps": [
+        {
+          "label": "烘焙",
+          "caption": "烘焙时，生豆受热膨胀，颜色变深，逐渐产生熟悉的咖啡香气。",
+          "notes": "观察豆子中间的沟纹。图中大小变化仅作示意。",
+          "seconds": 8
+        },
+        {
+          "label": "研磨",
+          "caption": "冷却后的咖啡豆磨成小颗粒，水就能接触到更多表面。",
+          "notes": "比较整豆和咖啡粉。研磨粗细会影响水流和萃取。",
+          "seconds": 8
+        },
+        {
+          "label": "冲煮",
+          "caption": "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。",
+          "notes": "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。",
+          "seconds": 8
+        }
+      ],
+      "layers": [
+        {
+          "from": 1,
+          "alt": "烘焙时，生豆受热膨胀，颜色变深，逐渐产生熟悉的咖啡香气。",
+          "svg": "<rect x='9' y='8' width='1262' height='463' rx='27' fill='#154341'/><ellipse cx='207' cy='382' rx='142' ry='12' fill='#0a2a2c'/><ellipse cx='629' cy='382' rx='163' ry='12' fill='#0a2a2c'/><ellipse cx='207' cy='212' rx='170' ry='170' fill='#a46c3c'/><ellipse cx='207' cy='206' rx='168' ry='168' fill='#ecc17a'/><ellipse cx='207' cy='206' rx='155' ry='155' fill='#59302b'/><ellipse cx='207' cy='206' rx='138' ry='138' fill='#341f23'/><g transform='translate(207 206) rotate(0) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(16.363636363636363) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(32.72727272727273) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(49.09090909090909) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(65.45454545454545) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(81.81818181818181) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(98.18181818181819) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(114.54545454545455) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(130.9090909090909) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(147.27272727272728) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(163.63636363636363) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(180) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(196.36363636363637) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(212.72727272727272) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(229.0909090909091) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(245.45454545454547) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(261.8181818181818) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(278.1818181818182) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(294.54545454545456) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(310.90909090909093) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(327.27272727272725) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(343.6363636363636) scale(1)'><ellipse cx='0' cy='-161' rx='4' ry='4' fill='#9d6041'/></g><g transform='translate(207 206) rotate(0) scale(1)'><g transform='translate(0 -86) rotate(30) scale(0.62)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#526842'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#859b65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#c3cd87' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#eaf6ac' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#eaf6ac' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#526842' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#eaf6ac' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g></g><g transform='translate(207 206) rotate(60) scale(1)'><g transform='translate(0 -86) rotate(30) scale(0.62)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#526842'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#859b65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#c3cd87' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#eaf6ac' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#eaf6ac' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#526842' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#eaf6ac' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g></g><g transform='translate(207 206) rotate(120) scale(1)'><g transform='translate(0 -86) rotate(30) scale(0.62)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#526842'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#859b65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#c3cd87' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#eaf6ac' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#eaf6ac' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#526842' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#eaf6ac' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g></g><g transform='translate(207 206) rotate(180) scale(1)'><g transform='translate(0 -86) rotate(30) scale(0.62)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#526842'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#859b65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#c3cd87' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#eaf6ac' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#eaf6ac' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#526842' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#eaf6ac' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g></g><g transform='translate(207 206) rotate(240) scale(1)'><g transform='translate(0 -86) rotate(30) scale(0.62)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#526842'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#859b65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#c3cd87' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#eaf6ac' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#eaf6ac' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#526842' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#eaf6ac' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g></g><g transform='translate(207 206) rotate(300) scale(1)'><g transform='translate(0 -86) rotate(30) scale(0.62)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#526842'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#859b65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#c3cd87' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#eaf6ac' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#eaf6ac' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#526842' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#eaf6ac' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g></g><g transform='translate(207 207) rotate(22) scale(0.56)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#526842'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#859b65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#c3cd87' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#eaf6ac' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#eaf6ac' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#526842' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#eaf6ac' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g><rect x='514' y='201' width='240' height='173' rx='21' fill='#b66837'/><rect x='525' y='222' width='217' height='146' rx='12' fill='#82432c'/><rect x='536' y='237' width='196' height='114' rx='6' fill='#de9855'/><rect x='532' y='237' width='9' height='112' rx='3' fill='#b36039'/><rect x='501' y='185' width='265' height='36' rx='10' fill='#f4bc75'/><rect x='504' y='362' width='258' height='16' rx='6' fill='#d99251'/><path d='M525 105 H744 Q735 185 634 186 Q533 175 525 105' fill='#afa887' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M548 105 H608 Q608 166 629 178 Q567 157 548 105' fill='#f0dbab' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><ellipse cx='634' cy='105' rx='110' ry='17' fill='#ffe1ac'/><ellipse cx='634' cy='106' rx='97' ry='12' fill='#5e3930'/><rect x='623' y='58' width='22' height='49' rx='6' fill='#ffcb71'/><path d='M621 61 L736 30 741 40 632 76' fill='#e6c17f' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><rect x='728' y='12' width='25' height='46' rx='10' fill='#e36c41'/><ellipse cx='636' cy='275' rx='19' ry='19' fill='#803b28'/><ellipse cx='631' cy='271' rx='13' ry='13' fill='#ffefd0'/><path d='M558 326 H712' fill='none' stroke='#bc6a37' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><ellipse cx='1055' cy='374' rx='155' ry='21' fill='#112327'/><ellipse cx='1054' cy='357' rx='155' ry='23' fill='#8dcabd'/><ellipse cx='1054' cy='352' rx='155' ry='21' fill='#d3efdc'/><path d='M1141 261 Q1257 212 1187 301 L1137 320' fill='none' stroke='#ffefd0' stroke-width='21' stroke-linejoin='round' stroke-linecap='round'/><path d='M949 236 L972 329 Q984 367 1055 365 Q1124 367 1138 331 L1160 236 Z' fill='#a4d7bf' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M960 237 L980 316 Q997 358 1087 360 L1117 350 L1143 241Z' fill='#ffefd0' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><ellipse cx='1055' cy='236' rx='106' ry='26' fill='#fff6d6'/><ellipse cx='1055' cy='236' rx='94' ry='19' fill='#76aea6'/><g transform='translate(1050 304) rotate(42) scale(0.53)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#472321'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#884129' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#b66433' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#f0ac65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#f0ac65' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#472321' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#f0ac65' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g><path d='M924 82 H1185 L1075 201 H1035 Z' fill='#eeb474' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M937 87 H1167 L1071 189 H1043Z' fill='#ffeccc' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M958 96 L1048 177' fill='none' stroke='#f8cb88' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M997 96 L1051 177' fill='none' stroke='#f8cb88' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M1036 96 L1054 177' fill='none' stroke='#f8cb88' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M1075 96 L1057 177' fill='none' stroke='#f8cb88' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M1114 96 L1060 177' fill='none' stroke='#f8cb88' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M1153 96 L1063 177' fill='none' stroke='#f8cb88' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><ellipse cx='1054' cy='84' rx='130' ry='24' fill='#ffefc9'/><ellipse cx='1054' cy='84' rx='117' ry='17' fill='#ddb386'/><rect x='66' y='407' width='280' height='50' rx='25' fill='#102c32'/><text x='206' y='442' text-anchor='middle' font-size='29' data-fit='260' font-weight='700' fill='#ffefd0'>烘焙</text><rect x='495' y='407' width='280' height='50' rx='25' fill='#102c32'/><text x='635' y='442' text-anchor='middle' font-size='29' data-fit='260' font-weight='700' fill='#ffefd0'>研磨</text><rect x='914' y='407' width='280' height='50' rx='25' fill='#102c32'/><text x='1054' y='442' text-anchor='middle' font-size='29' data-fit='260' font-weight='700' fill='#ffefd0'>冲煮</text>",
+          "enter": "none",
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "from": 1,
+          "alt": "观察豆子中间的沟纹。图中大小变化仅作示意。",
+          "svg": "<g transform='translate(207 206) rotate(0) scale(1)'><g transform='translate(0 -86) rotate(30) scale(0.83)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#472321'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#884129' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#b66433' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#f0ac65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#f0ac65' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#472321' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#f0ac65' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g></g><g transform='translate(207 206) rotate(60) scale(1)'><g transform='translate(0 -86) rotate(30) scale(0.83)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#472321'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#884129' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#b66433' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#f0ac65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#f0ac65' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#472321' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#f0ac65' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g></g><g transform='translate(207 206) rotate(120) scale(1)'><g transform='translate(0 -86) rotate(30) scale(0.83)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#472321'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#884129' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#b66433' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#f0ac65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#f0ac65' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#472321' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#f0ac65' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g></g><g transform='translate(207 206) rotate(180) scale(1)'><g transform='translate(0 -86) rotate(30) scale(0.83)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#472321'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#884129' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#b66433' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#f0ac65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#f0ac65' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#472321' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#f0ac65' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g></g><g transform='translate(207 206) rotate(240) scale(1)'><g transform='translate(0 -86) rotate(30) scale(0.83)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#472321'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#884129' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#b66433' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#f0ac65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#f0ac65' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#472321' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#f0ac65' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g></g><g transform='translate(207 206) rotate(300) scale(1)'><g transform='translate(0 -86) rotate(30) scale(0.83)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#472321'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#884129' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#b66433' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#f0ac65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#f0ac65' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#472321' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#f0ac65' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g></g><g transform='translate(207 207) rotate(22) scale(0.74)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#472321'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#884129' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#b66433' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#f0ac65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#f0ac65' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#472321' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#f0ac65' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g>",
+          "enter": "fade",
+          "delay": 1.36,
+          "duration": 2.52,
+          "motion": {
+            "dx": 0,
+            "dy": 0,
+            "seconds": 3.4,
+            "delay": 0.56,
+            "scale": 1.06
+          }
+        },
+        {
+          "from": 1,
+          "alt": "烘焙时，生豆受热膨胀，颜色变深，逐渐产生熟悉的咖啡香气。",
+          "svg": "<g transform='translate(130 337) rotate(0) scale(0.63)'><path d='M0 43 Q-40 25 -13 -24 Q-10 -1 3 1 Q20 -21 10 -49 Q63 14 0 43' fill='#fa6831' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 43 Q-20 25 6 3 Q26 20 0 43' fill='#ffcb71' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(208 337) rotate(0) scale(0.63)'><path d='M0 43 Q-40 25 -13 -24 Q-10 -1 3 1 Q20 -21 10 -49 Q63 14 0 43' fill='#fa6831' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 43 Q-20 25 6 3 Q26 20 0 43' fill='#ffcb71' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(286 337) rotate(0) scale(0.63)'><path d='M0 43 Q-40 25 -13 -24 Q-10 -1 3 1 Q20 -21 10 -49 Q63 14 0 43' fill='#fa6831' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M0 43 Q-20 25 6 3 Q26 20 0 43' fill='#ffcb71' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/></g>",
+          "enter": "rise",
+          "delay": 0.15,
+          "duration": 0.86
+        },
+        {
+          "from": 2,
+          "alt": "冷却后的咖啡豆磨成小颗粒，水就能接触到更多表面。",
+          "svg": "<g transform='translate(436 203) rotate(0) scale(1)'><path d='M-30 0 H30 M16 -15 L30 0 16 15' fill='none' stroke='#ffcb71' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/></g>",
+          "enter": "draw",
+          "delay": 0,
+          "duration": 0.7
+        },
+        {
+          "from": 2,
+          "alt": "冷却后的咖啡豆磨成小颗粒，水就能接触到更多表面。",
+          "svg": "<g transform='translate(283 161) rotate(48) scale(0.78)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#472321'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#884129' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#b66433' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#f0ac65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#f0ac65' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#472321' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#f0ac65' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g><g transform='translate(255 116) rotate(-32) scale(0.59)'><ellipse cx='0' cy='0' rx='39' ry='56' fill='#472321'/><path d='M-1 -55 C46 -54 50 28 10 49 C-8 58 -37 36 -37 3 Q-37 -48 -1 -55' fill='#884129' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-5 -51 Q-39 -45 -33 13 Q-25 41 -1 46 Q10 26 -6 9 Q-22 -20 -5 -51' fill='#b66433' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M9 -48 Q46 -25 26 19 Q37 -18 9 -48' fill='#f0ac65' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M-9 -47 C-35 -24 -29 3 -27 8' fill='none' stroke='#f0ac65' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><path d='M2 -52 C-37 -13 35 13 1 51' fill='none' stroke='#472321' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M1 -47 C-26 -10 29 11 6 45' fill='none' stroke='#f0ac65' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></g>",
+          "enter": "fade",
+          "delay": 0,
+          "duration": 0.5,
+          "motion": {
+            "dx": 315,
+            "dy": -33,
+            "seconds": 2.67,
+            "delay": 0.33,
+            "scale": 0.68
+          }
+        },
+        {
+          "from": 2,
+          "alt": "比较整豆和咖啡粉。研磨粗细会影响水流和萃取。",
+          "svg": "<g transform='translate(620 371) rotate(0) scale(1.49)'><path d='M-97 6 Q-15 -45 94 6 Q0 25 -97 6' fill='#683525' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><ellipse cx='0' cy='11' rx='2' ry='2' fill='#b56537'/><ellipse cx='-1' cy='-8' rx='3' ry='3' fill='#452322'/><ellipse cx='-5' cy='-5' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-9' cy='7' rx='2' ry='2' fill='#b56537'/><ellipse cx='-14' cy='-13' rx='3' ry='3' fill='#452322'/><ellipse cx='-17' cy='-4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-18' cy='3' rx='2' ry='2' fill='#b56537'/><ellipse cx='-15' cy='-11' rx='3' ry='3' fill='#452322'/><ellipse cx='-8' cy='3' rx='4' ry='4' fill='#7f4534'/><ellipse cx='2' cy='4' rx='2' ry='2' fill='#b56537'/><ellipse cx='14' cy='-14' rx='3' ry='3' fill='#452322'/><ellipse cx='27' cy='3' rx='4' ry='4' fill='#7f4534'/><ellipse cx='38' cy='-3' rx='2' ry='2' fill='#b56537'/><ellipse cx='45' cy='-16' rx='3' ry='3' fill='#452322'/><ellipse cx='47' cy='10' rx='4' ry='4' fill='#7f4534'/><ellipse cx='42' cy='-3' rx='2' ry='2' fill='#b56537'/><ellipse cx='31' cy='-10' rx='3' ry='3' fill='#452322'/><ellipse cx='13' cy='8' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-8' cy='-9' rx='2' ry='2' fill='#b56537'/><ellipse cx='-31' cy='-10' rx='3' ry='3' fill='#452322'/><ellipse cx='-52' cy='5' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-69' cy='-8' rx='2' ry='2' fill='#b56537'/><ellipse cx='0' cy='-2' rx='3' ry='3' fill='#452322'/><ellipse cx='-3' cy='7' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-5' cy='-13' rx='2' ry='2' fill='#b56537'/><ellipse cx='-5' cy='-1' rx='3' ry='3' fill='#452322'/><ellipse cx='-2' cy='2' rx='4' ry='4' fill='#7f4534'/><ellipse cx='3' cy='-17' rx='2' ry='2' fill='#b56537'/><ellipse cx='11' cy='6' rx='3' ry='3' fill='#452322'/><ellipse cx='19' cy='3' rx='4' ry='4' fill='#7f4534'/><ellipse cx='27' cy='-13' rx='2' ry='2' fill='#b56537'/><ellipse cx='31' cy='6' rx='3' ry='3' fill='#452322'/><ellipse cx='32' cy='-4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='28' cy='-14' rx='2' ry='2' fill='#b56537'/><ellipse cx='18' cy='4' rx='3' ry='3' fill='#452322'/><ellipse cx='4' cy='-4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-13' cy='-7' rx='2' ry='2' fill='#b56537'/><ellipse cx='-30' cy='9' rx='3' ry='3' fill='#452322'/><ellipse cx='-46' cy='-10' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-58' cy='-7' rx='2' ry='2' fill='#b56537'/><ellipse cx='-63' cy='5' rx='3' ry='3' fill='#452322'/><ellipse cx='-59' cy='-15' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-47' cy='1' rx='2' ry='2' fill='#b56537'/><ellipse cx='-28' cy='7' rx='3' ry='3' fill='#452322'/><ellipse cx='0' cy='-13' rx='4' ry='4' fill='#7f4534'/><ellipse cx='1' cy='2' rx='2' ry='2' fill='#b56537'/><ellipse cx='4' cy='1' rx='3' ry='3' fill='#452322'/><ellipse cx='9' cy='-16' rx='4' ry='4' fill='#7f4534'/><ellipse cx='14' cy='2' rx='2' ry='2' fill='#b56537'/><ellipse cx='17' cy='2' rx='3' ry='3' fill='#452322'/><ellipse cx='18' cy='-11' rx='4' ry='4' fill='#7f4534'/><ellipse cx='15' cy='8' rx='2' ry='2' fill='#b56537'/><ellipse cx='9' cy='-5' rx='3' ry='3' fill='#452322'/><ellipse cx='-1' cy='-12' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-13' cy='6' rx='2' ry='2' fill='#b56537'/><ellipse cx='-26' cy='-12' rx='3' ry='3' fill='#452322'/><ellipse cx='-38' cy='-4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-45' cy='10' rx='2' ry='2' fill='#b56537'/><ellipse cx='-47' cy='-10' rx='3' ry='3' fill='#452322'/><ellipse cx='-43' cy='-4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-32' cy='5' rx='2' ry='2' fill='#b56537'/><ellipse cx='-15' cy='-15' rx='3' ry='3' fill='#452322'/><ellipse cx='7' cy='-3' rx='4' ry='4' fill='#7f4534'/><ellipse cx='30' cy='7' rx='2' ry='2' fill='#b56537'/><ellipse cx='51' cy='-12' rx='3' ry='3' fill='#452322'/><ellipse cx='68' cy='4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='0' cy='0' rx='2' ry='2' fill='#b56537'/><ellipse cx='3' cy='-14' rx='3' ry='3' fill='#452322'/><ellipse cx='5' cy='4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='5' cy='-6' rx='2' ry='2' fill='#b56537'/><ellipse cx='3' cy='-9' rx='3' ry='3' fill='#452322'/><ellipse cx='-3' cy='10' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-11' cy='-6' rx='2' ry='2' fill='#b56537'/><ellipse cx='-19' cy='-9' rx='3' ry='3' fill='#452322'/><ellipse cx='-26' cy='7' rx='4' ry='4' fill='#7f4534'/></g>",
+          "enter": "rise",
+          "delay": 3.07,
+          "duration": 1.46
+        },
+        {
+          "from": 3,
+          "alt": "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。",
+          "svg": "<g transform='translate(848 203) rotate(0) scale(1)'><path d='M-30 0 H30 M16 -15 L30 0 16 15' fill='none' stroke='#ffcb71' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/></g>",
+          "enter": "draw",
+          "delay": 0,
+          "duration": 0.7
+        },
+        {
+          "from": 3,
+          "alt": "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。",
+          "svg": "<g transform='translate(1050 81) rotate(0) scale(1.01)'><path d='M-97 6 Q-15 -45 94 6 Q0 25 -97 6' fill='#683525' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><ellipse cx='0' cy='11' rx='2' ry='2' fill='#b56537'/><ellipse cx='-1' cy='-8' rx='3' ry='3' fill='#452322'/><ellipse cx='-5' cy='-5' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-9' cy='7' rx='2' ry='2' fill='#b56537'/><ellipse cx='-14' cy='-13' rx='3' ry='3' fill='#452322'/><ellipse cx='-17' cy='-4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-18' cy='3' rx='2' ry='2' fill='#b56537'/><ellipse cx='-15' cy='-11' rx='3' ry='3' fill='#452322'/><ellipse cx='-8' cy='3' rx='4' ry='4' fill='#7f4534'/><ellipse cx='2' cy='4' rx='2' ry='2' fill='#b56537'/><ellipse cx='14' cy='-14' rx='3' ry='3' fill='#452322'/><ellipse cx='27' cy='3' rx='4' ry='4' fill='#7f4534'/><ellipse cx='38' cy='-3' rx='2' ry='2' fill='#b56537'/><ellipse cx='45' cy='-16' rx='3' ry='3' fill='#452322'/><ellipse cx='47' cy='10' rx='4' ry='4' fill='#7f4534'/><ellipse cx='42' cy='-3' rx='2' ry='2' fill='#b56537'/><ellipse cx='31' cy='-10' rx='3' ry='3' fill='#452322'/><ellipse cx='13' cy='8' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-8' cy='-9' rx='2' ry='2' fill='#b56537'/><ellipse cx='-31' cy='-10' rx='3' ry='3' fill='#452322'/><ellipse cx='-52' cy='5' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-69' cy='-8' rx='2' ry='2' fill='#b56537'/><ellipse cx='0' cy='-2' rx='3' ry='3' fill='#452322'/><ellipse cx='-3' cy='7' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-5' cy='-13' rx='2' ry='2' fill='#b56537'/><ellipse cx='-5' cy='-1' rx='3' ry='3' fill='#452322'/><ellipse cx='-2' cy='2' rx='4' ry='4' fill='#7f4534'/><ellipse cx='3' cy='-17' rx='2' ry='2' fill='#b56537'/><ellipse cx='11' cy='6' rx='3' ry='3' fill='#452322'/><ellipse cx='19' cy='3' rx='4' ry='4' fill='#7f4534'/><ellipse cx='27' cy='-13' rx='2' ry='2' fill='#b56537'/><ellipse cx='31' cy='6' rx='3' ry='3' fill='#452322'/><ellipse cx='32' cy='-4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='28' cy='-14' rx='2' ry='2' fill='#b56537'/><ellipse cx='18' cy='4' rx='3' ry='3' fill='#452322'/><ellipse cx='4' cy='-4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-13' cy='-7' rx='2' ry='2' fill='#b56537'/><ellipse cx='-30' cy='9' rx='3' ry='3' fill='#452322'/><ellipse cx='-46' cy='-10' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-58' cy='-7' rx='2' ry='2' fill='#b56537'/><ellipse cx='-63' cy='5' rx='3' ry='3' fill='#452322'/><ellipse cx='-59' cy='-15' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-47' cy='1' rx='2' ry='2' fill='#b56537'/><ellipse cx='-28' cy='7' rx='3' ry='3' fill='#452322'/><ellipse cx='0' cy='-13' rx='4' ry='4' fill='#7f4534'/><ellipse cx='1' cy='2' rx='2' ry='2' fill='#b56537'/><ellipse cx='4' cy='1' rx='3' ry='3' fill='#452322'/><ellipse cx='9' cy='-16' rx='4' ry='4' fill='#7f4534'/><ellipse cx='14' cy='2' rx='2' ry='2' fill='#b56537'/><ellipse cx='17' cy='2' rx='3' ry='3' fill='#452322'/><ellipse cx='18' cy='-11' rx='4' ry='4' fill='#7f4534'/><ellipse cx='15' cy='8' rx='2' ry='2' fill='#b56537'/><ellipse cx='9' cy='-5' rx='3' ry='3' fill='#452322'/><ellipse cx='-1' cy='-12' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-13' cy='6' rx='2' ry='2' fill='#b56537'/><ellipse cx='-26' cy='-12' rx='3' ry='3' fill='#452322'/><ellipse cx='-38' cy='-4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-45' cy='10' rx='2' ry='2' fill='#b56537'/><ellipse cx='-47' cy='-10' rx='3' ry='3' fill='#452322'/><ellipse cx='-43' cy='-4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-32' cy='5' rx='2' ry='2' fill='#b56537'/><ellipse cx='-15' cy='-15' rx='3' ry='3' fill='#452322'/><ellipse cx='7' cy='-3' rx='4' ry='4' fill='#7f4534'/><ellipse cx='30' cy='7' rx='2' ry='2' fill='#b56537'/><ellipse cx='51' cy='-12' rx='3' ry='3' fill='#452322'/><ellipse cx='68' cy='4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='0' cy='0' rx='2' ry='2' fill='#b56537'/><ellipse cx='3' cy='-14' rx='3' ry='3' fill='#452322'/><ellipse cx='5' cy='4' rx='4' ry='4' fill='#7f4534'/><ellipse cx='5' cy='-6' rx='2' ry='2' fill='#b56537'/><ellipse cx='3' cy='-9' rx='3' ry='3' fill='#452322'/><ellipse cx='-3' cy='10' rx='4' ry='4' fill='#7f4534'/><ellipse cx='-11' cy='-6' rx='2' ry='2' fill='#b56537'/><ellipse cx='-19' cy='-9' rx='3' ry='3' fill='#452322'/><ellipse cx='-26' cy='7' rx='4' ry='4' fill='#7f4534'/></g>",
+          "enter": "rise",
+          "delay": 0.31,
+          "duration": 0.73
+        },
+        {
+          "from": 3,
+          "alt": "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。",
+          "svg": "<path d='M1190 12 H1081 Q1033 12 1033 69 H1047 Q1047 32 1080 32 H1190 Z' fill='#8ed8ed' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M1135 10 H1208 Q1199 45 1161 44 L1110 37 H1079 L1086 14 Z' fill='#85ad9c' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/><path d='M1028 74 q18 -6 39 2' fill='none' stroke='#b2e7fa' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/>",
+          "enter": "fade",
+          "delay": 0.87,
+          "duration": 0.5
+        },
+        {
+          "from": 3,
+          "alt": "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。",
+          "svg": "<ellipse cx='1055' cy='236' rx='93' ry='18' fill='#803f2a'/><ellipse cx='1052' cy='235' rx='81' ry='15' fill='#4e2921'/><path d='M999 231 Q1040 219 1092 232' fill='none' stroke='#da8649' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/>",
+          "enter": "fade",
+          "delay": 1.32,
+          "duration": 2.46
+        },
+        {
+          "from": 3,
+          "alt": "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。",
+          "svg": "<path d='M1055 200 v33' fill='none' stroke='#e98d4b' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/>",
+          "enter": "draw",
+          "delay": 1.3,
+          "duration": 0.7
+        },
+        {
+          "from": 3,
+          "alt": "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。",
+          "svg": "<path d='M962 196 Q928 175 961 146 T958 93 M1150 197 Q1191 163 1158 145 T1168 84' fill='none' stroke='#f7eacc' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/>",
+          "enter": "fade",
+          "delay": 3.38,
+          "duration": 1.6,
+          "motion": {
+            "dx": 0,
+            "dy": -29,
+            "seconds": 3.93,
+            "delay": 3.7,
+            "scale": 1
+          }
+        },
+        {
+          "from": 3,
+          "alt": "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。",
+          "svg": "<g transform='translate(1055 201) rotate(0) scale(0.8)'><path d='M0 -6 Q-12 8 0 9 Q12 8 0 -6' fill='#f4bc75' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/></g>",
+          "enter": "fade",
+          "delay": 2,
+          "duration": 0.2,
+          "motion": {
+            "dx": 0,
+            "dy": 33,
+            "seconds": 0.9,
+            "delay": 2,
+            "scale": 1
+          }
+        },
+        {
+          "from": 3,
+          "alt": "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。",
+          "svg": "<g transform='translate(1055 201) rotate(0) scale(0.8)'><path d='M0 -6 Q-12 8 0 9 Q12 8 0 -6' fill='#f4bc75' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/></g>",
+          "enter": "fade",
+          "delay": 3.19,
+          "duration": 0.2,
+          "motion": {
+            "dx": 0,
+            "dy": 33,
+            "seconds": 0.9,
+            "delay": 3.19,
+            "scale": 1
+          }
+        },
+        {
+          "from": 3,
+          "alt": "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。",
+          "svg": "<g transform='translate(1055 201) rotate(0) scale(0.8)'><path d='M0 -6 Q-12 8 0 9 Q12 8 0 -6' fill='#f4bc75' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/></g>",
+          "enter": "fade",
+          "delay": 4.38,
+          "duration": 0.2,
+          "motion": {
+            "dx": 0,
+            "dy": 33,
+            "seconds": 0.9,
+            "delay": 4.38,
+            "scale": 1
+          }
+        },
+        {
+          "from": 3,
+          "alt": "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。",
+          "svg": "<g transform='translate(1055 201) rotate(0) scale(0.8)'><path d='M0 -6 Q-12 8 0 9 Q12 8 0 -6' fill='#f4bc75' stroke='none' stroke-width='0' stroke-linejoin='round' stroke-linecap='round'/></g>",
+          "enter": "fade",
+          "delay": 5.57,
+          "duration": 0.2,
+          "motion": {
+            "dx": 0,
+            "dy": 33,
+            "seconds": 0.9,
+            "delay": 5.57,
+            "scale": 1
+          }
+        }
+      ]
+    }
+  ],
+  "translations": {
+    "en": {
+      "一杯咖啡的全球旅行": "A cup of coffee travels the world",
+      "从巴西到葡萄牙": "From Brazil to Portugal",
+      "红果怎样变成远渡重洋的生豆？": "How do red cherries become green beans ready to ship?",
+      "采收红果": "Harvest",
+      "取出生豆": "Process",
+      "跨越大西洋": "Cross the Atlantic",
+      "巴西": "Brazil",
+      "葡萄牙": "Portugal",
+      "示例航线": "Sample route",
+      "在巴西的咖啡园里，工人摘下成熟的红果。咖啡豆就藏在果肉里。": "On a Brazilian farm, workers pick ripe red coffee cherries. The beans are inside the fruit.",
+      "请看枝头。我们把咖啡树的种子叫作咖啡豆。": "Look at the branch. Coffee beans are the seeds of the coffee plant.",
+      "这批果实去掉果皮和果肉，洗净、干燥后再脱壳，露出浅绿色的生豆。": "This batch is pulped, washed and dried. Hulling reveals the pale green beans.",
+      "这里简化了水洗法。其他处理法的干燥顺序可能不同。": "This is a simplified washed process. Other methods may dry the fruit earlier.",
+      "生豆装袋后从巴西出港，乘船横渡大西洋，抵达葡萄牙。": "Bags of green coffee leave Brazil by ship, cross the Atlantic and reach Portugal.",
+      "沿金线看船的去向。航线为示意，不代表实时船位或贸易数据。": "Follow the gold line. This illustrative route shows no live positions or trade figures.",
+      "生豆怎样变成一杯咖啡？": "How do green beans become a cup of coffee?",
+      "烘焙": "Roast",
+      "研磨": "Grind",
+      "冲煮": "Brew",
+      "烘焙时，生豆受热膨胀，颜色变深，逐渐产生熟悉的咖啡香气。": "As the beans roast, they expand, darken and develop the aroma of coffee.",
+      "观察豆子中间的沟纹。图中大小变化仅作示意。": "Watch the crease in each bean. The change in size is illustrative.",
+      "冷却后的咖啡豆磨成小颗粒，水就能接触到更多表面。": "Grinding the cooled beans exposes more surface to water.",
+      "比较整豆和咖啡粉。研磨粗细会影响水流和萃取。": "Compare whole beans and grounds. Grind size affects water flow and extraction.",
+      "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。": "Hot water dissolves flavor compounds as it passes through the grounds. Coffee drips into the cup.",
+      "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。": "The filter catches most solid particles. The flavor in the cup began in the seeds of a red cherry."
+    },
+    "zh-TW": {
+      "一杯咖啡的全球旅行": "一杯咖啡的全球旅行",
+      "从巴西到葡萄牙": "從巴西到葡萄牙",
+      "红果怎样变成远渡重洋的生豆？": "紅果怎麼變成可以海運的生豆？",
+      "采收红果": "採收紅果",
+      "取出生豆": "取出生豆",
+      "跨越大西洋": "跨越大西洋",
+      "巴西": "巴西",
+      "葡萄牙": "葡萄牙",
+      "示例航线": "示意航線",
+      "在巴西的咖啡园里，工人摘下成熟的红果。咖啡豆就藏在果肉里。": "在巴西的咖啡園裡，工人摘下成熟的紅果。咖啡豆就藏在果肉裡。",
+      "请看枝头。我们把咖啡树的种子叫作咖啡豆。": "請看枝頭。我們把咖啡樹的種子稱為咖啡豆。",
+      "这批果实去掉果皮和果肉，洗净、干燥后再脱壳，露出浅绿色的生豆。": "這批果實去掉果皮和果肉，洗淨、乾燥後再脫殼，露出淺綠色的生豆。",
+      "这里简化了水洗法。其他处理法的干燥顺序可能不同。": "這裡簡化了水洗法。其他處理法的乾燥順序可能不同。",
+      "生豆装袋后从巴西出港，乘船横渡大西洋，抵达葡萄牙。": "生豆裝袋後從巴西出港，乘船橫渡大西洋，抵達葡萄牙。",
+      "沿金线看船的去向。航线为示意，不代表实时船位或贸易数据。": "沿金線看船的去向。航線為示意，不代表即時船位或貿易數據。",
+      "生豆怎样变成一杯咖啡？": "生豆怎麼變成一杯咖啡？",
+      "烘焙": "烘焙",
+      "研磨": "研磨",
+      "冲煮": "沖煮",
+      "烘焙时，生豆受热膨胀，颜色变深，逐渐产生熟悉的咖啡香气。": "烘焙時，生豆受熱膨脹，顏色變深，逐漸產生熟悉的咖啡香氣。",
+      "观察豆子中间的沟纹。图中大小变化仅作示意。": "觀察豆子中間的溝紋。圖中大小變化僅為示意。",
+      "冷却后的咖啡豆磨成小颗粒，水就能接触到更多表面。": "冷卻後的咖啡豆磨成小顆粒，水就能接觸到更多表面。",
+      "比较整豆和咖啡粉。研磨粗细会影响水流和萃取。": "比較整豆和咖啡粉。研磨粗細會影響水流與萃取。",
+      "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。": "熱水穿過咖啡粉，帶走可溶的風味物質。咖啡一滴滴落入杯中。",
+      "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。": "濾紙留下大部分固體顆粒。回想樹上的紅果，杯中的味道來自它的種子。"
+    },
+    "ja": {
+      "一杯咖啡的全球旅行": "一杯のコーヒーの世界旅行",
+      "从巴西到葡萄牙": "ブラジルからポルトガルへ",
+      "红果怎样变成远渡重洋的生豆？": "赤い実はどうやって輸出用の生豆になる？",
+      "采收红果": "収穫",
+      "取出生豆": "精製",
+      "跨越大西洋": "大西洋を渡る",
+      "巴西": "ブラジル",
+      "葡萄牙": "ポルトガル",
+      "示例航线": "航路の例",
+      "在巴西的咖啡园里，工人摘下成熟的红果。咖啡豆就藏在果肉里。": "ブラジルの農園で赤く熟した実を摘みます。豆は果肉に包まれています。",
+      "请看枝头。我们把咖啡树的种子叫作咖啡豆。": "枝先を見てください。コーヒー豆はコーヒーノキの種です。",
+      "这批果实去掉果皮和果肉，洗净、干燥后再脱壳，露出浅绿色的生豆。": "果皮と果肉を取り除き、水洗いして乾燥させます。殻をむくと淡い緑の生豆が現れます。",
+      "这里简化了水洗法。其他处理法的干燥顺序可能不同。": "水洗式の略図です。別の方法では乾燥の順序が変わります。",
+      "生豆装袋后从巴西出港，乘船横渡大西洋，抵达葡萄牙。": "袋詰めした生豆がブラジルから船で大西洋を渡り、ポルトガルに着きます。",
+      "沿金线看船的去向。航线为示意，不代表实时船位或贸易数据。": "金色の線を追いましょう。航路は例で、実際の船の位置や貿易統計は示していません。",
+      "生豆怎样变成一杯咖啡？": "生豆はどうやって一杯のコーヒーになる？",
+      "烘焙": "焙煎",
+      "研磨": "挽く",
+      "冲煮": "抽出",
+      "烘焙时，生豆受热膨胀，颜色变深，逐渐产生熟悉的咖啡香气。": "生豆は熱で膨らみ、色が濃くなってコーヒーの香りが生まれます。",
+      "观察豆子中间的沟纹。图中大小变化仅作示意。": "豆の中央の溝に注目してください。大きさの変化は模式的です。",
+      "冷却后的咖啡豆磨成小颗粒，水就能接触到更多表面。": "冷ました豆を細かく挽くと、お湯が触れる面積が増えます。",
+      "比较整豆和咖啡粉。研磨粗细会影响水流和萃取。": "豆と粉を比べましょう。粒の大きさは湯の流れや抽出に影響します。",
+      "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。": "お湯が粉を通り、風味成分を溶かします。コーヒーがカップに滴ります。",
+      "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。": "フィルターが粉の大部分を受け止めます。カップの風味のもとは赤い実の種です。"
+    },
+    "ko": {
+      "一杯咖啡的全球旅行": "커피 한 잔의 세계 여행",
+      "从巴西到葡萄牙": "브라질에서 포르투갈까지",
+      "红果怎样变成远渡重洋的生豆？": "빨간 열매는 어떻게 바다를 건널 생두가 될까요?",
+      "采收红果": "수확",
+      "取出生豆": "가공",
+      "跨越大西洋": "대서양 횡단",
+      "巴西": "브라질",
+      "葡萄牙": "포르투갈",
+      "示例航线": "항로 예시",
+      "在巴西的咖啡园里，工人摘下成熟的红果。咖啡豆就藏在果肉里。": "브라질 농장에서 잘 익은 빨간 열매를 땁니다. 과육 속에 커피콩이 들어 있어요.",
+      "请看枝头。我们把咖啡树的种子叫作咖啡豆。": "가지를 보세요. 커피콩은 커피나무의 씨앗입니다.",
+      "这批果实去掉果皮和果肉，洗净、干燥后再脱壳，露出浅绿色的生豆。": "껍질과 과육을 제거하고 씻어 말린 뒤 속껍질을 벗기면 연녹색 생두가 나옵니다.",
+      "这里简化了水洗法。其他处理法的干燥顺序可能不同。": "수세식 가공을 단순화했습니다. 다른 방식에서는 건조 순서가 달라질 수 있습니다.",
+      "生豆装袋后从巴西出港，乘船横渡大西洋，抵达葡萄牙。": "포장한 생두를 브라질에서 배에 싣고 대서양을 건너 포르투갈로 운반합니다.",
+      "沿金线看船的去向。航线为示意，不代表实时船位或贸易数据。": "금색 선을 따라가 보세요. 예시 항로이며 실제 선박 위치나 무역 통계와는 무관합니다.",
+      "生豆怎样变成一杯咖啡？": "생두는 어떻게 커피 한 잔이 될까요?",
+      "烘焙": "로스팅",
+      "研磨": "분쇄",
+      "冲煮": "추출",
+      "烘焙时，生豆受热膨胀，颜色变深，逐渐产生熟悉的咖啡香气。": "생두에 열을 가하면 부풀고 색이 짙어지면서 커피 향이 납니다.",
+      "观察豆子中间的沟纹。图中大小变化仅作示意。": "콩 가운데의 홈을 보세요. 크기 변화는 설명을 위한 예시입니다.",
+      "冷却后的咖啡豆磨成小颗粒，水就能接触到更多表面。": "식힌 커피콩을 갈면 물과 닿는 표면적이 넓어집니다.",
+      "比较整豆和咖啡粉。研磨粗细会影响水流和萃取。": "원두와 가루를 비교하세요. 분쇄 굵기는 물의 흐름과 추출에 영향을 줍니다.",
+      "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。": "뜨거운 물이 커피 가루를 지나며 맛과 향 성분을 녹입니다. 커피가 잔에 떨어집니다.",
+      "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。": "필터가 대부분의 고체 입자를 걸러 냅니다. 잔에 담긴 풍미는 빨간 열매 속 씨앗에서 시작됐어요."
+    },
+    "es": {
+      "一杯咖啡的全球旅行": "La vuelta al mundo de una taza de café",
+      "从巴西到葡萄牙": "De Brasil a Portugal",
+      "红果怎样变成远渡重洋的生豆？": "¿Cómo pasa el fruto rojo a ser un grano verde listo para viajar?",
+      "采收红果": "Cosecha",
+      "取出生豆": "Procesado",
+      "跨越大西洋": "Cruzar el Atlántico",
+      "巴西": "Brasil",
+      "葡萄牙": "Portugal",
+      "示例航线": "Ruta ilustrativa",
+      "在巴西的咖啡园里，工人摘下成熟的红果。咖啡豆就藏在果肉里。": "En una finca de Brasil se recogen las cerezas maduras. Los granos están dentro del fruto.",
+      "请看枝头。我们把咖啡树的种子叫作咖啡豆。": "Mira la rama. Los granos de café son las semillas del cafeto.",
+      "这批果实去掉果皮和果肉，洗净、干燥后再脱壳，露出浅绿色的生豆。": "Se retiran la piel y la pulpa, se lava y se seca el café. Al quitar el pergamino aparecen los granos verdes.",
+      "这里简化了水洗法。其他处理法的干燥顺序可能不同。": "Se simplifica el método lavado. Con otros métodos, el secado puede realizarse antes.",
+      "生豆装袋后从巴西出港，乘船横渡大西洋，抵达葡萄牙。": "Los sacos de café verde salen de Brasil en barco, cruzan el Atlántico y llegan a Portugal.",
+      "沿金线看船的去向。航线为示意，不代表实时船位或贸易数据。": "Sigue la línea dorada. La ruta es ilustrativa y no muestra posiciones reales ni cifras comerciales.",
+      "生豆怎样变成一杯咖啡？": "¿Cómo se transforma el grano verde en una taza de café?",
+      "烘焙": "Tueste",
+      "研磨": "Molienda",
+      "冲煮": "Preparación",
+      "烘焙时，生豆受热膨胀，颜色变深，逐渐产生熟悉的咖啡香气。": "Con el tueste, los granos se expanden, se oscurecen y desarrollan el aroma del café.",
+      "观察豆子中间的沟纹。图中大小变化仅作示意。": "Fíjate en la hendidura del grano. El cambio de tamaño es ilustrativo.",
+      "冷却后的咖啡豆磨成小颗粒，水就能接触到更多表面。": "Al moler los granos ya fríos, aumenta la superficie en contacto con el agua.",
+      "比较整豆和咖啡粉。研磨粗细会影响水流和萃取。": "Compara el grano con el café molido. El tamaño de las partículas afecta al flujo de agua y a la extracción.",
+      "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。": "El agua caliente atraviesa el café molido y disuelve compuestos que le dan sabor. El café gotea en la taza.",
+      "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。": "El filtro retiene casi todas las partículas sólidas. El sabor de la taza empezó en las semillas de un fruto rojo."
+    },
+    "fr": {
+      "一杯咖啡的全球旅行": "Le tour du monde d’une tasse de café",
+      "从巴西到葡萄牙": "Du Brésil au Portugal",
+      "红果怎样变成远渡重洋的生豆？": "Comment la cerise rouge devient-elle un grain vert prêt à voyager ?",
+      "采收红果": "Récolte",
+      "取出生豆": "Traitement",
+      "跨越大西洋": "Traversée de l’Atlantique",
+      "巴西": "Brésil",
+      "葡萄牙": "Portugal",
+      "示例航线": "Trajet indicatif",
+      "在巴西的咖啡园里，工人摘下成熟的红果。咖啡豆就藏在果肉里。": "Au Brésil, on cueille les cerises rouges bien mûres. Les grains se cachent dans la pulpe.",
+      "请看枝头。我们把咖啡树的种子叫作咖啡豆。": "Regardez la branche. Les grains de café sont les graines du caféier.",
+      "这批果实去掉果皮和果肉，洗净、干燥后再脱壳，露出浅绿色的生豆。": "On dépulpe, on lave et on sèche le café. Une fois la parche retirée, les grains vert pâle apparaissent.",
+      "这里简化了水洗法。其他处理法的干燥顺序可能不同。": "Le procédé lavé est simplifié ici. D’autres méthodes font sécher le fruit plus tôt.",
+      "生豆装袋后从巴西出港，乘船横渡大西洋，抵达葡萄牙。": "Les sacs de café vert quittent le Brésil en bateau, traversent l’Atlantique et arrivent au Portugal.",
+      "沿金线看船的去向。航线为示意，不代表实时船位或贸易数据。": "Suivez la ligne dorée. Ce trajet est une illustration, sans suivi en temps réel ni données commerciales.",
+      "生豆怎样变成一杯咖啡？": "Comment passe-t-on du grain vert à la tasse ?",
+      "烘焙": "Torréfaction",
+      "研磨": "Mouture",
+      "冲煮": "Infusion",
+      "烘焙时，生豆受热膨胀，颜色变深，逐渐产生熟悉的咖啡香气。": "À la torréfaction, les grains gonflent, brunissent et développent leurs arômes.",
+      "观察豆子中间的沟纹。图中大小变化仅作示意。": "Observez le sillon du grain. La variation de taille est schématique.",
+      "冷却后的咖啡豆磨成小颗粒，水就能接触到更多表面。": "Moudre les grains refroidis augmente la surface en contact avec l’eau.",
+      "比较整豆和咖啡粉。研磨粗细会影响水流和萃取。": "Comparez les grains et la mouture. Sa finesse influe sur le débit et l’extraction.",
+      "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。": "L’eau chaude traverse la mouture et dissout les composés aromatiques. Le café tombe goutte à goutte dans la tasse.",
+      "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。": "Le filtre retient la plupart des particules solides. Le goût de la tasse vient des graines d’un fruit rouge."
+    },
+    "de": {
+      "一杯咖啡的全球旅行": "Die Weltreise einer Tasse Kaffee",
+      "从巴西到葡萄牙": "Von Brasilien nach Portugal",
+      "红果怎样变成远渡重洋的生豆？": "Wie wird aus der roten Kirsche eine versandfertige Rohbohne?",
+      "采收红果": "Ernte",
+      "取出生豆": "Aufbereitung",
+      "跨越大西洋": "Über den Atlantik",
+      "巴西": "Brasilien",
+      "葡萄牙": "Portugal",
+      "示例航线": "Beispielroute",
+      "在巴西的咖啡园里，工人摘下成熟的红果。咖啡豆就藏在果肉里。": "Auf einer brasilianischen Farm werden reife rote Kaffeekirschen gepflückt. Die Bohnen stecken im Fruchtfleisch.",
+      "请看枝头。我们把咖啡树的种子叫作咖啡豆。": "Schau auf den Zweig. Kaffeebohnen sind die Samen der Kaffeepflanze.",
+      "这批果实去掉果皮和果肉，洗净、干燥后再脱壳，露出浅绿色的生豆。": "Nach dem Entpulpen, Waschen und Trocknen wird die Pergamenthaut entfernt. Die hellgrünen Bohnen kommen zum Vorschein.",
+      "这里简化了水洗法。其他处理法的干燥顺序可能不同。": "Hier ist die nasse Aufbereitung vereinfacht dargestellt. Andere Verfahren trocknen die Früchte früher.",
+      "生豆装袋后从巴西出港，乘船横渡大西洋，抵达葡萄牙。": "Die Säcke mit Rohkaffee reisen per Schiff von Brasilien über den Atlantik nach Portugal.",
+      "沿金线看船的去向。航线为示意，不代表实时船位或贸易数据。": "Folge der goldenen Linie. Die Route ist ein Beispiel ohne Live-Positionen oder Handelsdaten.",
+      "生豆怎样变成一杯咖啡？": "Wie wird aus Rohkaffee eine Tasse Kaffee?",
+      "烘焙": "Rösten",
+      "研磨": "Mahlen",
+      "冲煮": "Brühen",
+      "烘焙时，生豆受热膨胀，颜色变深，逐渐产生熟悉的咖啡香气。": "Beim Rösten werden die Bohnen größer und dunkler. Das typische Kaffeearoma entsteht.",
+      "观察豆子中间的沟纹。图中大小变化仅作示意。": "Beachte die Furche der Bohne. Die Größenänderung ist schematisch.",
+      "冷却后的咖啡豆磨成小颗粒，水就能接触到更多表面。": "Mahlen vergrößert die Fläche der abgekühlten Bohnen, die mit Wasser in Kontakt kommt.",
+      "比较整豆和咖啡粉。研磨粗细会影响水流和萃取。": "Vergleiche Bohnen und Pulver. Der Mahlgrad beeinflusst Wasserfluss und Extraktion.",
+      "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。": "Heißes Wasser löst beim Durchfließen des Pulvers Geschmacksstoffe heraus. Kaffee tropft in die Tasse.",
+      "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。": "Der Filter hält die meisten festen Teilchen zurück. Der Geschmack in deiner Tasse stammt aus den Samen einer roten Frucht."
+    },
+    "pt-BR": {
+      "一杯咖啡的全球旅行": "A viagem de uma xícara de café pelo mundo",
+      "从巴西到葡萄牙": "Do Brasil a Portugal",
+      "红果怎样变成远渡重洋的生豆？": "Como a cereja vermelha vira um grão verde pronto para viajar?",
+      "采收红果": "Colheita",
+      "取出生豆": "Beneficiamento",
+      "跨越大西洋": "Cruzar o Atlântico",
+      "巴西": "Brasil",
+      "葡萄牙": "Portugal",
+      "示例航线": "Rota ilustrativa",
+      "在巴西的咖啡园里，工人摘下成熟的红果。咖啡豆就藏在果肉里。": "Numa fazenda brasileira, colhem-se as cerejas maduras. Os grãos estão dentro da polpa.",
+      "请看枝头。我们把咖啡树的种子叫作咖啡豆。": "Olhe o galho. Os grãos de café são as sementes do cafeeiro.",
+      "这批果实去掉果皮和果肉，洗净、干燥后再脱壳，露出浅绿色的生豆。": "Depois de despolpar, lavar e secar o café, retira-se o pergaminho. Aparecem os grãos verde-claros.",
+      "这里简化了水洗法。其他处理法的干燥顺序可能不同。": "É uma versão simplificada do método lavado. Outros métodos podem secar o fruto antes.",
+      "生豆装袋后从巴西出港，乘船横渡大西洋，抵达葡萄牙。": "O café verde ensacado sai do Brasil de navio, cruza o Atlântico e chega a Portugal.",
+      "沿金线看船的去向。航线为示意，不代表实时船位或贸易数据。": "Siga a linha dourada. A rota é ilustrativa e não mostra posições reais nem dados comerciais.",
+      "生豆怎样变成一杯咖啡？": "Como o grão verde vira uma xícara de café?",
+      "烘焙": "Torra",
+      "研磨": "Moagem",
+      "冲煮": "Preparo",
+      "烘焙时，生豆受热膨胀，颜色变深，逐渐产生熟悉的咖啡香气。": "Na torra, os grãos se expandem, escurecem e desenvolvem o aroma do café.",
+      "观察豆子中间的沟纹。图中大小变化仅作示意。": "Observe o sulco no grão. A mudança de tamanho é ilustrativa.",
+      "冷却后的咖啡豆磨成小颗粒，水就能接触到更多表面。": "Moer os grãos já frios aumenta a área de contato com a água.",
+      "比较整豆和咖啡粉。研磨粗细会影响水流和萃取。": "Compare os grãos e o pó. A moagem afeta o fluxo da água e a extração.",
+      "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。": "A água quente atravessa o pó e dissolve compostos que dão sabor. O café pinga na xícara.",
+      "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。": "O filtro retém a maior parte das partículas sólidas. O sabor na xícara começou nas sementes de um fruto vermelho."
+    },
+    "ru": {
+      "一杯咖啡的全球旅行": "Кругосветное путешествие чашки кофе",
+      "从巴西到葡萄牙": "Из Бразилии в Португалию",
+      "红果怎样变成远渡重洋的生豆？": "Как из красных ягод получают зелёные зёрна для отправки за океан?",
+      "采收红果": "Сбор",
+      "取出生豆": "Обработка",
+      "跨越大西洋": "Через Атлантику",
+      "巴西": "Бразилия",
+      "葡萄牙": "Португалия",
+      "示例航线": "Пример маршрута",
+      "在巴西的咖啡园里，工人摘下成熟的红果。咖啡豆就藏在果肉里。": "На бразильской ферме собирают спелые красные ягоды кофе. В мякоти спрятаны зёрна.",
+      "请看枝头。我们把咖啡树的种子叫作咖啡豆。": "Посмотрите на ветку. Кофейные зёрна — семена кофейного дерева.",
+      "这批果实去掉果皮和果肉，洗净、干燥后再脱壳，露出浅绿色的生豆。": "Ягоды очищают от кожицы и мякоти, затем промывают и сушат. Под пергаментной оболочкой видны светло-зелёные зёрна.",
+      "这里简化了水洗法。其他处理法的干燥顺序可能不同。": "Это упрощённая схема мытой обработки. При других способах сушка возможна раньше.",
+      "生豆装袋后从巴西出港，乘船横渡大西洋，抵达葡萄牙。": "Мешки с зелёным кофе отправляются на корабле из Бразилии через Атлантику в Португалию.",
+      "沿金线看船的去向。航线为示意，不代表实时船位或贸易数据。": "Проследите за золотой линией. Это пример маршрута без данных о движении судов и торговле.",
+      "生豆怎样变成一杯咖啡？": "Как из зелёных зёрен получается чашка кофе?",
+      "烘焙": "Обжарка",
+      "研磨": "Помол",
+      "冲煮": "Заваривание",
+      "烘焙时，生豆受热膨胀，颜色变深，逐渐产生熟悉的咖啡香气。": "При обжарке зёрна увеличиваются в объёме, темнеют и приобретают кофейный аромат.",
+      "观察豆子中间的沟纹。图中大小变化仅作示意。": "Обратите внимание на бороздку. Изменение размера показано условно.",
+      "冷却后的咖啡豆磨成小颗粒，水就能接触到更多表面。": "После охлаждения зёрна мелют. Увеличивается площадь поверхности, доступная воде.",
+      "比较整豆和咖啡粉。研磨粗细会影响水流和萃取。": "Сравните зёрна и молотый кофе. Помол влияет на поток воды и экстракцию.",
+      "热水穿过咖啡粉，带走可溶的风味物质。咖啡一滴滴落入杯中。": "Горячая вода проходит сквозь молотый кофе и растворяет вкусовые вещества. Кофе капает в чашку.",
+      "滤纸留下大部分固体颗粒。回想树上的红果，杯中的味道来自它的种子。": "Фильтр задерживает большую часть твёрдых частиц. Вкус напитка берёт начало в семенах красной ягоды."
+    }
+  }
+}

@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>双模式演示</title>
+<style>
+:root{color-scheme:dark;--bg:#061819;--panel:#0b2424;--mint:#a3f4cf;--fg:#effbf5;--dim:#b3d0c8;--border:#305451;--gold:#ffdb94}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);background:#061819;background:radial-gradient(ellipse at 50% -50%,#1b413e,transparent 72%),var(--bg)}
+button,select,input{font:inherit;color:inherit}
+button,select{background:#102e2e;border:1px solid var(--border);border-radius:8px;padding:.5em .78em;cursor:pointer;font-weight:600;white-space:nowrap}
+button:hover:not(:disabled),select:hover{background:#1d4440;border-color:#5d9382}
+button:disabled{cursor:default;opacity:.38}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed="true"]{color:var(--mint);border-color:var(--mint)}
+#app{display:flex;flex-direction:column;justify-content:safe center;align-items:center;padding:14px 2%;gap:10px;min-height:100dvh;outline:none;font-variant-numeric:tabular-nums}
+#app:fullscreen{background:var(--bg);padding:7px 1%;overflow:auto}
+#app:fullscreen #brand{display:none}
+#brand,#controls,.stage{width:min(100%,1560px)}
+#brand{display:flex;align-items:center;gap:11px;font-size:14px;color:var(--dim);line-height:1.4}
+#brand strong{font-size:15px;font-weight:720;color:var(--fg)}
+#brand svg{color:var(--mint);width:26px;flex:none}
+#brand #mode-name{margin-left:auto;color:var(--mint);white-space:nowrap}
+.stage{position:relative;flex:none;container-type:inline-size;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 20px 80px #01101040}
+.stage header{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.96cqw 3.05cqw 0;color:var(--mint);font-weight:700;font-size:1.32cqw}
+#chapter{flex:1;min-width:0;overflow-wrap:anywhere}
+#locale-picker{display:inline-flex;align-items:center;gap:.42em;color:var(--mint);position:relative;font-size:clamp(13px,1.15cqw,18px)}
+#locale-picker svg{position:absolute;width:1.25em;height:1.25em;left:.58em;pointer-events:none}
+#language{padding:.3em .52em .3em 2.15em;border-radius:.62em;background:#123635;max-width:44vw}
+#language option{color:var(--fg);background:var(--panel)}
+#source{color:var(--gold);font-size:.86em;line-height:1.3}
+#brand strong,#subtitle{overflow-wrap:anywhere}
+#brand #mode-name{max-width:33%;white-space:normal;text-align:right}
+:lang(ko){word-break:keep-all}
+#drawing:lang(ko){font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+#drawing:lang(ja){font-family:"Yu Gothic","Meiryo",sans-serif}
+#drawing:lang(zh-TW){font-family:"Microsoft JhengHei","PingFang TC",sans-serif}
+#drawing:not(:lang(zh)):not(:lang(ko)):not(:lang(ja)){font-family:Arial,system-ui,sans-serif}
+#counter{color:var(--dim);white-space:nowrap}
+h1{padding:.56cqw 3.05cqw 1.15cqw;font-size:3.13cqw;letter-spacing:-.02em;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
+#visual{position:relative;width:100%}
+#drawing{display:block;width:100%;height:auto;aspect-ratio:8/3;background:#0b2424;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+#caption{display:flex;align-items:center;min-height:6.45cqw;margin:0 3.05cqw;font-size:1.8cqw;line-height:1.43;font-weight:610;text-wrap:pretty;overflow-wrap:anywhere;padding:.65cqw 0 .87cqw;border-top:1px solid var(--border)}
+#steps{display:flex;gap:.5cqw;padding:0 3.05cqw;overflow-x:auto;scrollbar-width:thin;scroll-padding-inline:3cqw}
+#steps button{flex:auto;display:flex;align-items:center;justify-content:center;gap:.58em;font-size:clamp(12px,1.26cqw,21px);padding:.43em .72em;line-height:1.2;color:var(--dim);border-radius:.52em}
+#steps button[aria-current="step"]{background:var(--mint);color:#10322c;border-color:var(--mint)}
+#steps b{font-size:.85em;opacity:.76}
+#steps button:focus-visible{outline-offset:-3px}
+#trace{height:3px;transform-origin:left;background:linear-gradient(90deg,#4dcbb4,#baf7cd)}
+#controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;font-size:clamp(13px,1vw,16px)}
+.cluster{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px}
+#page{max-width:min(21vw,280px);text-overflow:ellipsis}
+#controls .accent{background:var(--mint);color:#0c2d26;border-color:var(--mint)}
+#controls .accent:hover{background:#d2ffea}
+#controls .turn{background:var(--gold);border-color:var(--gold)}
+#transport{display:flex;width:100%;align-items:center;gap:12px}
+#seek{flex:1;min-width:50px;accent-color:var(--mint);height:24px;cursor:pointer}
+#clock{white-space:nowrap;color:var(--dim)}
+#cue{color:var(--dim);white-space:nowrap}
+#notes{position:absolute;z-index:4;inset:auto 2% 3% auto;max-height:82%;width:min(510px,94%);overflow:auto;border-radius:13px;background:#102f2efc;border:1px solid #71a68f;padding:18px 22px;box-shadow:0 14px 50px #031210cc}
+#notes h2{color:var(--gold);font-size:1.06rem;line-height:1.6;padding-right:44px}
+#notes p{margin-top:.5em;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
+#close{position:absolute;right:12px;top:12px;padding:.2em .67em}
+#notice{font-size:14px;color:var(--gold);text-align:center}
+#notice:empty{display:none}
+#help{color:#a0bfb5;font-size:12px;text-align:center}
+#app:fullscreen #help{display:none}
+#zoom{display:none}
+@media(max-width:900px){
+ #help,#subtitle{display:none}
+ #controls{gap:5px;font-size:12px}
+ #app{gap:6px;padding:8px 1%}
+ button,select{padding:.44em .63em}
+ #page{max-width:26vw}
+}
+@media(max-width:720px) and (orientation:portrait){
+ #app{width:100%;padding:8px;min-height:100svh;gap:9px}
+ #brand strong{font-size:13px}
+ .stage header{gap:.45em;flex-wrap:wrap}
+ #chapter{flex-basis:auto;max-width:65%}
+ #locale-picker{font-size:12px}
+ #language{max-width:46vw}
+ #source{width:100%}
+ #counter{margin-left:auto}
+ #brand{gap:6px;font-size:12px}
+ .stage{border-radius:10px}
+ .stage header{padding-top:3cqw;font-size:3.15cqw}
+ h1{padding:2.4cqw 3cqw;font-size:5.15cqw}
+ #steps{gap:4px;padding-bottom:3px}
+ #steps:not(:has(button:nth-child(5))){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+ #steps:not(:has(button:nth-child(5))) button{white-space:normal;line-height:1.12;overflow-wrap:anywhere;padding:.32em .4em;gap:.3em}
+ #steps:has(button:nth-child(3):last-child) button:last-child{grid-column:1/-1}
+ #steps button{font-size:12px;padding:.51em .63em}
+ #caption{font-size:clamp(14px,3.85cqw,20px);min-height:4.9em;padding-block:2cqw}
+ #controls{gap:6px;font-size:12px}
+ #controls button,#page{padding:.4em .5em}
+ #page{max-width:43vw}
+ #transport{gap:6px}
+ #notes{font-size:14px;width:96%;padding:14px 18px}
+ #zoom{display:inline-block}
+ #visual{overflow-x:auto;scrollbar-width:thin}
+ #visual.zoomed #drawing{width:220%;max-width:none}
+ #drawing{min-height:1px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #brand,#help{display:none}
+ #locale-picker{font-size:11px}
+ #language{padding-block:.2em}
+ #controls button,#controls select{font-size:11px;padding:.25em .42em}
+ .stage header{font-size:12px}
+ #cue{font-size:11px}
+ #app{padding:4px 1%;gap:4px}
+ #controls,.cluster{gap:4px;font-size:12px}
+ #steps button{font-size:11px;padding:.28em .4em}
+ #caption{font-size:max(12px,1.8cqw)}
+ #page{max-width:19vw}
+ button,select{padding:.35em .55em}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{
+ @page{size:landscape;margin:8mm}
+ body{background:white;color:black}
+ #app{display:none!important}
+ #print{display:block!important}
+ #print section{break-inside:avoid;break-after:page}
+ #print section:last-child{break-after:auto}
+ #print svg{width:100%;background:#0b2424;print-color-adjust:exact;display:block;max-height:55vh}
+ #print p{margin-block:.6em}
+}
+</style>
+</head>
+<body>
+<main id="app" tabindex="-1" data-mode="ppt">
+ <div id="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25V7h4v18zm8 0V7l17 9z" fill="currentColor"/></svg><strong id="name"></strong><span id="subtitle"></span><span id="mode-name"></span></div>
+ <article class="stage" id="stage" aria-labelledby="title">
+  <header>
+   <span id="chapter"></span><span id="source" hidden></span><span id="counter"></span>
+   <label id="locale-picker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+     <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.5 6.5Q12 9 19.5 6.5M4.5 17.5Q12 15 19.5 17.5"/>
+    </svg><select id="language" aria-label="语言"></select>
+   </label>
+  </header>
+  <h1 id="title"></h1>
+  <nav id="steps" aria-label="本页步骤"></nav>
+  <div id="visual"><svg id="drawing" viewBox="0 0 1280 480" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <p id="caption" aria-live="polite"></p>
+  <aside id="notes" hidden><button id="close" aria-label="关闭讲稿">×</button><h2 id="notes-title"></h2><p id="notes-body"></p></aside>
+  <div id="trace"></div>
+ </article>
+ <nav id="controls" aria-label="播放控制">
+  <div id="transport"><button id="play" class="accent">播放</button><input id="seek" type="range" aria-label="动画进度" value="0" min="0" step="0.001"><output id="clock"></output></div>
+  <div class="cluster"><button id="back" title="左方向键">上一步</button><button class="accent" id="next" title="右方向键或空格">下一步</button><span id="cue"></span></div>
+  <div class="cluster"><button id="prev-page" title="Page Up">上一页</button><button id="next-page" title="Page Down">下一页</button><select id="page" aria-label="跳转页面"></select></div>
+  <div class="cluster">
+   <button id="reset">重播本页</button><button id="auto" aria-pressed="false">页内连播</button>
+   <button id="voice" aria-pressed="true">旁白已开</button><button id="speaker" aria-expanded="false" aria-controls="notes">讲稿</button>
+   <button id="zoom" aria-pressed="false">放大</button><button id="full">全屏</button><button id="swap"></button>
+  </div>
+ </nav>
+ <div id="notice" role="status"></div>
+ <footer id="help">← → 逐步回看或推进　·　Page Up / Page Down 翻页　·　空格推进或播放　·　Home / End 首尾页　·　F 全屏</footer>
+</main>
+<div id="print" hidden></div>
+<audio id="sound" preload="metadata"></audio>
+<script id="story" type="application/json">{"locale":"zh-CN","title":"飞机为什么能飞起来？","subtitle":"机翼侧视图","pages":[{"chapter":"机翼侧视图","title":"空气怎样绕过机翼？","layers":[{"from":1,"alt":"螺旋桨飞机飞越山脊。","enter":"none","delay":0,"duration":0,"svg":"\u003crect x=\"0\" y=\"0\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0a1c36\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"20\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0b1f39\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"40\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0c223c\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"60\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0d253f\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"80\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0e2842\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"100\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0f2b45\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"120\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#102e48\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"140\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#11314b\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"160\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#12344e\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"180\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#133751\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"200\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#143a54\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"220\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#153d57\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"240\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#16405a\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"260\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#17435d\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"280\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#184660\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"300\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#194963\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"320\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1a4c66\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"340\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1b4f69\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"360\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1c526c\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"380\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1d556f\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"400\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1e5872\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"420\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1f5b75\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"440\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#205e78\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"460\" width=\"1280\" height=\"20\" rx=\"0\" fill=\"#21617b\" opacity=\"1\" /\u003e\u003cellipse cx=\"615\" cy=\"86\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M1083 64h8M1087 60v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"341\" cy=\"48\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"140\" cy=\"227\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"527\" cy=\"89\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"296\" cy=\"146\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"874\" cy=\"14\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"576\" cy=\"163\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M373 81h8M377 77v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"1211\" cy=\"133\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"771\" cy=\"168\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1241\" cy=\"252\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"534\" cy=\"255\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"69\" cy=\"135\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"62\" cy=\"70\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M1125 20h8M1129 16v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"865\" cy=\"22\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"921\" cy=\"137\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"424\" cy=\"130\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1019\" cy=\"39\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"873\" cy=\"242\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"606\" cy=\"74\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M539 229h8M543 225v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"420\" cy=\"66\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"341\" cy=\"53\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"689\" cy=\"233\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"243\" cy=\"253\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"46\" cy=\"105\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"957\" cy=\"55\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M480 218h8M484 214v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"48\" cy=\"215\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"736\" cy=\"232\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1036\" cy=\"242\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"345\" cy=\"141\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"147\" cy=\"186\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"880\" cy=\"161\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M201 221h8M205 217v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"98\" cy=\"83\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1051\" cy=\"233\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"508\" cy=\"234\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"238\" cy=\"190\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"353\" cy=\"100\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"821\" cy=\"93\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M435 222h8M439 218v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"1029\" cy=\"88\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"428\" cy=\"237\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"886\" cy=\"197\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"236\" cy=\"140\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"309\" cy=\"249\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1163\" cy=\"147\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M920 136h8M924 132v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"1191\" cy=\"64\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"63\" cy=\"95\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"585\" cy=\"147\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"501\" cy=\"102\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"565\" cy=\"177\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"895\" cy=\"95\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M953 207h8M957 203v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"882\" cy=\"88\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"239\" cy=\"94\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1047\" cy=\"155\" rx=\"143\" ry=\"143\" opacity=\"0.1\" fill=\"#ffd362\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1047\" cy=\"155\" rx=\"119\" ry=\"119\" opacity=\"0.14\" fill=\"#ffd362\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1047\" cy=\"155\" rx=\"98\" ry=\"98\" opacity=\"1\" fill=\"#ffd362\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M0 366L128 260L225 331L338 253L490 355L699 267L890 371L1135 238L1280 346V480H0Z\" fill=\"#527889\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M63 313L128 260L205 316L140 291L127 302L115 285L84 312M245 317L338 253L429 312L353 283L338 301L309 290M1025 298L1135 238L1250 325L1140 269L1111 304L1108 276L1083 302\" fill=\"#ffecbe\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M0 400L166 320L324 418L493 303L613 371L776 314L980 437L1137 326L1280 382V480H0Z\" fill=\"#265269\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M0 365L188 421L325 376L513 448L610 408L790 435L951 363L1138 417L1280 362V480H0Z\" fill=\"#12354c\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M0 426L200 459L347 421L457 462L715 442L857 469L1154 414L1280 441V480H0Z\" fill=\"#071d32\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e","to":1,"x":0,"y":0,"width":1280,"height":480},{"from":1,"alt":"螺旋桨飞机飞越山脊。","enter":"none","delay":0,"duration":0,"svg":"\u003cg transform=\"translate(77 273) scale(0.68)\" opacity=\"0.66\"\u003e\u003cpath d=\"M0 0Q2 -18 40 -10Q60 -52 101 -28Q153 -34 161 -12Q199 -22 207 -8Q245 -11 264 0Z\" fill=\"#b9e6e7\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M53 -12Q76 -31 109 -15L181 0H32Z\" fill=\"#ffecbe\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(242 330) scale(1.1)\" opacity=\"0.66\"\u003e\u003cpath d=\"M0 0Q2 -18 40 -10Q60 -52 101 -28Q153 -34 161 -12Q199 -22 207 -8Q245 -11 264 0Z\" fill=\"#b9e6e7\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M53 -12Q76 -31 109 -15L181 0H32Z\" fill=\"#ffecbe\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(869 288) scale(0.91)\" opacity=\"0.66\"\u003e\u003cpath d=\"M0 0Q2 -18 40 -10Q60 -52 101 -28Q153 -34 161 -12Q199 -22 207 -8Q245 -11 264 0Z\" fill=\"#b9e6e7\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M53 -12Q76 -31 109 -15L181 0H32Z\" fill=\"#ffecbe\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(742 163) scale(0.65)\" opacity=\"0.66\"\u003e\u003cpath d=\"M0 0Q2 -18 40 -10Q60 -52 101 -28Q153 -34 161 -12Q199 -22 207 -8Q245 -11 264 0Z\" fill=\"#b9e6e7\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M53 -12Q76 -31 109 -15L181 0H32Z\" fill=\"#ffecbe\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e","to":1,"motion":{"dx":139,"dy":0,"seconds":7.9,"delay":0,"scale":1},"x":0,"y":0,"width":1280,"height":480},{"from":1,"alt":"螺旋桨飞机飞越山脊。","enter":"none","delay":0,"duration":0,"svg":"\u003cpath d=\"M475 221L762 72L831 76L656 245Z\" fill=\"#598194\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M488 214L754 65L830 70L631 227Z\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M696 98L755 65L830 70L795 99Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M725 90L795 92\" fill=\"none\" stroke=\"#ffd362\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M847 185L958 36Q971 21 1008 28L976 196Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M911 107L1001 67L997 87L894 131Z\" fill=\"#ffecbe\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M932 108L992 83L991 96L924 120Z\" fill=\"#ffd362\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M880 166L1042 107L1087 112L961 175Z\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M287 208Q313 164 444 159Q472 115 504 115H568Q597 115 672 157L990 161Q1032 175 995 193L682 255Q388 292 288 246Z\" fill=\"#87b5be\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M287 208Q313 164 444 159Q472 115 504 115H568Q597 115 672 157L990 161Q1025 169 997 181L689 224Q391 252 288 224Z\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M286 205Q301 192 348 192H604Q803 177 971 165L993 169L630 216L291 226Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M289 229L608 221L954 180\" fill=\"none\" stroke=\"#ffd362\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M458 160Q483 122 507 122H526L518 160ZM535 123L566 124Q584 124 600 137L613 160H527ZM616 141L652 159H627Z\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M494 129L509 125L486 159H468ZM551 127H570L545 158H534Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.43\" /\u003e\u003cpath d=\"M509 166H616L652 205H503Z\" fill=\"none\" stroke=\"#4b6d76\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M544 177H566\" fill=\"none\" stroke=\"#071d32\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M289 216L251 226L288 239Z\" fill=\"#ffd362\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003crect x=\"282\" y=\"205\" width=\"24\" height=\"38\" rx=\"7\" fill=\"#ff8764\" opacity=\"1\" /\u003e\u003cellipse cx=\"267\" cy=\"226\" rx=\"21\" ry=\"112\" opacity=\"0.17\" fill=\"#6ee8ff\" stroke=\"#fffbe9\" stroke-width=\"3\" /\u003e\u003cellipse cx=\"267\" cy=\"226\" rx=\"13\" ry=\"105\" opacity=\"0.2\" fill=\"#6ee8ff\" stroke=\"#fffbe9\" stroke-width=\"3\" /\u003e\u003cpath d=\"M267 226Q255 124 266 114Q280 116 267 226Q282 330 268 338Q252 341 267 226\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.73\" /\u003e\u003cellipse cx=\"267\" cy=\"226\" rx=\"13\" ry=\"10\" opacity=\"1\" fill=\"#ffecbe\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M870 184L980 176L1093 221L1028 231Z\" fill=\"#84afba\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M870 182L977 174L1093 214L1028 224Z\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M996 214L1049 199L1093 214L1028 224Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M429 226L627 210L929 362Q941 373 912 382L790 393Z\" fill=\"#33607a\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M429 222L627 205L929 355Q941 362 912 373L790 384Z\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M634 313L764 273L929 355Q941 362 912 373L790 384Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M669 328L797 290L822 302L699 342Z\" fill=\"#ffd362\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M600 210L862 348L916 340\" fill=\"none\" stroke=\"#487d8a\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M445 224L785 378\" fill=\"none\" stroke=\"#ffecbe\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cellipse cx=\"923\" cy=\"366\" rx=\"6\" ry=\"4\" opacity=\"1\" fill=\"#78f3c5\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003crect x=\"13.0\" y=\"20\" width=\"238\" height=\"51\" rx=\"17\" fill=\"#071d32\" opacity=\"0.96\" /\u003e\u003ctext x=\"132\" y=\"55\" text-anchor=\"middle\" data-fit=\"222\" font-size=\"34\" font-weight=\"700\" fill=\"#6ee8ff\" stroke=\"#071d32\" stroke-width=\"7\" paint-order=\"stroke\"\u003e来流\u003c/text\u003e\u003cg transform=\"translate(43 84) rotate(0.000)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H176.94\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M188.00 0l-16.50 -8.7v17.4Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(62 142) rotate(0.000)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H144.79\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M154.00 0l-13.75 -7.2v14.5Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(29 199) rotate(0.000)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H143.63\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M151.00 0l-11.00 -5.8v11.6Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e","to":1,"x":0,"y":0,"width":1280,"height":480},{"from":1,"alt":"机翼剖面","enter":"zoom","delay":2.2,"duration":0.9,"svg":"\u003cellipse cx=\"624\" cy=\"262\" rx=\"76\" ry=\"76\" opacity=\"1\" fill=\"none\" stroke=\"#ffd362\" stroke-width=\"5\" /\u003e\u003cpath d=\"M572 319L489 388L420 388\" fill=\"none\" stroke=\"#ffd362\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003crect x=\"156.0\" y=\"363\" width=\"260\" height=\"51\" rx=\"17\" fill=\"#071d32\" opacity=\"0.96\" /\u003e\u003ctext x=\"286\" y=\"398\" text-anchor=\"middle\" data-fit=\"244\" font-size=\"34\" font-weight=\"700\" fill=\"#ffd362\" stroke=\"#071d32\" stroke-width=\"7\" paint-order=\"stroke\"\u003e机翼剖面\u003c/text\u003e","to":1,"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"机翼剖面","enter":"none","delay":0,"duration":0,"svg":"\u003crect x=\"0\" y=\"0\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0a1c36\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"20\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0b1f39\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"40\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0c223c\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"60\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0d253f\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"80\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0e2842\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"100\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0f2b45\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"120\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#102e48\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"140\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#11314b\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"160\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#12344e\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"180\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#133751\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"200\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#143a54\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"220\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#153d57\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"240\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#16405a\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"260\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#17435d\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"280\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#184660\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"300\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#194963\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"320\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1a4c66\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"340\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1b4f69\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"360\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1c526c\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"380\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1d556f\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"400\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1e5872\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"420\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1f5b75\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"440\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#205e78\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"460\" width=\"1280\" height=\"20\" rx=\"0\" fill=\"#21617b\" opacity=\"1\" /\u003e\u003cellipse cx=\"615\" cy=\"86\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M1083 64h8M1087 60v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"341\" cy=\"48\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"140\" cy=\"227\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"527\" cy=\"89\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"296\" cy=\"146\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"874\" cy=\"14\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"576\" cy=\"163\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M373 81h8M377 77v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"1211\" cy=\"133\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"771\" cy=\"168\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1241\" cy=\"252\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"534\" cy=\"255\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"69\" cy=\"135\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"62\" cy=\"70\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M1125 20h8M1129 16v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"865\" cy=\"22\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"921\" cy=\"137\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"424\" cy=\"130\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1019\" cy=\"39\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"873\" cy=\"242\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"606\" cy=\"74\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M539 229h8M543 225v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"420\" cy=\"66\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"341\" cy=\"53\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"689\" cy=\"233\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"243\" cy=\"253\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"46\" cy=\"105\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"957\" cy=\"55\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M480 218h8M484 214v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"48\" cy=\"215\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"736\" cy=\"232\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1036\" cy=\"242\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"345\" cy=\"141\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"147\" cy=\"186\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"880\" cy=\"161\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M201 221h8M205 217v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"98\" cy=\"83\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1051\" cy=\"233\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"508\" cy=\"234\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"238\" cy=\"190\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"353\" cy=\"100\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"821\" cy=\"93\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M435 222h8M439 218v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"1029\" cy=\"88\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"428\" cy=\"237\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"886\" cy=\"197\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"236\" cy=\"140\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"309\" cy=\"249\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1163\" cy=\"147\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M920 136h8M924 132v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"1191\" cy=\"64\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"63\" cy=\"95\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"585\" cy=\"147\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"501\" cy=\"102\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"565\" cy=\"177\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"895\" cy=\"95\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M953 207h8M957 203v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"882\" cy=\"88\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"239\" cy=\"94\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M40 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M100 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M160 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M220 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M280 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M340 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M400 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M460 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M520 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M580 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M640 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M700 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M760 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M820 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M880 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M940 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M1000 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M1060 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M1120 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M1180 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M1240 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 30H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 90H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 150H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 210H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 270H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 330H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 390H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 450H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M293 205C293 148 532 142 947 287C618 251 293 267 293 205Z\" fill=\"#8fb7c4\" stroke=\"#fffbe9\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M294 205C294 149 532 143 947 287C634 232 392 225 294 205Z\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M293 205Q347 211 392 215L422 251Q294 242 293 205Z\" fill=\"#e06348\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M293 205Q299 172 382 170L392 215Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M382 170Q392 169 401 168L433 252L419 250Z\" fill=\"#ffd362\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M754 229L947 287L717 264Z\" fill=\"#bee3e9\" stroke=\"#0d2a45\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M294 205C294 149 532 143 947 287\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cellipse cx=\"456\" cy=\"238\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"492\" cy=\"240\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"528\" cy=\"242\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"564\" cy=\"244\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"600\" cy=\"246\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"636\" cy=\"248\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"672\" cy=\"250\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003crect x=\"13.0\" y=\"20\" width=\"238\" height=\"51\" rx=\"17\" fill=\"#071d32\" opacity=\"0.96\" /\u003e\u003ctext x=\"132\" y=\"55\" text-anchor=\"middle\" data-fit=\"222\" font-size=\"34\" font-weight=\"700\" fill=\"#6ee8ff\" stroke=\"#071d32\" stroke-width=\"7\" paint-order=\"stroke\"\u003e来流\u003c/text\u003e\u003cg transform=\"translate(43 84) rotate(0.000)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H176.94\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M188.00 0l-16.50 -8.7v17.4Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e","to":3,"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"迎角","enter":"reveal","delay":0.31,"duration":2.85,"svg":"\u003cpath d=\"M293 205H719A426 426 0 0 1 716 258Z\" fill=\"#ffd362\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.59\" /\u003e\u003cpath d=\"M293 205H989\" fill=\"none\" stroke=\"#ffd362\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" stroke-dasharray=\"11 9\" /\u003e\u003cpath d=\"M293 205L947 287\" fill=\"none\" stroke=\"#071d32\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M719 205Q720 230 716 258\" fill=\"none\" stroke=\"#ff8764\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e","to":2,"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"迎角","enter":"rise","delay":2.71,"duration":1.03,"svg":"\u003crect x=\"640.0\" y=\"86\" width=\"348\" height=\"51\" rx=\"17\" fill=\"#071d32\" opacity=\"0.96\" /\u003e\u003ctext x=\"814\" y=\"121\" text-anchor=\"middle\" data-fit=\"332\" font-size=\"34\" font-weight=\"700\" fill=\"#ffd362\" stroke=\"#071d32\" stroke-width=\"7\" paint-order=\"stroke\"\u003e迎角\u003c/text\u003e\u003cpath d=\"M805 147L722 221\" fill=\"none\" stroke=\"#ffd362\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cellipse cx=\"718\" cy=\"225\" rx=\"6\" ry=\"6\" opacity=\"1\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003crect x=\"448.0\" y=\"338\" width=\"332\" height=\"51\" rx=\"17\" fill=\"#071d32\" opacity=\"0.96\" /\u003e\u003ctext x=\"614\" y=\"373\" text-anchor=\"middle\" data-fit=\"316\" font-size=\"34\" font-weight=\"700\" fill=\"#fffbe9\" stroke=\"#071d32\" stroke-width=\"7\" paint-order=\"stroke\"\u003e翼弦\u003c/text\u003e\u003cpath d=\"M617 332L548 236\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cellipse cx=\"548\" cy=\"236\" rx=\"5\" ry=\"5\" opacity=\"1\" fill=\"#071d32\" stroke=\"none\" stroke-width=\"0\" /\u003e","to":2,"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"来流","enter":"fade","delay":0,"duration":0.6,"svg":"\u003cg transform=\"translate(0 0)\" opacity=\"1\"\u003e\u003cpath d=\"M48 157H83M105 224H138M69 296H112M14 341H50\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cellipse cx=\"92\" cy=\"157\" rx=\"4\" ry=\"4\" opacity=\"1\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"122\" cy=\"296\" rx=\"4\" ry=\"4\" opacity=\"1\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003c/g\u003e","to":2,"motion":{"dx":113,"dy":0,"seconds":7.9,"delay":0,"scale":1},"x":0,"y":0,"width":1280,"height":480},{"from":3,"alt":"气流绕过机翼","enter":"draw","delay":0,"duration":3.7,"svg":"\u003cpath d=\"M14 117C293 117 271 -7 670 82S990 200 1266 260\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.45\" /\u003e\u003cpath d=\"M14 157C254 157 274 48 565 99S924 225 1266 293\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.78\" /\u003e\u003cpath d=\"M14 188C242 188 276 88 517 129S879 240 1266 324\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.45\" /\u003e\u003cpath d=\"M14 220C264 220 241 128 450 148S836 267 1266 351\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.78\" /\u003e\u003cpath d=\"M14 256C282 256 246 266 468 272S882 273 1266 379\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.78\" /\u003e\u003cpath d=\"M14 297C353 297 406 302 593 312S1080 366 1266 405\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.45\" /\u003e\u003cpath d=\"M14 341C467 341 867 352 1266 437\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.45\" /\u003e","to":3,"x":0,"y":0,"width":1280,"height":480},{"from":3,"alt":"气流绕过机翼","enter":"fade","delay":2.9,"duration":1,"svg":"\u003cg transform=\"translate(367 153) rotate(-1.146)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H90.81\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M100.02 0l-13.75 -7.2v14.5Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(487 273) rotate(0.996)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H105.80\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M115.02 0l-13.75 -7.2v14.5Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(875 214) rotate(18.072)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H88.87\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M99.93 0l-16.50 -8.7v17.4Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(886 343) rotate(9.162)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H83.15\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M94.20 0l-16.50 -8.7v17.4Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003crect x=\"388.0\" y=\"395\" width=\"432\" height=\"51\" rx=\"17\" fill=\"#071d32\" opacity=\"0.96\" /\u003e\u003ctext x=\"604\" y=\"430\" text-anchor=\"middle\" data-fit=\"416\" font-size=\"34\" font-weight=\"700\" fill=\"#6ee8ff\" stroke=\"#071d32\" stroke-width=\"7\" paint-order=\"stroke\"\u003e气流绕过机翼\u003c/text\u003e","to":3,"x":0,"y":0,"width":1280,"height":480},{"from":3,"alt":"气流绕过机翼","enter":"fade","delay":2.2,"duration":0.8,"svg":"\u003cpath d=\"M575 103l39 9M627 313l42 3\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e","to":3,"motion":{"dx":162,"dy":43,"seconds":5.5,"delay":2.3,"scale":1},"x":0,"y":0,"width":1280,"height":480}],"steps":[{"label":"来流","caption":"跟飞机一起看，空气从左边迎面吹来。放大机翼，看看它的侧面。","notes":"沿蓝箭头看。参考 NASA 格伦研究中心的升力入门资料，图为低速飞行示意。","seconds":8},{"label":"迎角","caption":"连接机翼前后缘的直线叫翼弦。它与来流方向之间的夹角叫迎角。","notes":"看黄色夹角。迎角过大时，气流可能大面积分离，升力反而下降。","seconds":8},{"label":"气流绕过机翼","caption":"沿蓝线看，空气绕过机翼，上下两股气流不必同时到达后缘。","notes":"暂停观察流线的弯曲。亮点只提示方向，不代表实测速度。","seconds":8}]},{"chapter":"表面压力","title":"向上的力从哪里来？","layers":[{"from":1,"alt":"气流绕过机翼","enter":"none","delay":0,"duration":0,"svg":"\u003crect x=\"0\" y=\"0\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0a1c36\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"20\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0b1f39\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"40\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0c223c\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"60\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0d253f\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"80\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0e2842\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"100\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#0f2b45\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"120\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#102e48\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"140\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#11314b\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"160\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#12344e\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"180\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#133751\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"200\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#143a54\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"220\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#153d57\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"240\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#16405a\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"260\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#17435d\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"280\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#184660\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"300\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#194963\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"320\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1a4c66\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"340\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1b4f69\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"360\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1c526c\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"380\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1d556f\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"400\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1e5872\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"420\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#1f5b75\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"440\" width=\"1280\" height=\"21\" rx=\"0\" fill=\"#205e78\" opacity=\"1\" /\u003e\u003crect x=\"0\" y=\"460\" width=\"1280\" height=\"20\" rx=\"0\" fill=\"#21617b\" opacity=\"1\" /\u003e\u003cellipse cx=\"615\" cy=\"86\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M1083 64h8M1087 60v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"341\" cy=\"48\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"140\" cy=\"227\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"527\" cy=\"89\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"296\" cy=\"146\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"874\" cy=\"14\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"576\" cy=\"163\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M373 81h8M377 77v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"1211\" cy=\"133\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"771\" cy=\"168\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1241\" cy=\"252\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"534\" cy=\"255\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"69\" cy=\"135\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"62\" cy=\"70\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M1125 20h8M1129 16v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"865\" cy=\"22\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"921\" cy=\"137\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"424\" cy=\"130\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1019\" cy=\"39\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"873\" cy=\"242\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"606\" cy=\"74\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M539 229h8M543 225v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"420\" cy=\"66\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"341\" cy=\"53\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"689\" cy=\"233\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"243\" cy=\"253\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"46\" cy=\"105\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"957\" cy=\"55\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M480 218h8M484 214v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"48\" cy=\"215\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"736\" cy=\"232\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1036\" cy=\"242\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"345\" cy=\"141\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"147\" cy=\"186\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"880\" cy=\"161\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M201 221h8M205 217v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"98\" cy=\"83\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1051\" cy=\"233\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"508\" cy=\"234\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"238\" cy=\"190\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"353\" cy=\"100\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"821\" cy=\"93\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M435 222h8M439 218v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"1029\" cy=\"88\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"428\" cy=\"237\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"886\" cy=\"197\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"236\" cy=\"140\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"309\" cy=\"249\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"1163\" cy=\"147\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M920 136h8M924 132v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"1191\" cy=\"64\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"63\" cy=\"95\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"585\" cy=\"147\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"501\" cy=\"102\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"565\" cy=\"177\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"895\" cy=\"95\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M953 207h8M957 203v8\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.66\" /\u003e\u003cellipse cx=\"882\" cy=\"88\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"239\" cy=\"94\" rx=\"1.5\" ry=\"1.5\" opacity=\"0.48\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cpath d=\"M40 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M100 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M160 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M220 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M280 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M340 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M400 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M460 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M520 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M580 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M640 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M700 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M760 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M820 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M880 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M940 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M1000 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M1060 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M1120 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M1180 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M1240 5V475\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 30H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 90H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 150H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 210H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 270H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 330H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 390H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M5 450H1275\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.075\" /\u003e\u003cpath d=\"M14 117C293 117 271 -7 670 82S990 200 1266 260\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.45\" /\u003e\u003cpath d=\"M14 157C254 157 274 48 565 99S924 225 1266 293\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.78\" /\u003e\u003cpath d=\"M14 188C242 188 276 88 517 129S879 240 1266 324\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.45\" /\u003e\u003cpath d=\"M14 220C264 220 241 128 450 148S836 267 1266 351\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.78\" /\u003e\u003cpath d=\"M14 256C282 256 246 266 468 272S882 273 1266 379\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.78\" /\u003e\u003cpath d=\"M14 297C353 297 406 302 593 312S1080 366 1266 405\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.45\" /\u003e\u003cpath d=\"M14 341C467 341 867 352 1266 437\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.45\" /\u003e\u003cpath d=\"M293 205C293 148 532 142 947 287C618 251 293 267 293 205Z\" fill=\"#8fb7c4\" stroke=\"#fffbe9\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M294 205C294 149 532 143 947 287C634 232 392 225 294 205Z\" fill=\"#fffbe9\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M293 205Q347 211 392 215L422 251Q294 242 293 205Z\" fill=\"#e06348\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M293 205Q299 172 382 170L392 215Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M382 170Q392 169 401 168L433 252L419 250Z\" fill=\"#ffd362\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M754 229L947 287L717 264Z\" fill=\"#bee3e9\" stroke=\"#0d2a45\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M294 205C294 149 532 143 947 287\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cellipse cx=\"456\" cy=\"238\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"492\" cy=\"240\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"528\" cy=\"242\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"564\" cy=\"244\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"600\" cy=\"246\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"636\" cy=\"248\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"672\" cy=\"250\" rx=\"2\" ry=\"2\" opacity=\"0.5\" fill=\"#0d2a45\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003crect x=\"13.0\" y=\"20\" width=\"238\" height=\"51\" rx=\"17\" fill=\"#071d32\" opacity=\"0.96\" /\u003e\u003ctext x=\"132\" y=\"55\" text-anchor=\"middle\" data-fit=\"222\" font-size=\"34\" font-weight=\"700\" fill=\"#6ee8ff\" stroke=\"#071d32\" stroke-width=\"7\" paint-order=\"stroke\"\u003e来流\u003c/text\u003e\u003cg transform=\"translate(43 84) rotate(0.000)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H176.94\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M188.00 0l-16.50 -8.7v17.4Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e","to":3,"x":0,"y":0,"width":1280,"height":480},{"from":1,"alt":"上方压力较低","enter":"fade","delay":0.1,"duration":1.4,"svg":"\u003cpath d=\"M294 205C294 149 532 143 947 287C674 139 296 75 294 205Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.51\" /\u003e\u003cg transform=\"translate(362 139) rotate(79.114)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H17.26\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M26.48 0l-13.75 -7.2v14.5Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(454 138) rotate(96.582)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H16.96\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M26.17 0l-13.75 -7.2v14.5Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(635 164) rotate(109.093)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H18.30\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M27.51 0l-13.75 -7.2v14.5Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(731 188) rotate(111.038)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H18.64\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M27.86 0l-13.75 -7.2v14.5Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(832 217) rotate(114.775)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H19.42\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M28.64 0l-13.75 -7.2v14.5Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003crect x=\"588.0\" y=\"40\" width=\"316\" height=\"51\" rx=\"17\" fill=\"#071d32\" opacity=\"0.96\" /\u003e\u003ctext x=\"746\" y=\"75\" text-anchor=\"middle\" data-fit=\"300\" font-size=\"34\" font-weight=\"700\" fill=\"#6ee8ff\" stroke=\"#071d32\" stroke-width=\"7\" paint-order=\"stroke\"\u003e上方压力较低\u003c/text\u003e","to":3,"x":0,"y":0,"width":1280,"height":480},{"from":1,"alt":"下方压力较高","enter":"fade","delay":2.2,"duration":1.52,"svg":"\u003cpath d=\"M293 205C293 267 618 251 947 287C582 302 295 312 293 205Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.8\" /\u003e\u003cg transform=\"translate(364 314) rotate(-87.184)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H48.18\" fill=\"none\" stroke=\"#ff8764\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M61.07 0l-19.25 -10.2v20.3Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(448 323) rotate(-87.184)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H48.18\" fill=\"none\" stroke=\"#ff8764\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M61.07 0l-19.25 -10.2v20.3Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(623 331) rotate(-87.184)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H48.18\" fill=\"none\" stroke=\"#ff8764\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M61.07 0l-19.25 -10.2v20.3Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(718 338) rotate(-87.184)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H48.18\" fill=\"none\" stroke=\"#ff8764\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M61.07 0l-19.25 -10.2v20.3Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cg transform=\"translate(817 344) rotate(-87.184)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H48.18\" fill=\"none\" stroke=\"#ff8764\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M61.07 0l-19.25 -10.2v20.3Z\" fill=\"#ff8764\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003crect x=\"542.5\" y=\"376\" width=\"355\" height=\"51\" rx=\"17\" fill=\"#071d32\" opacity=\"0.96\" /\u003e\u003ctext x=\"720\" y=\"411\" text-anchor=\"middle\" data-fit=\"339\" font-size=\"34\" font-weight=\"700\" fill=\"#ff8764\" stroke=\"#071d32\" stroke-width=\"7\" paint-order=\"stroke\"\u003e下方压力较高\u003c/text\u003e","to":3,"x":0,"y":0,"width":1280,"height":480},{"from":1,"alt":"来流","enter":"fade","delay":0,"duration":0.6,"svg":"\u003cg transform=\"translate(0 0)\" opacity=\"1\"\u003e\u003cpath d=\"M48 157H83M105 224H138M69 296H112M14 341H50\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cellipse cx=\"92\" cy=\"157\" rx=\"4\" ry=\"4\" opacity=\"1\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"122\" cy=\"296\" rx=\"4\" ry=\"4\" opacity=\"1\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003c/g\u003e","to":1,"motion":{"dx":113,"dy":0,"seconds":7.9,"delay":0,"scale":1},"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"升力","enter":"fade","delay":0.26,"duration":1.38,"svg":"\u003cg transform=\"translate(527 222) rotate(-90.000)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H175.20\" fill=\"none\" stroke=\"#ffd362\" stroke-width=\"14\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M201.00 0l-38.50 -20.3v40.6Z\" fill=\"#ffd362\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003cellipse cx=\"527\" cy=\"222\" rx=\"11\" ry=\"11\" opacity=\"1\" fill=\"#ffd362\" stroke=\"#071d32\" stroke-width=\"3\" /\u003e","to":3,"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"升力","enter":"rise","delay":1.21,"duration":0.8,"svg":"\u003crect x=\"280.0\" y=\"29\" width=\"206\" height=\"51\" rx=\"17\" fill=\"#071d32\" opacity=\"0.96\" /\u003e\u003ctext x=\"383\" y=\"64\" text-anchor=\"middle\" data-fit=\"190\" font-size=\"34\" font-weight=\"700\" fill=\"#ffd362\" stroke=\"#071d32\" stroke-width=\"7\" paint-order=\"stroke\"\u003e升力\u003c/text\u003e","to":3,"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"来流","enter":"fade","delay":0,"duration":0.6,"svg":"\u003cg transform=\"translate(0 0)\" opacity=\"1\"\u003e\u003cpath d=\"M48 157H83M105 224H138M69 296H112M14 341H50\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cellipse cx=\"92\" cy=\"157\" rx=\"4\" ry=\"4\" opacity=\"1\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003cellipse cx=\"122\" cy=\"296\" rx=\"4\" ry=\"4\" opacity=\"1\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" /\u003e\u003c/g\u003e","to":2,"motion":{"dx":113,"dy":0,"seconds":7.9,"delay":0,"scale":1},"x":0,"y":0,"width":1280,"height":480},{"from":3,"alt":"气流向下偏转","enter":"fade","delay":0.6,"duration":1.67,"svg":"\u003cpath d=\"M939 275Q1076 297 1259 334L1259 383Q1098 343 939 291Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0.33\" /\u003e\u003cg transform=\"translate(970 295) rotate(13.647)\" opacity=\"1\"\u003e\u003cpath d=\"M0 0H231.63\" fill=\"none\" stroke=\"#6ee8ff\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003cpath d=\"M250.06 0l-27.50 -14.5v29.0Z\" fill=\"#6ee8ff\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e\u003c/g\u003e\u003crect x=\"934.5\" y=\"398\" width=\"331\" height=\"51\" rx=\"17\" fill=\"#071d32\" opacity=\"0.96\" /\u003e\u003ctext x=\"1100\" y=\"433\" text-anchor=\"middle\" data-fit=\"315\" font-size=\"34\" font-weight=\"700\" fill=\"#6ee8ff\" stroke=\"#071d32\" stroke-width=\"7\" paint-order=\"stroke\"\u003e气流向下偏转\u003c/text\u003e","to":3,"x":0,"y":0,"width":1280,"height":480},{"from":3,"alt":"气流向下偏转","enter":"fade","delay":0.34,"duration":0.69,"svg":"\u003cpath d=\"M972 323l32 8M935 258l26 6\" fill=\"none\" stroke=\"#fffbe9\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"1\" /\u003e","to":3,"motion":{"dx":232,"dy":54,"seconds":7.4,"delay":0.42,"scale":1},"x":0,"y":0,"width":1280,"height":480}],"steps":[{"label":"表面压力","caption":"空气从两面压向机翼。图中上方平均压力较低，下方较高。","notes":"看短箭头。压力垂直作用于局部表面，箭长只示意相对大小。","seconds":8},{"label":"升力","caption":"把各处压力产生的力合起来。垂直于来流、指向上方的分量就是这里的升力。","notes":"指向黄箭头。这里忽略摩擦对升力的小幅贡献。平飞时，升力通常平衡重力。","seconds":8},{"label":"空气的动量","caption":"机翼让空气获得向下的动量，空气给机翼向上的反作用力。这仍是同一个升力。","notes":"对照机翼和尾流。压力与动量描述同一作用，只算一次。图中省略了翼尖涡。","seconds":8}]}],"translations":{"en":{"飞机为什么能飞起来？":"Why can airplanes fly?","机翼侧视图":"Wing in profile","空气怎样绕过机翼？":"How does air flow around a wing?","来流":"Oncoming air","迎角":"Angle of attack","气流绕过机翼":"Air flows around the wing","向上的力从哪里来？":"What pushes the wing up?","表面压力":"Surface pressure","升力":"Lift","空气的动量":"Air momentum","上方压力较低":"Lower pressure above","下方压力较高":"Higher pressure below","机翼剖面":"Wing section","螺旋桨飞机飞越山脊。":"A propeller plane crosses a ridge.","气流向下偏转":"Air turns downward","跟飞机一起看，空气从左边迎面吹来。放大机翼，看看它的侧面。":"Ride with the plane. Air comes from the left. Zoom in on a slice of the wing.","沿蓝箭头看。参考 NASA 格伦研究中心的升力入门资料，图为低速飞行示意。":"Follow the blue arrows. This low-speed sketch draws on NASA Glenn’s guide to lift.","连接机翼前后缘的直线叫翼弦。它与来流方向之间的夹角叫迎角。":"The chord joins the leading and trailing edges. Its angle to the oncoming flow is the angle of attack.","看黄色夹角。迎角过大时，气流可能大面积分离，升力反而下降。":"Point to the yellow angle. An excessive angle of attack can cause widespread flow separation and a loss of lift.","沿蓝线看，空气绕过机翼，上下两股气流不必同时到达后缘。":"Trace the blue lines. Air passing above and below need not reach the trailing edge at the same time.","暂停观察流线的弯曲。亮点只提示方向，不代表实测速度。":"Pause at the curved streamlines. Highlights show direction, not measured speeds.","空气从两面压向机翼。图中上方平均压力较低，下方较高。":"Air presses on both sides. Here the average pressure is lower above and higher below.","看短箭头。压力垂直作用于局部表面，箭长只示意相对大小。":"Look at the short arrows. Pressure acts normal to each patch. Arrow lengths are qualitative.","把各处压力产生的力合起来。垂直于来流、指向上方的分量就是这里的升力。":"Combine the pressure forces. Here their upward component, perpendicular to the flow, gives the lift.","指向黄箭头。这里忽略摩擦对升力的小幅贡献。平飞时，升力通常平衡重力。":"Point to the yellow arrow. We neglect the small lift contribution from friction. In steady level flight, lift usually balances weight.","机翼让空气获得向下的动量，空气给机翼向上的反作用力。这仍是同一个升力。":"The wing gives air downward momentum. The air pushes the wing up in return. This is the same lift.","对照机翼和尾流。压力与动量描述同一作用，只算一次。图中省略了翼尖涡。":"Compare wing and wake. Pressure and momentum describe one interaction. Count it once. Wingtip vortices are omitted.","翼弦":"Chord"},"zh-TW":{"飞机为什么能飞起来？":"飛機為什麼能飛起來？","机翼侧视图":"機翼側視圖","空气怎样绕过机翼？":"空氣怎樣繞過機翼？","来流":"來流","迎角":"攻角","气流绕过机翼":"氣流繞過機翼","向上的力从哪里来？":"向上的力從哪裡來？","表面压力":"表面壓力","升力":"升力","空气的动量":"空氣的動量","上方压力较低":"上方壓力較低","下方压力较高":"下方壓力較高","机翼剖面":"機翼剖面","螺旋桨飞机飞越山脊。":"螺旋槳飛機飛越山脊。","气流向下偏转":"氣流向下偏轉","跟飞机一起看，空气从左边迎面吹来。放大机翼，看看它的侧面。":"跟飛機一起看，空氣從左邊迎面吹來。放大機翼，看看它的側面。","沿蓝箭头看。参考 NASA 格伦研究中心的升力入门资料，图为低速飞行示意。":"沿藍箭頭看。參考 NASA 格倫研究中心的升力入門資料，圖為低速飛行示意。","连接机翼前后缘的直线叫翼弦。它与来流方向之间的夹角叫迎角。":"連接機翼前後緣的直線叫翼弦。它與來流方向之間的夾角叫攻角。","看黄色夹角。迎角过大时，气流可能大面积分离，升力反而下降。":"看黃色夾角。攻角過大時，氣流可能大面積分離，升力反而下降。","沿蓝线看，空气绕过机翼，上下两股气流不必同时到达后缘。":"沿藍線看，空氣繞過機翼，上下兩股氣流不必同時到達後緣。","暂停观察流线的弯曲。亮点只提示方向，不代表实测速度。":"暫停觀察流線的彎曲。亮點只提示方向，不代表實測速度。","空气从两面压向机翼。图中上方平均压力较低，下方较高。":"空氣從兩面壓向機翼。圖中上方平均壓力較低，下方較高。","看短箭头。压力垂直作用于局部表面，箭长只示意相对大小。":"看短箭頭。壓力垂直作用於局部表面，箭長只示意相對大小。","把各处压力产生的力合起来。垂直于来流、指向上方的分量就是这里的升力。":"把各處壓力產生的力合起來。垂直於來流、指向上方的分量就是這裡的升力。","指向黄箭头。这里忽略摩擦对升力的小幅贡献。平飞时，升力通常平衡重力。":"指向黃箭頭。這裡忽略摩擦對升力的小幅貢獻。平飛時，升力通常平衡重力。","机翼让空气获得向下的动量，空气给机翼向上的反作用力。这仍是同一个升力。":"機翼讓空氣獲得向下的動量，空氣給機翼向上的反作用力。這仍是同一個升力。","对照机翼和尾流。压力与动量描述同一作用，只算一次。图中省略了翼尖涡。":"對照機翼和尾流。壓力與動量描述同一作用，只算一次。圖中省略了翼尖渦。","翼弦":"翼弦"},"ja":{"飞机为什么能飞起来？":"飛行機はなぜ飛べる？","机翼侧视图":"翼の断面","空气怎样绕过机翼？":"空気はどう翼を回り込む？","来流":"流入する空気","迎角":"迎え角","气流绕过机翼":"翼の上下を流れる空気","向上的力从哪里来？":"翼を押し上げる力はどこから？","表面压力":"表面の圧力","升力":"揚力","空气的动量":"空気の運動量","上方压力较低":"上面の圧力が低い","下方压力较高":"下面の圧力が高い","机翼剖面":"翼の断面","螺旋桨飞机飞越山脊。":"プロペラ機が山を越える。","气流向下偏转":"気流が下向きに曲がる","跟飞机一起看，空气从左边迎面吹来。放大机翼，看看它的侧面。":"機体から見ると空気は左から来ます。翼の断面を拡大します。","沿蓝箭头看。参考 NASA 格伦研究中心的升力入门资料，图为低速飞行示意。":"青い矢印を追います。NASAグレンの揚力解説を参考にした低速飛行の模式図です。","连接机翼前后缘的直线叫翼弦。它与来流方向之间的夹角叫迎角。":"翼の前縁と後縁を結ぶ線が翼弦です。翼弦と流れの方向がなす角を迎え角と呼びます。","看黄色夹角。迎角过大时，气流可能大面积分离，升力反而下降。":"黄色の角に注目。迎え角が大きすぎると流れが広く剝がれ、揚力が低下します。","沿蓝线看，空气绕过机翼，上下两股气流不必同时到达后缘。":"青い線をたどります。翼の上下を流れる空気が同時に後縁に着く必要はありません。","暂停观察流线的弯曲。亮点只提示方向，不代表实测速度。":"流線の曲がりで止めます。光点は方向だけを示し、速度の測定値ではありません。","空气从两面压向机翼。图中上方平均压力较低，下方较高。":"空気は翼の両面を押します。ここでは平均圧力が上面で低く、下面で高くなります。","看短箭头。压力垂直作用于局部表面，箭长只示意相对大小。":"短い矢印に注目。圧力は各面に垂直に働き、長さは大小の目安です。","把各处压力产生的力合起来。垂直于来流、指向上方的分量就是这里的升力。":"各部の圧力による力を合わせます。流れに垂直な上向きの成分がここでの揚力です。","指向黄箭头。这里忽略摩擦对升力的小幅贡献。平飞时，升力通常平衡重力。":"黄色の矢印を指します。摩擦による揚力への小さな寄与は省略します。定常水平飛行では通常、揚力と重力が釣り合います。","机翼让空气获得向下的动量，空气给机翼向上的反作用力。这仍是同一个升力。":"翼は空気に下向きの運動量を与え、反作用で空気が翼を押し上げます。同じ揚力です。","对照机翼和尾流。压力与动量描述同一作用，只算一次。图中省略了翼尖涡。":"翼と後流を比べます。圧力と運動量は同じ作用を表し、重複して数えません。翼端渦は省略しました。","翼弦":"翼弦"},"ko":{"飞机为什么能飞起来？":"비행기는 어떻게 날까?","机翼侧视图":"날개 단면","空气怎样绕过机翼？":"공기는 어떻게 날개를 지나갈까?","来流":"유입 기류","迎角":"받음각","气流绕过机翼":"날개를 지나는 기류","向上的力从哪里来？":"날개를 밀어 올리는 힘은 어디서 올까?","表面压力":"표면 압력","升力":"양력","空气的动量":"공기의 운동량","上方压力较低":"위쪽 압력이 낮음","下方压力较高":"아래쪽 압력이 높음","机翼剖面":"날개 단면","螺旋桨飞机飞越山脊。":"프로펠러 비행기가 능선을 넘습니다.","气流向下偏转":"아래로 휘는 기류","跟飞机一起看，空气从左边迎面吹来。放大机翼，看看它的侧面。":"비행기에서 보면 공기가 왼쪽에서 옵니다. 날개 단면을 확대해 봅시다.","沿蓝箭头看。参考 NASA 格伦研究中心的升力入门资料，图为低速飞行示意。":"파란 화살표를 보세요. NASA 글렌의 양력 설명을 참고한 저속 비행 모식도입니다.","连接机翼前后缘的直线叫翼弦。它与来流方向之间的夹角叫迎角。":"앞전과 뒷전을 이은 선이 시위선입니다. 시위선과 기류가 이루는 각이 받음각입니다.","看黄色夹角。迎角过大时，气流可能大面积分离，升力反而下降。":"노란 각을 보세요. 받음각이 너무 크면 기류가 넓게 분리되어 양력이 줄 수 있습니다.","沿蓝线看，空气绕过机翼，上下两股气流不必同时到达后缘。":"파란 선을 따라가 보세요. 위아래 기류가 뒷전에 동시에 도착할 필요는 없습니다.","暂停观察流线的弯曲。亮点只提示方向，不代表实测速度。":"곡선을 보며 멈추세요. 밝은 점은 방향만 나타내며 측정 속도가 아닙니다.","空气从两面压向机翼。图中上方平均压力较低，下方较高。":"공기는 양쪽에서 날개를 누릅니다. 여기서는 평균 압력이 위쪽에서 낮고 아래쪽에서 높습니다.","看短箭头。压力垂直作用于局部表面，箭长只示意相对大小。":"짧은 화살표를 보세요. 압력은 각 표면에 수직으로 작용하며 길이는 상대적인 크기만 나타냅니다.","把各处压力产生的力合起来。垂直于来流、指向上方的分量就是这里的升力。":"압력이 각 부분에 가하는 힘을 합칩니다. 여기서는 기류에 수직인 위쪽 성분이 양력입니다.","指向黄箭头。这里忽略摩擦对升力的小幅贡献。平飞时，升力通常平衡重力。":"노란 화살표를 가리키세요. 마찰의 작은 기여는 생략합니다. 정상 수평 비행에서는 보통 양력과 무게가 균형을 이룹니다.","机翼让空气获得向下的动量，空气给机翼向上的反作用力。这仍是同一个升力。":"날개가 공기에 아래쪽 운동량을 주면 공기가 반작용으로 날개를 밀어 올립니다. 같은 양력입니다.","对照机翼和尾流。压力与动量描述同一作用，只算一次。图中省略了翼尖涡。":"날개와 후류를 비교하세요. 압력과 운동량은 같은 상호작용을 설명하므로 한 번만 셉니다. 날개 끝 와류는 생략했습니다.","翼弦":"시위선"},"es":{"飞机为什么能飞起来？":"¿Por qué vuelan los aviones?","机翼侧视图":"Perfil del ala","空气怎样绕过机翼？":"¿Cómo rodea el aire al ala?","来流":"Flujo de aire","迎角":"Ángulo de ataque","气流绕过机翼":"El aire rodea el ala","向上的力从哪里来？":"¿Qué empuja el ala hacia arriba?","表面压力":"Presión superficial","升力":"Sustentación","空气的动量":"Momento del aire","上方压力较低":"Menor presión arriba","下方压力较高":"Mayor presión abajo","机翼剖面":"Sección del ala","螺旋桨飞机飞越山脊。":"Una avioneta sobrevuela la sierra.","气流向下偏转":"El aire se desvía hacia abajo","跟飞机一起看，空气从左边迎面吹来。放大机翼，看看它的侧面。":"Desde el avión, el aire llega por la izquierda. Ampliemos una sección del ala.","沿蓝箭头看。参考 NASA 格伦研究中心的升力入门资料，图为低速飞行示意。":"Siga las flechas azules. El esquema de vuelo lento se basa en la guía de sustentación de NASA Glenn.","连接机翼前后缘的直线叫翼弦。它与来流方向之间的夹角叫迎角。":"La cuerda une los bordes de ataque y de salida. El ángulo que forma con el flujo es el ángulo de ataque.","看黄色夹角。迎角过大时，气流可能大面积分离，升力反而下降。":"Observe el ángulo amarillo. Si es excesivo, el flujo puede desprenderse en gran parte del ala y reducir la sustentación.","沿蓝线看，空气绕过机翼，上下两股气流不必同时到达后缘。":"Siga las líneas azules. El aire que pasa por arriba y por abajo no tiene que llegar a la vez al borde de salida.","暂停观察流线的弯曲。亮点只提示方向，不代表实测速度。":"Pause en las curvas. Los destellos indican el sentido, sin datos de velocidad.","空气从两面压向机翼。图中上方平均压力较低，下方较高。":"El aire presiona ambas caras. Aquí la presión media es menor arriba y mayor abajo.","看短箭头。压力垂直作用于局部表面，箭长只示意相对大小。":"Observe las flechas cortas. La presión actúa perpendicularmente a cada zona. La longitud solo indica magnitud relativa.","把各处压力产生的力合起来。垂直于来流、指向上方的分量就是这里的升力。":"Sumemos las fuerzas de presión. Aquí la componente ascendente perpendicular al flujo da la sustentación.","指向黄箭头。这里忽略摩擦对升力的小幅贡献。平飞时，升力通常平衡重力。":"Señale la flecha amarilla. Omitimos la pequeña contribución del rozamiento. En vuelo horizontal estable la sustentación suele equilibrar el peso.","机翼让空气获得向下的动量，空气给机翼向上的反作用力。这仍是同一个升力。":"El ala transmite al aire una cantidad de movimiento hacia abajo. El aire empuja el ala hacia arriba. Es la misma sustentación.","对照机翼和尾流。压力与动量描述同一作用，只算一次。图中省略了翼尖涡。":"Compare el ala y la estela. Presión y momento describen una interacción. Cuéntela una sola vez. Se omiten los vórtices de punta.","翼弦":"Cuerda"},"fr":{"飞机为什么能飞起来？":"Pourquoi les avions volent-ils ?","机翼侧视图":"Profil de l’aile","空气怎样绕过机翼？":"Comment l’air contourne-t-il l’aile ?","来流":"Air incident","迎角":"Angle d’attaque","气流绕过机翼":"L’air contourne l’aile","向上的力从哪里来？":"Qu’est-ce qui soulève l’aile ?","表面压力":"Pression de surface","升力":"Portance","空气的动量":"Quantité de mouvement","上方压力较低":"Pression moindre en haut","下方压力较高":"Pression plus forte en bas","机翼剖面":"Coupe de l’aile","螺旋桨飞机飞越山脊。":"Un avion à hélice survole la crête.","气流向下偏转":"L’air dévie vers le bas","跟飞机一起看，空气从左边迎面吹来。放大机翼，看看它的侧面。":"Depuis l’avion, l’air arrive de la gauche. Agrandissons une coupe de l’aile.","沿蓝箭头看。参考 NASA 格伦研究中心的升力入门资料，图为低速飞行示意。":"Suivez les flèches bleues. Ce schéma à basse vitesse s’inspire du guide de NASA Glenn sur la portance.","连接机翼前后缘的直线叫翼弦。它与来流方向之间的夹角叫迎角。":"La corde relie les bords d’attaque et de fuite. Son angle avec le flux incident est l’angle d’attaque.","看黄色夹角。迎角过大时，气流可能大面积分离，升力反而下降。":"Montrez l’angle jaune. Trop élevé, il peut provoquer un décollement étendu du flux et une perte de portance.","沿蓝线看，空气绕过机翼，上下两股气流不必同时到达后缘。":"Suivez les lignes bleues. L’air passant au-dessus et au-dessous peut atteindre le bord de fuite à des moments différents.","暂停观察流线的弯曲。亮点只提示方向，不代表实测速度。":"Faites une pause sur les courbes. Les reflets indiquent le sens, sans mesure de vitesse.","空气从两面压向机翼。图中上方平均压力较低，下方较高。":"L’air appuie sur les deux faces. Ici, la pression moyenne est plus faible au-dessus qu’en dessous.","看短箭头。压力垂直作用于局部表面，箭长只示意相对大小。":"Observez les petites flèches. La pression agit perpendiculairement à chaque surface. Leur longueur est indicative.","把各处压力产生的力合起来。垂直于来流、指向上方的分量就是这里的升力。":"Additionnons les forces de pression. Ici, la composante verticale perpendiculaire au flux donne la portance.","指向黄箭头。这里忽略摩擦对升力的小幅贡献。平飞时，升力通常平衡重力。":"Montrez la flèche jaune. On néglige la faible contribution du frottement. En palier stable, la portance équilibre généralement le poids.","机翼让空气获得向下的动量，空气给机翼向上的反作用力。这仍是同一个升力。":"L’aile donne à l’air une quantité de mouvement vers le bas. En retour, l’air soulève l’aile. C’est la même portance.","对照机翼和尾流。压力与动量描述同一作用，只算一次。图中省略了翼尖涡。":"Comparez l’aile et son sillage. Pression et quantité de mouvement décrivent la même interaction. Comptez-la une seule fois. Les tourbillons de bout d’aile sont omis.","翼弦":"Corde"},"de":{"飞机为什么能飞起来？":"Warum fliegen Flugzeuge?","机翼侧视图":"Flügelprofil","空气怎样绕过机翼？":"Wie umströmt Luft den Flügel?","来流":"Anströmung","迎角":"Anstellwinkel","气流绕过机翼":"Luft umströmt den Flügel","向上的力从哪里来？":"Was hebt den Flügel an?","表面压力":"Oberflächendruck","升力":"Auftrieb","空气的动量":"Impuls der Luft","上方压力较低":"Oben weniger Druck","下方压力较高":"Unten mehr Druck","机翼剖面":"Flügelquerschnitt","螺旋桨飞机飞越山脊。":"Ein Propellerflugzeug überfliegt einen Grat.","气流向下偏转":"Luft strömt abwärts","跟飞机一起看，空气从左边迎面吹来。放大机翼，看看它的侧面。":"Vom Flugzeug aus kommt die Luft von links. Wir vergrößern den Flügelquerschnitt.","沿蓝箭头看。参考 NASA 格伦研究中心的升力入门资料，图为低速飞行示意。":"Den blauen Pfeilen folgen. Diese Skizze für langsamen Flug orientiert sich am Leitfaden zum Auftrieb von NASA Glenn.","连接机翼前后缘的直线叫翼弦。它与来流方向之间的夹角叫迎角。":"Die Profilsehne verbindet Vorder- und Hinterkante. Ihr Winkel zur Anströmung heißt Anstellwinkel.","看黄色夹角。迎角过大时，气流可能大面积分离，升力反而下降。":"Den gelben Winkel zeigen. Ist er zu groß, kann die Strömung großflächig abreißen und der Auftrieb abnehmen.","沿蓝线看，空气绕过机翼，上下两股气流不必同时到达后缘。":"Den blauen Linien folgen. Die Luft oben und unten muss die Hinterkante nicht gleichzeitig erreichen.","暂停观察流线的弯曲。亮点只提示方向，不代表实测速度。":"Bei den gekrümmten Linien anhalten. Lichtpunkte zeigen nur die Richtung, keine Messwerte.","空气从两面压向机翼。图中上方平均压力较低，下方较高。":"Luft drückt auf beide Seiten. Hier ist der mittlere Druck oben geringer als unten.","看短箭头。压力垂直作用于局部表面，箭长只示意相对大小。":"Die kurzen Pfeile zeigen den Druck senkrecht zur örtlichen Oberfläche. Ihre Länge dient nur dem Vergleich.","把各处压力产生的力合起来。垂直于来流、指向上方的分量就是这里的升力。":"Wir addieren die Druckkräfte. Ihre aufwärts gerichtete Komponente senkrecht zur Anströmung ergibt hier den Auftrieb.","指向黄箭头。这里忽略摩擦对升力的小幅贡献。平飞时，升力通常平衡重力。":"Den gelben Pfeil zeigen. Der kleine Reibungsanteil bleibt unberücksichtigt. Im stationären Horizontalflug gleicht der Auftrieb meist die Gewichtskraft aus.","机翼让空气获得向下的动量，空气给机翼向上的反作用力。这仍是同一个升力。":"Der Flügel gibt der Luft einen Impuls nach unten. Die Luft drückt ihn nach oben. Das ist derselbe Auftrieb.","对照机翼和尾流。压力与动量描述同一作用，只算一次。图中省略了翼尖涡。":"Flügel und Nachlauf vergleichen. Druck und Impuls beschreiben dieselbe Wechselwirkung. Nur einmal zählen. Randwirbel sind ausgelassen.","翼弦":"Profilsehne"},"pt-BR":{"飞机为什么能飞起来？":"Por que os aviões voam?","机翼侧视图":"Perfil da asa","空气怎样绕过机翼？":"Como o ar contorna a asa?","来流":"Ar incidente","迎角":"Ângulo de ataque","气流绕过机翼":"O ar contorna a asa","向上的力从哪里来？":"O que empurra a asa para cima?","表面压力":"Pressão na superfície","升力":"Sustentação","空气的动量":"Momento linear do ar","上方压力较低":"Menos pressão acima","下方压力较高":"Mais pressão abaixo","机翼剖面":"Seção da asa","螺旋桨飞机飞越山脊。":"Um avião a hélice cruza uma serra.","气流向下偏转":"O ar se desvia para baixo","跟飞机一起看，空气从左边迎面吹来。放大机翼，看看它的侧面。":"Visto do avião, o ar vem da esquerda. Vamos ampliar uma seção da asa.","沿蓝箭头看。参考 NASA 格伦研究中心的升力入门资料，图为低速飞行示意。":"Siga as setas azuis. O esquema de voo lento segue o guia de sustentação da NASA Glenn.","连接机翼前后缘的直线叫翼弦。它与来流方向之间的夹角叫迎角。":"A corda liga os bordos de ataque e de fuga. O ângulo entre ela e o fluxo é o ângulo de ataque.","看黄色夹角。迎角过大时，气流可能大面积分离，升力反而下降。":"Mostre o ângulo amarelo. Se for excessivo, o escoamento pode se separar em grande parte da asa e reduzir a sustentação.","沿蓝线看，空气绕过机翼，上下两股气流不必同时到达后缘。":"Siga as linhas azuis. O ar que passa por cima e por baixo não precisa chegar junto ao bordo de fuga.","暂停观察流线的弯曲。亮点只提示方向，不代表实测速度。":"Pause nas curvas. Os pontos luminosos indicam direção, sem medir velocidade.","空气从两面压向机翼。图中上方平均压力较低，下方较高。":"O ar pressiona as duas faces. Aqui a pressão média é menor em cima e maior embaixo.","看短箭头。压力垂直作用于局部表面，箭长只示意相对大小。":"Observe as setas curtas. A pressão atua perpendicularmente a cada trecho. O comprimento só indica magnitude relativa.","把各处压力产生的力合起来。垂直于来流、指向上方的分量就是这里的升力。":"Somamos as forças de pressão. Aqui a componente para cima perpendicular ao fluxo dá a sustentação.","指向黄箭头。这里忽略摩擦对升力的小幅贡献。平飞时，升力通常平衡重力。":"Mostre a seta amarela. Desprezamos a pequena contribuição do atrito. Em voo nivelado estável, a sustentação costuma equilibrar o peso.","机翼让空气获得向下的动量，空气给机翼向上的反作用力。这仍是同一个升力。":"A asa transfere quantidade de movimento para baixo ao ar. Em reação, o ar empurra a asa para cima. É a mesma sustentação.","对照机翼和尾流。压力与动量描述同一作用，只算一次。图中省略了翼尖涡。":"Compare a asa e a esteira. Pressão e momento descrevem a mesma interação. Conte apenas uma vez. Os vórtices de ponta foram omitidos.","翼弦":"Corda"},"ru":{"飞机为什么能飞起来？":"Почему самолёты летают?","机翼侧视图":"Профиль крыла","空气怎样绕过机翼？":"Как воздух обтекает крыло?","来流":"Набегающий поток","迎角":"Угол атаки","气流绕过机翼":"Обтекание крыла","向上的力从哪里来？":"Что поднимает крыло?","表面压力":"Давление на крыло","升力":"Подъёмная сила","空气的动量":"Импульс воздуха","上方压力较低":"Сверху давление ниже","下方压力较高":"Снизу давление выше","机翼剖面":"Сечение крыла","螺旋桨飞机飞越山脊。":"Винтовой самолёт летит над хребтом.","气流向下偏转":"Поток отклонён вниз","跟飞机一起看，空气从左边迎面吹来。放大机翼，看看它的侧面。":"С борта воздух набегает слева. Приблизим поперечное сечение крыла.","沿蓝箭头看。参考 NASA 格伦研究中心的升力入门资料，图为低速飞行示意。":"Проследите за голубыми стрелками. Схема полёта на малой скорости основана на материалах центра Гленна НАСА о подъёмной силе.","连接机翼前后缘的直线叫翼弦。它与来流方向之间的夹角叫迎角。":"Хорда соединяет переднюю и заднюю кромки. Угол между ней и набегающим потоком называют углом атаки.","看黄色夹角。迎角过大时，气流可能大面积分离，升力反而下降。":"Покажите жёлтый угол. При слишком большом угле поток может сорваться на большой площади крыла, а подъёмная сила уменьшится.","沿蓝线看，空气绕过机翼，上下两股气流不必同时到达后缘。":"Проследите за голубыми линиями. Воздух сверху и снизу не обязан достигать задней кромки одновременно.","暂停观察流线的弯曲。亮点只提示方向，不代表实测速度。":"Остановитесь на изгибе линий тока. Блики показывают направление, а не измеренную скорость.","空气从两面压向机翼。图中上方平均压力较低，下方较高。":"Воздух давит на обе поверхности. Здесь среднее давление сверху ниже, чем снизу.","看短箭头。压力垂直作用于局部表面，箭长只示意相对大小。":"Короткие стрелки перпендикулярны поверхности. Их длина показывает лишь относительную величину давления.","把各处压力产生的力合起来。垂直于来流、指向上方的分量就是这里的升力。":"Сложим силы давления. В этой схеме их составляющая вверх поперёк потока даёт подъёмную силу.","指向黄箭头。这里忽略摩擦对升力的小幅贡献。平飞时，升力通常平衡重力。":"Покажите жёлтую стрелку. Малый вклад трения опущен. В установившемся горизонтальном полёте подъёмная сила обычно уравновешивает вес.","机翼让空气获得向下的动量，空气给机翼向上的反作用力。这仍是同一个升力。":"Крыло сообщает воздуху импульс вниз. В ответ воздух толкает крыло вверх. Это та же подъёмная сила.","对照机翼和尾流。压力与动量描述同一作用，只算一次。图中省略了翼尖涡。":"Сравните крыло и след. Давление и импульс описывают одно взаимодействие. Учитывайте его один раз. Концевые вихри опущены.","翼弦":"Хорда"}}}</script>
+<script>
+'use strict';
+(() => {
+const $ = id=>document.getElementById(id);
+const app=$('app'), stage=$('stage'), sound=$('sound'), fig=$('drawing');
+const model=JSON.parse($('story').textContent);
+const messages={
+  "zh-CN": {
+    "name": "简体中文",
+    "language": "语言",
+    "slide": "第 # 页",
+    "step": "第 # 步",
+    "back": "上一步",
+    "next": "下一步",
+    "previous": "上一页",
+    "forward": "下一页",
+    "notes": "讲稿",
+    "close": "关闭讲稿",
+    "expand": "放大",
+    "shrink": "还原",
+    "full": "全屏",
+    "exit": "退出全屏",
+    "toSlides": "切换到 PPT",
+    "toFilm": "切换到动画",
+    "slides": "逐步演示",
+    "film": "动画放映",
+    "play": "播放",
+    "pause": "暂停",
+    "replay": "重播",
+    "auto": "页内连播",
+    "halt": "停止连播",
+    "replaySlide": "重播本页",
+    "reset": "重置本页",
+    "voiceOn": "旁白已开",
+    "voiceOff": "旁白已关",
+    "stepNav": "本页步骤",
+    "controls": "播放控制",
+    "jump": "跳转页面",
+    "timeline": "动画进度",
+    "newSlide": "进入下一页的第一步",
+    "keyboard": "← → 逐步回看或推进 · Page Up / Page Down 翻页 · 空格推进或播放 · Home / End 首尾页 · F 全屏",
+    "noAudio": "旁白无法播放，将按字幕时间继续。",
+    "noFull": "当前浏览器不支持页面全屏，请使用浏览器的全屏快捷键。",
+    "original": "内容语言"
+  },
+  "en": {
+    "name": "English",
+    "language": "Language",
+    "slide": "Slide #",
+    "step": "Step #",
+    "back": "Back",
+    "next": "Next step",
+    "previous": "Prev slide",
+    "forward": "Next slide",
+    "notes": "Notes",
+    "close": "Close notes",
+    "expand": "Zoom in",
+    "shrink": "Fit",
+    "full": "Full screen",
+    "exit": "Exit full screen",
+    "toSlides": "Switch to slides",
+    "toFilm": "Switch to film",
+    "slides": "Live slides",
+    "film": "Autoplay",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "auto": "Play slide",
+    "halt": "Stop",
+    "replaySlide": "Replay slide",
+    "reset": "Reset slide",
+    "voiceOn": "Voice on",
+    "voiceOff": "Voice off",
+    "stepNav": "Slide steps",
+    "controls": "Playback controls",
+    "jump": "Go to slide",
+    "timeline": "Timeline",
+    "newSlide": "Start the next slide",
+    "keyboard": "← → Step · Page Up / Page Down Slide · Space Advance or play · Home / End First or last slide · F Full screen",
+    "noAudio": "Narration unavailable. Playback will follow the captions.",
+    "noFull": "Use your browser’s full-screen shortcut.",
+    "original": "Content language"
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "language": "語言",
+    "slide": "第 # 頁",
+    "step": "第 # 步",
+    "back": "上一步",
+    "next": "下一步",
+    "previous": "上一頁",
+    "forward": "下一頁",
+    "notes": "講稿",
+    "close": "關閉講稿",
+    "expand": "放大",
+    "shrink": "還原",
+    "full": "全螢幕",
+    "exit": "結束全螢幕",
+    "toSlides": "切換至簡報",
+    "toFilm": "切換至動畫",
+    "slides": "逐步簡報",
+    "film": "動畫放映",
+    "play": "播放",
+    "pause": "暫停",
+    "replay": "重播",
+    "auto": "本頁連播",
+    "halt": "停止連播",
+    "replaySlide": "重播本頁",
+    "reset": "重設本頁",
+    "voiceOn": "旁白已開啟",
+    "voiceOff": "旁白已關閉",
+    "stepNav": "本頁步驟",
+    "controls": "播放控制",
+    "jump": "跳至頁面",
+    "timeline": "播放進度",
+    "newSlide": "從下一頁的第一步開始",
+    "keyboard": "← → 切換步驟 · Page Up / Page Down 翻頁 · 空白鍵推進或播放 · Home / End 首尾頁 · F 全螢幕",
+    "noAudio": "無法播放旁白，將依字幕時間繼續播放。",
+    "noFull": "請使用瀏覽器的全螢幕快速鍵。",
+    "original": "內容語言"
+  },
+  "ja": {
+    "name": "日本語",
+    "language": "言語",
+    "slide": "スライド #",
+    "step": "ステップ #",
+    "back": "前の手順",
+    "next": "次の手順",
+    "previous": "前のページ",
+    "forward": "次のページ",
+    "notes": "ノート",
+    "close": "ノートを閉じる",
+    "expand": "拡大",
+    "shrink": "元に戻す",
+    "full": "全画面",
+    "exit": "全画面を終了",
+    "toSlides": "スライドに切替",
+    "toFilm": "動画に切替",
+    "slides": "手動再生",
+    "film": "自動再生",
+    "play": "再生",
+    "pause": "一時停止",
+    "replay": "もう一度",
+    "auto": "このページを再生",
+    "halt": "停止",
+    "replaySlide": "このページを再生",
+    "reset": "最初に戻す",
+    "voiceOn": "音声オン",
+    "voiceOff": "音声オフ",
+    "stepNav": "スライドの手順",
+    "controls": "再生操作",
+    "jump": "ページに移動",
+    "timeline": "再生位置",
+    "newSlide": "次のページの最初の手順へ",
+    "keyboard": "← → ステップ · Page Up / Page Down ページ移動 · スペースで進む／再生 · Home / End 最初／最後 · F 全画面",
+    "noAudio": "音声を再生できないため、字幕の時間に合わせて続けます。",
+    "noFull": "ブラウザの全画面ショートカットをお使いください。",
+    "original": "本文の言語"
+  },
+  "ko": {
+    "name": "한국어",
+    "language": "언어",
+    "slide": "슬라이드 #",
+    "step": "단계 #",
+    "back": "이전 단계",
+    "next": "다음 단계",
+    "previous": "이전 장",
+    "forward": "다음 장",
+    "notes": "발표 노트",
+    "close": "발표 노트 닫기",
+    "expand": "확대",
+    "shrink": "원래 크기",
+    "full": "전체 화면",
+    "exit": "전체 화면 종료",
+    "toSlides": "슬라이드로 전환",
+    "toFilm": "자동 재생으로 전환",
+    "slides": "단계별 발표",
+    "film": "자동 재생",
+    "play": "재생",
+    "pause": "일시 정지",
+    "replay": "다시 재생",
+    "auto": "이 장 재생",
+    "halt": "중지",
+    "replaySlide": "이 장 다시 재생",
+    "reset": "이 장 초기화",
+    "voiceOn": "해설 켜짐",
+    "voiceOff": "해설 꺼짐",
+    "stepNav": "슬라이드 단계",
+    "controls": "재생 도구",
+    "jump": "슬라이드 이동",
+    "timeline": "재생 위치",
+    "newSlide": "다음 장 첫 단계로 이동",
+    "keyboard": "← → 단계 이동 · Page Up / Page Down 슬라이드 이동 · 스페이스 진행 또는 재생 · Home / End 처음 또는 끝 · F 전체 화면",
+    "noAudio": "해설을 재생할 수 없어 자막 시간에 맞춰 계속합니다.",
+    "noFull": "브라우저의 전체 화면 단축키를 사용하세요.",
+    "original": "콘텐츠 언어"
+  },
+  "es": {
+    "name": "Español",
+    "language": "Idioma",
+    "slide": "Diapositiva #",
+    "step": "Paso #",
+    "back": "Atrás",
+    "next": "Avanzar",
+    "previous": "Anterior",
+    "forward": "Siguiente",
+    "notes": "Notas",
+    "close": "Cerrar notas",
+    "expand": "Ampliar",
+    "shrink": "Ajustar",
+    "full": "Pantalla completa",
+    "exit": "Salir de pantalla completa",
+    "toSlides": "Modo manual",
+    "toFilm": "Modo automático",
+    "slides": "Presentación manual",
+    "film": "Reproducción automática",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "replay": "Repetir",
+    "auto": "Reproducir página",
+    "halt": "Detener",
+    "replaySlide": "Repetir página",
+    "reset": "Reiniciar página",
+    "voiceOn": "Voz activada",
+    "voiceOff": "Voz desactivada",
+    "stepNav": "Pasos de la diapositiva",
+    "controls": "Controles de reproducción",
+    "jump": "Ir a la diapositiva",
+    "timeline": "Posición de reproducción",
+    "newSlide": "Primer paso de la siguiente diapositiva",
+    "keyboard": "← → Paso · Re Pág / Av Pág Diapositiva · Espacio Avanzar o reproducir · Inicio / Fin Primera o última · F Pantalla completa",
+    "noAudio": "No se puede reproducir la voz. Se usará el tiempo de los subtítulos.",
+    "noFull": "Usa el atajo de pantalla completa del navegador.",
+    "original": "Idioma del contenido"
+  },
+  "fr": {
+    "name": "Français",
+    "language": "Langue",
+    "slide": "Diapositive #",
+    "step": "Étape #",
+    "back": "Reculer",
+    "next": "Avancer",
+    "previous": "Page préc.",
+    "forward": "Page suiv.",
+    "notes": "Notes",
+    "close": "Fermer les notes",
+    "expand": "Agrandir",
+    "shrink": "Ajuster",
+    "full": "Plein écran",
+    "exit": "Quitter le plein écran",
+    "toSlides": "Mode manuel",
+    "toFilm": "Mode auto",
+    "slides": "Présentation manuelle",
+    "film": "Lecture automatique",
+    "play": "Lire",
+    "pause": "Pause",
+    "replay": "Revoir",
+    "auto": "Lire la diapo",
+    "halt": "Arrêter",
+    "replaySlide": "Revoir la diapo",
+    "reset": "Réinitialiser",
+    "voiceOn": "Voix activée",
+    "voiceOff": "Voix coupée",
+    "stepNav": "Étapes de la diapositive",
+    "controls": "Commandes de lecture",
+    "jump": "Aller à la diapositive",
+    "timeline": "Position de lecture",
+    "newSlide": "Première étape de la diapositive suivante",
+    "keyboard": "← → Étape · Page ↑ / Page ↓ Diapo · Espace Avancer ou lire · Début / Fin Première ou dernière · F Plein écran",
+    "noAudio": "La narration est indisponible. La lecture suivra les sous-titres.",
+    "noFull": "Utilisez le raccourci plein écran de votre navigateur.",
+    "original": "Langue du contenu"
+  },
+  "de": {
+    "name": "Deutsch",
+    "language": "Sprache",
+    "slide": "Folie #",
+    "step": "Schritt #",
+    "back": "Zurück",
+    "next": "Weiter",
+    "previous": "Folie zurück",
+    "forward": "Folie vor",
+    "notes": "Notizen",
+    "close": "Notizen schließen",
+    "expand": "Vergrößern",
+    "shrink": "Einpassen",
+    "full": "Vollbild",
+    "exit": "Vollbild beenden",
+    "toSlides": "Zu den Folien",
+    "toFilm": "Zum Film",
+    "slides": "Folienvortrag",
+    "film": "Automatische Wiedergabe",
+    "play": "Start",
+    "pause": "Pause",
+    "replay": "Wiederholen",
+    "auto": "Folie abspielen",
+    "halt": "Stopp",
+    "replaySlide": "Folie wiederholen",
+    "reset": "Zurücksetzen",
+    "voiceOn": "Ton an",
+    "voiceOff": "Ton aus",
+    "stepNav": "Schritte der Folie",
+    "controls": "Wiedergabesteuerung",
+    "jump": "Zur Folie springen",
+    "timeline": "Wiedergabeposition",
+    "newSlide": "Erster Schritt der nächsten Folie",
+    "keyboard": "← → Schritt · Bild ↑ / Bild ↓ Folie · Leertaste Weiter oder Start · Pos1 / Ende Erste oder letzte Folie · F Vollbild",
+    "noAudio": "Der Ton ist nicht verfügbar. Die Wiedergabe folgt den Untertiteln.",
+    "noFull": "Verwende die Vollbildtaste des Browsers.",
+    "original": "Inhaltssprache"
+  },
+  "pt-BR": {
+    "name": "Português (Brasil)",
+    "language": "Idioma",
+    "slide": "Slide #",
+    "step": "Etapa #",
+    "back": "Voltar",
+    "next": "Avançar",
+    "previous": "Slide anterior",
+    "forward": "Próximo slide",
+    "notes": "Notas",
+    "close": "Fechar notas",
+    "expand": "Ampliar",
+    "shrink": "Ajustar",
+    "full": "Tela cheia",
+    "exit": "Sair da tela cheia",
+    "toSlides": "Modo manual",
+    "toFilm": "Modo automático",
+    "slides": "Apresentação manual",
+    "film": "Reprodução automática",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "replay": "Repetir",
+    "auto": "Reproduzir slide",
+    "halt": "Parar",
+    "replaySlide": "Repetir slide",
+    "reset": "Reiniciar slide",
+    "voiceOn": "Narração ativa",
+    "voiceOff": "Sem narração",
+    "stepNav": "Etapas do slide",
+    "controls": "Controles de reprodução",
+    "jump": "Ir para o slide",
+    "timeline": "Posição da reprodução",
+    "newSlide": "Primeira etapa do próximo slide",
+    "keyboard": "← → Etapa · Page Up / Page Down Slide · Espaço Avançar ou reproduzir · Home / End Primeiro ou último · F Tela cheia",
+    "noAudio": "A narração não está disponível. A reprodução seguirá as legendas.",
+    "noFull": "Use o atalho de tela cheia do navegador.",
+    "original": "Idioma do conteúdo"
+  },
+  "ru": {
+    "name": "Русский",
+    "language": "Язык",
+    "slide": "Слайд #",
+    "step": "Шаг #",
+    "back": "Шаг назад",
+    "next": "Шаг вперёд",
+    "previous": "Пред. слайд",
+    "forward": "След. слайд",
+    "notes": "Заметки",
+    "close": "Закрыть заметки",
+    "expand": "Увеличить",
+    "shrink": "По размеру",
+    "full": "Во весь экран",
+    "exit": "Выйти из полного экрана",
+    "toSlides": "К слайдам",
+    "toFilm": "Автопоказ",
+    "slides": "Ручной показ",
+    "film": "Автопоказ",
+    "play": "Пуск",
+    "pause": "Пауза",
+    "replay": "Повторить",
+    "auto": "Показ слайда",
+    "halt": "Стоп",
+    "replaySlide": "Повтор слайда",
+    "reset": "Сначала",
+    "voiceOn": "Звук вкл.",
+    "voiceOff": "Звук выкл.",
+    "stepNav": "Шаги слайда",
+    "controls": "Управление показом",
+    "jump": "Перейти к слайду",
+    "timeline": "Позиция воспроизведения",
+    "newSlide": "Первый шаг следующего слайда",
+    "keyboard": "← → Шаг · Page Up / Page Down Слайд · Пробел Далее или пуск · Home / End Первый или последний · F Во весь экран",
+    "noAudio": "Озвучка недоступна. Показ продолжится по времени субтитров.",
+    "noFull": "Используйте клавишу полноэкранного режима браузера.",
+    "original": "Язык материала"
+  }
+};
+// Language affects the text and SVG labels only. It never resets the timeline.
+const original=model.locale||'zh-CN';
+const translations=model.translations||{};
+const picker=$('language');
+let language, contentLanguage, ui, dictionary;
+const preference='ppt-step-presentation.lang.'+model.title;
+function languageFor(code){
+  const key=String(code||'').toLowerCase().replaceAll('_','-');
+  if(/^zh($|-)/.test(key))return /(^|-)(hant|tw|hk|mo)($|-)/.test(key)?'zh-TW':'zh-CN';
+  if(/^pt($|-)/.test(key))return 'pt-BR';
+  return Object.keys(messages).find(x=>x===key.split('-')[0]);
+}
+function tr(value){
+  if(!value||!dictionary)return value;
+  const key=value.trim();
+  return Object.hasOwn(dictionary,key)?dictionary[key]:value;
+}
+function notice(kind){
+  $('notice').dataset.kind=kind;
+  $('notice').textContent=ui[kind]||'';
+}
+function translateDrawing(inner){
+  // Text runs are assigned as plain text. The translated string cannot insert SVG.
+  for(const node of inner.querySelectorAll('text')){
+    const width=Number(node.getAttribute('data-fit'))||node.getComputedTextLength();
+    if(dictionary){
+      const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+      let run;
+      while((run=walker.nextNode())){
+        const key=run.data.trim();
+        if(key)run.data=run.data.replace(key,()=>tr(key));
+      }
+    }
+    const measured=node.getComputedTextLength();
+    if(!width||measured<=width+.1||node.hasAttribute('textLength'))continue;
+    const font=Number(node.getAttribute('font-size'));
+    if(font&&!node.querySelector('tspan')){
+      const adjusted=Math.max(font*.76,Math.floor(font*width/measured));
+      node.setAttribute('font-size',adjusted);
+      if(!node.hasAttribute('dominant-baseline')&&!node.hasAttribute('dy'))node.setAttribute('dy',(adjusted-font)*.33);
+    }
+    if(node.getComputedTextLength()>width+.1){
+      node.setAttribute('textLength',width);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+  }
+}
+function applyLanguage(code){
+  language=code;ui=messages[language];
+  contentLanguage=Object.hasOwn(translations,language)?language:original;
+  dictionary=translations[contentLanguage];
+  document.documentElement.lang=language;
+  picker.value=language;
+  $('source').hidden=contentLanguage===language;
+  $('source').textContent=ui.original+' · '+messages[contentLanguage].name;
+  for(const id of ['name','subtitle','chapter','title','notes-title','notes-body','caption','page','drawing']){
+    $(id).setAttribute('lang',contentLanguage);
+  }
+  const labels={language:'language',page:'jump',close:'close',steps:'stepNav',controls:'controls',seek:'timeline'};
+  for(const [id,key] of Object.entries(labels))$(id).setAttribute('aria-label',ui[key]);
+  $('name').textContent=tr(model.title);
+  $('subtitle').textContent=tr(model.subtitle);
+  $('help').textContent=ui.keyboard;
+  $('back').title=ui.back+' (←)';
+  $('prev-page').title=ui.previous+' (Page Up)';
+  $('next-page').title=ui.forward+' (Page Down)';
+  $('back').textContent=ui.back;
+  $('next').textContent=ui.next;
+  $('prev-page').textContent=ui.previous;
+  $('next-page').textContent=ui.forward;
+  $('speaker').textContent=ui.notes;
+  $('zoom').textContent=$('visual').classList.contains('zoomed')?ui.shrink:ui.expand;
+  $('full').textContent=document.fullscreenElement?ui.exit:ui.full;
+  if($('notice').dataset.kind)notice($('notice').dataset.kind);
+  $('page').replaceChildren(...pages.map((pg,i)=>new Option((i+1)+' · '+tr(pg.chapter&&pages.filter(other=>other.chapter===pg.chapter).length===1?pg.chapter:pg.title),String(i))));
+  if(pos>=0){
+    const x=$('visual').scrollLeft;
+    page=-1;select(pos);render(pos,absolute);controls();
+    $('visual').scrollLeft=x;
+  }
+}
+function initLanguages(){
+  for(const [code,item] of Object.entries(messages)){
+    const opt=new Option(item.name,code);opt.lang=code;picker.add(opt);
+  }
+  let saved;
+  try{saved=localStorage.getItem(preference)}catch{}
+  const requested=languageFor(new URLSearchParams(location.search).get('lang'));
+  const candidates=(navigator.languages||[navigator.language]).map(languageFor);
+  const preferred=candidates.find(c=>c===original||Object.hasOwn(translations,c));
+  applyLanguage(requested||languageFor(saved)||preferred||original);
+  picker.onchange=()=>{
+    applyLanguage(picker.value);
+    try{localStorage.setItem(preference,language)}catch{}
+    app.focus({preventScroll:true});
+  };
+}
+
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const small=matchMedia('(max-width:720px) and (orientation:portrait)');
+const svgNS='http://www.w3.org/2000/svg';
+const create=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
+const svg=tag=>document.createElementNS(svgNS,tag);
+const clamp=x=>Math.max(0,Math.min(1,x));
+const eased=x=>x*x*(3-2*x);
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const all=[],first=[],pages=model.pages;
+let duration=0;
+pages.forEach((p,i)=>{
+  first.push(all.length);
+
+  p.steps.forEach((step,j)=>{
+    const start=duration;
+    duration+=step.seconds;
+    all.push({p:i,j,step,start,end:duration});
+  });
+});
+const last=all.length-1;
+const endPage=p=>(first[p+1]??all.length)-1;
+const locate=t=>{let a=0,b=last;while(a<b){let m=(a+b)>>1;if(all[m].end<=t)a=m+1;else b=m}return a};
+let mode=app.dataset.mode, absolute=0, pos=-1, page=-1, layers=[], rail=[];
+let running='', anim=0, serial=0, syncing=false, lastFit=0, hasNarration=all.some(x=>x.step.audio);
+const film=()=>mode==='film';
+function mountDrawing(target,pg){
+  target.replaceChildren();
+  return pages[pg].layers.map((def,k)=>{
+    const outer=svg('g'),inner=svg('g');
+    if(def.svg){
+      const doc=new DOMParser().parseFromString('<svg xmlns="'+svgNS+'">'+def.svg+'</svg>','image/svg+xml');
+      for(const child of doc.documentElement.children)inner.append(document.importNode(child,true));
+    }else{
+      const image=svg('image');
+      for(const prop of ['x','y','width','height'])image.setAttribute(prop,def[prop]);
+      image.setAttribute('href',def.src);image.setAttribute('preserveAspectRatio','xMidYMid meet');inner.append(image);
+    }
+    const size=def.motion?.scale && def.motion.scale!==1?svg('g'):null;
+    if(size){
+      size.style.transformBox='fill-box';size.style.transformOrigin='center';
+      size.append(inner);outer.append(size);
+    }else outer.append(inner);
+    target.append(outer);
+    if(def.svg)translateDrawing(inner);
+    let reveal=null;
+    if(def.enter==='reveal'){
+      const clip=svg('clipPath');clip.id=target.id+'-reveal-'+k;reveal=svg('rect');
+      reveal.setAttribute('height',480);clip.append(reveal);target.prepend(clip);
+      outer.setAttribute('clip-path','url(#'+clip.id+')');
+    }
+    const lines=def.enter==='draw'?[...inner.querySelectorAll('path,polyline,line,polygon,circle,rect,ellipse')].map(el=>{
+      const length=el.getTotalLength()||1;return {el,length,dash:el.getAttribute('stroke-dasharray'),offset:el.getAttribute('stroke-dashoffset')};
+    }):[];
+    const origin=all[first[pg]+def.from-1].start;
+    return {def,origin,outer,inner,lines,reveal,size};
+  });
+}
+function paint(list,n,t,still=false){
+  const names=[];
+  // Keep the opening frame legible even if every new layer fades in.
+  const active=list.filter(({def:d})=>d.from<=n&&n<=d.to);
+  const anchor=active.some(({def:d})=>d.from<n||(!d.delay&&d.enter==='none'))?null:active[0]?.def;
+  for(const {def:d,origin,outer,inner,lines,reveal,size} of list){
+    const visible=d.from<=n&&n<=d.to;
+    outer.style.display=visible?'':'none';
+    if(!visible)continue;
+    const sec=t-origin;
+    const part=(delay,len)=>still||reduced.matches?1:len?clamp((sec-delay)/len):Number(sec>=delay);
+    const v=eased(Math.max(d===anchor ? 0.5:0,part(d.delay,d.duration))),r=1-v;
+    const m=d.motion, mv=m?eased(part(m.delay,m.seconds)):0;
+    const start=d.enter==='none'||d.enter==='draw'||d.enter==='reveal'?1:v;
+    const opacity=(d!==anchor&&!still&&!reduced.matches&&sec<d.delay)?0:start;
+    if(opacity>0&&(!reveal||v>0)&&(d.enter!=='grow'||v>0))names.push(tr(d.alt).trim());
+    outer.setAttribute('opacity',opacity);
+    outer.setAttribute('transform','translate('+((m?m.dx*mv:0)-(d.enter==='slide'?68*r:0))+' '+((m?m.dy*mv:0)+(d.enter==='rise'?32*r:0))+')');
+    if(size)size.style.transform='scale('+(1+(m.scale-1)*mv)+')';
+    inner.style.transformBox='fill-box';
+    inner.style.transformOrigin=d.enter==='grow'?'left center':'center';
+    inner.style.transform=d.enter==='zoom'?'scale('+(1-.16*r)+')':d.enter==='grow'?'scaleX('+v+')':'none';
+    if(reveal)reveal.setAttribute('width',1280*v);
+    for(const {el,length,dash,offset} of lines){
+      if(v>=1){
+        if(dash==null)el.removeAttribute('stroke-dasharray');else el.setAttribute('stroke-dasharray',dash);
+        if(offset==null)el.removeAttribute('stroke-dashoffset');else el.setAttribute('stroke-dashoffset',offset);
+      }else{
+        el.setAttribute('stroke-dasharray',length+' '+length);
+        el.setAttribute('stroke-dashoffset',length*r);
+      }
+    }
+  }
+  return [...new Set(names)].map(s=>/[。！？.!?]$/.test(s)?s:s+(/^zh|^ja/.test(contentLanguage)?'。':'.')).join(' ');
+}
+function fit(){
+  cancelAnimationFrame(lastFit);
+  lastFit=requestAnimationFrame(()=>{
+    stage.style.width='';
+    if(small.matches)return;
+    const css=getComputedStyle(app);
+    const extra=[...app.children].filter(el=>el!==stage&&el.offsetHeight)
+      .reduce((sum,el)=>sum+el.getBoundingClientRect().height+parseFloat(css.rowGap),0);
+    const room=Math.max(168,window.innerHeight-extra-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)-3);
+    for(let a=0;a<3;a++){
+      const box=stage.getBoundingClientRect();
+      if(box.height<=room+1)break;
+      stage.style.width=Math.floor(box.width*room/box.height)+'px';
+    }
+  });
+}
+function select(i){
+  const {p,j,step}=all[i],pg=pages[p];
+  const changed=p!==page;
+  if(changed){
+    page=p;layers=mountDrawing(fig,p);
+    $('title').textContent=tr(pg.title);$('chapter').textContent=tr(pg.chapter||model.title);
+    $('page').title=tr(pg.title);$('page').value=String(p);$('counter').textContent=ui.slide.replace('#',(p+1)+' / '+pages.length);
+    $('visual').scrollLeft=0;
+    rail=pg.steps.map((s,k)=>{
+      const b=create('button');b.lang=contentLanguage;b.append(create('b',String(k+1).padStart(2,'0')),document.createTextNode(tr(s.label)));
+      b.onclick=()=>navigate(first[p]+k);return b;
+    });
+    $('steps').replaceChildren(...rail);
+  }
+  app.dataset.page=p+1;app.dataset.step=j+1;
+  rail.forEach((b,k)=>{if(k===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  const railBox=$('steps').getBoundingClientRect(),rb=rail[j].getBoundingClientRect();
+  if(rb.left<railBox.left||rb.right>railBox.right)$('steps').scrollLeft+=rb.left-railBox.left-(railBox.width-rb.width)/2;
+  $('notes-title').textContent=(j+1)+'　'+tr(step.label);
+  $('notes-body').textContent=tr(step.notes||step.caption);
+  $('notes').scrollTop=0;
+  $('caption').textContent=tr(step.caption);
+  $('cue').textContent=ui.step.replace('#',(j+1)+' / '+pg.steps.length);
+  $('back').disabled=i===0;$('next').disabled=i===last;
+  $('prev-page').disabled=p===0;$('next-page').disabled=p===pages.length-1;
+  $('next').classList.toggle('turn',i===endPage(p)&&i!==last);
+  $('next').title=i===endPage(p)&&i!==last?ui.newSlide:ui.next+' (→)';
+  fit();
+}
+function render(i,t){
+  absolute=Math.max(0,Math.min(duration,t));
+  if(pos!==i){pos=i;select(i)}
+  const row=all[pos];
+  const desc=paint(layers,row.j+1,absolute);
+  if(fig.getAttribute('aria-label')!==desc)fig.setAttribute('aria-label',desc);
+  $('seek').value=absolute;
+  $('clock').textContent=clock(absolute)+' / '+clock(duration);
+  $('trace').style.transform='scaleX('+(film()?absolute/duration:(row.j+1)/pages[page].steps.length)+')';
+}
+function controls(){
+  app.dataset.mode=mode;app.dataset.running=running||'paused';
+  $('mode-name').textContent=film()?ui.film:ui.slides;
+  $('transport').hidden=!film();$('auto').hidden=film();
+  $('swap').textContent=film()?ui.toSlides:ui.toFilm;
+  $('play').textContent=running?ui.pause:absolute>=duration?ui.replay:ui.play;
+  $('auto').textContent=running==='page'?ui.halt:ui.auto;
+  $('auto').setAttribute('aria-pressed',String(running==='page'));
+  $('voice').hidden=!hasNarration;
+  $('voice').textContent=sound.muted?ui.voiceOff:ui.voiceOn;
+  $('voice').setAttribute('aria-pressed',String(!sound.muted));
+  $('reset').textContent=film()?ui.replaySlide:ui.reset;
+  document.title=tr(model.title)+' · '+$('mode-name').textContent;
+  fit();
+}
+function stop(){
+  serial++;cancelAnimationFrame(anim);sound.pause();running='';syncing=false;controls();
+}
+function advanceRun(kind){
+  const row=all[pos];
+  if(kind==='step'||pos===last||(kind==='page'&&pos===endPage(row.p))){
+    render(pos,row.end);stop();return;
+  }
+  run(pos+1,kind,0);
+}
+function run(i,kind,offset){
+  cancelAnimationFrame(anim);sound.pause();
+  const token=++serial;
+  const row=all[i],v=row.step;
+  running=kind;syncing=false;
+  render(i,row.start+offset);controls();
+  let base=performance.now()-offset*1000;
+  function tick(now){
+    if(token!==serial)return;
+    let elapsed=syncing?sound.currentTime:Math.max(0,(now-base)/1000);
+    if((syncing&&sound.ended)||elapsed>=v.seconds){advanceRun(kind);return}
+    render(i,row.start+elapsed);
+    anim=requestAnimationFrame(tick);
+  }
+  function silent(){
+    if(token!==serial)return;
+    syncing=false;base=performance.now()-offset*1000;anim=requestAnimationFrame(tick);
+  }
+  if(v.audio){
+    if(sound.getAttribute('src')!==v.audio)sound.src=v.audio;
+    sound.currentTime=offset;
+    sound.play().then(()=>{
+      if(token!==serial)return;
+      syncing=true;anim=requestAnimationFrame(tick);
+    }).catch(()=>{
+      if(token!==serial)return;
+      notice('noAudio');silent();
+    });
+  }else silent();
+}
+function startFilm(){
+  if(running){stop();return}
+  const t=absolute>=duration-.0001?0:absolute,i=locate(t);
+  run(i,'film',Math.max(0,t-all[i].start));
+}
+function preview(i){
+  stop();
+  const row=all[i],t=row.start;
+  render(i,t);
+  if(reduced.matches){render(i,row.end);return}
+  const token=serial,begin=performance.now();
+  const marked=pages[row.p].layers.filter(d=>d.from===row.j+1);
+  const span=Math.max(.1,...marked.map(d=>Math.max(d.delay+d.duration,d.motion?d.motion.delay+d.motion.seconds:0)));
+  const length=Math.min(1.45,span);
+  function tick(now){
+    if(serial!==token)return;
+    const f=clamp((now-begin)/(length*1000));
+    render(i,f===1?row.end:t+f*span);
+    if(f<1)anim=requestAnimationFrame(tick);
+  }
+  anim=requestAnimationFrame(tick);
+}
+let filmResume=null;
+function navigate(i){
+  if(i<0||i>last)return;
+  filmResume=null;
+  const resume=film()&&running==='film',cont=!film()&&running==='page'&&page!==all[i].p;
+  stop();
+  if(resume||cont)run(i,resume?'film':'page',0);
+  else if(!film()){
+    if(hasNarration&&!sound.muted&&all[i].step.audio)run(i,'step',0);
+    else preview(i);
+  }else {render(i,all[i].start);controls()}
+}
+function swap(){
+  const i=pos,t=absolute;
+  if(film())filmResume={i,t};
+  stop();mode=film()?'ppt':'film';controls();
+  if(!film())render(i,all[i].end);
+  else render(i,filmResume?.i===i?filmResume.t:all[i].start);
+  controls();
+}
+function note(open){
+  $('notes').hidden=!open;$('speaker').setAttribute('aria-expanded',String(open));
+}
+$('next').onclick=()=>navigate(pos+1);$('back').onclick=()=>navigate(pos-1);
+$('prev-page').onclick=()=>navigate(first[page-1]??-1);
+$('next-page').onclick=()=>navigate(first[page+1]??-1);
+$('page').onchange=e=>{navigate(first[+e.target.value]);app.focus({preventScroll:true})};
+$('play').onclick=startFilm;
+$('reset').onclick=()=>{stop();if(film())run(first[page],'film',0);else navigate(first[page])};
+$('auto').onclick=()=>{filmResume=null;if(running==='page')stop();else run(first[page],'page',0)};
+$('swap').onclick=swap;
+$('seek').oninput=e=>{
+  const t=+e.target.value;
+  if(running){const i=locate(t);run(i,'film',t-all[i].start)}
+  else{stop();render(locate(t),t);controls()}
+};
+$('speaker').onclick=()=>note($('notes').hidden);$('close').onclick=()=>note(false);
+$('voice').onclick=()=>{
+  sound.muted=!sound.muted;controls();
+  if(!film()&&running!=='page'){
+    if(sound.muted){stop();render(pos,all[pos].end)}
+    else if(all[pos].step.audio)run(pos,'step',0);
+  }
+};
+$('zoom').onclick=()=>{$('zoom').setAttribute('aria-pressed',String($('visual').classList.toggle('zoomed')));$('zoom').textContent=$('visual').classList.contains('zoomed')?ui.shrink:ui.expand};
+$('full').onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await app.requestFullscreen()}
+  catch{notice('noFull')}
+};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?ui.exit:ui.full;fit()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
+document.addEventListener('keydown',e=>{
+  if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
+  if(e.key==='Escape'&&!$('notes').hidden){note(false);return}
+  if(e.target.closest('input,textarea,select,a,[contenteditable]'))return;
+  if(e.key===' '&&e.target.closest('button')&&!e.target.matches('#next,#play'))return;
+  const actions={ArrowRight:()=>navigate(pos+1),ArrowLeft:()=>navigate(pos-1),
+   ArrowDown:()=>navigate(pos+1),ArrowUp:()=>navigate(pos-1),
+   PageUp:()=>$('prev-page').click(),PageDown:()=>$('next-page').click(),
+   Home:()=>navigate(0),End:()=>navigate(first.at(-1)),
+   ' ':()=>film()?startFilm():navigate(pos+1),f:()=>$('full').click(),F:()=>$('full').click()};
+  if(!Object.hasOwn(actions,e.key))return;
+  e.preventDefault();if(!e.repeat)actions[e.key]();
+});
+window.addEventListener('resize',fit);
+window.addEventListener('beforeprint',()=>{
+  if(running)stop();
+  const out=$('print');out.replaceChildren();
+  all.forEach(({p,j,step},i)=>{
+    const section=create('section'),v=svg('svg');v.id='print-'+i;v.setAttribute('viewBox','0 0 1280 480');
+    section.lang=contentLanguage;
+    v.lang=contentLanguage;
+    section.append(create('h2',tr(pages[p].title)+' · '+tr(step.label)),v,create('p',tr(step.caption)));
+    if(step.notes&&step.notes!==step.caption)section.append(create('p',tr(step.notes)));
+    out.append(section);paint(mountDrawing(v,p),j+1,all[i].end,true);
+  });
+});
+window.addEventListener('afterprint',()=>$('print').replaceChildren());
+$('seek').max=String(duration);
+initLanguages();
+const match=location.hash.match(/^#(ppt|film)(?:-(\d+)(?:-(\d+))?)?$/);
+if(match)mode=match[1];
+const p0=Math.min(pages.length-1,Math.max(0,Number(match?.[2]||1)-1));
+const start=first[p0]+Math.min(pages[p0].steps.length-1,Math.max(0,Number(match?.[3]||1)-1));
+sound.muted=!film();
+controls();
+if(film())render(start,all[start].start);else preview(start);
+})();
+</script>
+</body>
+</html>

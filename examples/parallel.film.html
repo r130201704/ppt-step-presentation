@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>双模式演示</title>
+<style>
+:root{color-scheme:dark;--bg:#061819;--panel:#0b2424;--mint:#a3f4cf;--fg:#effbf5;--dim:#b3d0c8;--border:#305451;--gold:#ffdb94}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);background:#061819;background:radial-gradient(ellipse at 50% -50%,#1b413e,transparent 72%),var(--bg)}
+button,select,input{font:inherit;color:inherit}
+button,select{background:#102e2e;border:1px solid var(--border);border-radius:8px;padding:.5em .78em;cursor:pointer;font-weight:600;white-space:nowrap}
+button:hover:not(:disabled),select:hover{background:#1d4440;border-color:#5d9382}
+button:disabled{cursor:default;opacity:.38}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed="true"]{color:var(--mint);border-color:var(--mint)}
+#app{display:flex;flex-direction:column;justify-content:safe center;align-items:center;padding:14px 2%;gap:10px;min-height:100dvh;outline:none;font-variant-numeric:tabular-nums}
+#app:fullscreen{background:var(--bg);padding:7px 1%;overflow:auto}
+#app:fullscreen #brand{display:none}
+#brand,#controls,.stage{width:min(100%,1560px)}
+#brand{display:flex;align-items:center;gap:11px;font-size:14px;color:var(--dim);line-height:1.4}
+#brand strong{font-size:15px;font-weight:720;color:var(--fg)}
+#brand svg{color:var(--mint);width:26px;flex:none}
+#brand #mode-name{margin-left:auto;color:var(--mint);white-space:nowrap}
+.stage{position:relative;flex:none;container-type:inline-size;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 20px 80px #01101040}
+.stage header{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.96cqw 3.05cqw 0;color:var(--mint);font-weight:700;font-size:1.32cqw}
+#chapter{flex:1;min-width:0;overflow-wrap:anywhere}
+#locale-picker{display:inline-flex;align-items:center;gap:.42em;color:var(--mint);position:relative;font-size:clamp(13px,1.15cqw,18px)}
+#locale-picker svg{position:absolute;width:1.25em;height:1.25em;left:.58em;pointer-events:none}
+#language{padding:.3em .52em .3em 2.15em;border-radius:.62em;background:#123635;max-width:44vw}
+#language option{color:var(--fg);background:var(--panel)}
+#source{color:var(--gold);font-size:.86em;line-height:1.3}
+#brand strong,#subtitle{overflow-wrap:anywhere}
+#brand #mode-name{max-width:33%;white-space:normal;text-align:right}
+:lang(ko){word-break:keep-all}
+#drawing:lang(ko){font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+#drawing:lang(ja){font-family:"Yu Gothic","Meiryo",sans-serif}
+#drawing:lang(zh-TW){font-family:"Microsoft JhengHei","PingFang TC",sans-serif}
+#drawing:not(:lang(zh)):not(:lang(ko)):not(:lang(ja)){font-family:Arial,system-ui,sans-serif}
+#counter{color:var(--dim);white-space:nowrap}
+h1{padding:.56cqw 3.05cqw 1.15cqw;font-size:3.13cqw;letter-spacing:-.02em;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
+#visual{position:relative;width:100%}
+#drawing{display:block;width:100%;height:auto;aspect-ratio:8/3;background:#0b2424;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+#caption{display:flex;align-items:center;min-height:6.45cqw;margin:0 3.05cqw;font-size:1.8cqw;line-height:1.43;font-weight:610;text-wrap:pretty;overflow-wrap:anywhere;padding:.65cqw 0 .87cqw;border-top:1px solid var(--border)}
+#steps{display:flex;gap:.5cqw;padding:0 3.05cqw;overflow-x:auto;scrollbar-width:thin;scroll-padding-inline:3cqw}
+#steps button{flex:auto;display:flex;align-items:center;justify-content:center;gap:.58em;font-size:clamp(12px,1.26cqw,21px);padding:.43em .72em;line-height:1.2;color:var(--dim);border-radius:.52em}
+#steps button[aria-current="step"]{background:var(--mint);color:#10322c;border-color:var(--mint)}
+#steps b{font-size:.85em;opacity:.76}
+#steps button:focus-visible{outline-offset:-3px}
+#trace{height:3px;transform-origin:left;background:linear-gradient(90deg,#4dcbb4,#baf7cd)}
+#controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;font-size:clamp(13px,1vw,16px)}
+.cluster{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px}
+#page{max-width:min(21vw,280px);text-overflow:ellipsis}
+#controls .accent{background:var(--mint);color:#0c2d26;border-color:var(--mint)}
+#controls .accent:hover{background:#d2ffea}
+#controls .turn{background:var(--gold);border-color:var(--gold)}
+#transport{display:flex;width:100%;align-items:center;gap:12px}
+#seek{flex:1;min-width:50px;accent-color:var(--mint);height:24px;cursor:pointer}
+#clock{white-space:nowrap;color:var(--dim)}
+#cue{color:var(--dim);white-space:nowrap}
+#notes{position:absolute;z-index:4;inset:auto 2% 3% auto;max-height:82%;width:min(510px,94%);overflow:auto;border-radius:13px;background:#102f2efc;border:1px solid #71a68f;padding:18px 22px;box-shadow:0 14px 50px #031210cc}
+#notes h2{color:var(--gold);font-size:1.06rem;line-height:1.6;padding-right:44px}
+#notes p{margin-top:.5em;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
+#close{position:absolute;right:12px;top:12px;padding:.2em .67em}
+#notice{font-size:14px;color:var(--gold);text-align:center}
+#notice:empty{display:none}
+#help{color:#a0bfb5;font-size:12px;text-align:center}
+#app:fullscreen #help{display:none}
+#zoom{display:none}
+@media(max-width:900px){
+ #help,#subtitle{display:none}
+ #controls{gap:5px;font-size:12px}
+ #app{gap:6px;padding:8px 1%}
+ button,select{padding:.44em .63em}
+ #page{max-width:26vw}
+}
+@media(max-width:720px) and (orientation:portrait){
+ #app{width:100%;padding:8px;min-height:100svh;gap:9px}
+ #brand strong{font-size:13px}
+ .stage header{gap:.45em;flex-wrap:wrap}
+ #chapter{flex-basis:auto;max-width:65%}
+ #locale-picker{font-size:12px}
+ #language{max-width:46vw}
+ #source{width:100%}
+ #counter{margin-left:auto}
+ #brand{gap:6px;font-size:12px}
+ .stage{border-radius:10px}
+ .stage header{padding-top:3cqw;font-size:3.15cqw}
+ h1{padding:2.4cqw 3cqw;font-size:5.15cqw}
+ #steps{gap:4px;padding-bottom:3px}
+ #steps:not(:has(button:nth-child(5))){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+ #steps:not(:has(button:nth-child(5))) button{white-space:normal;line-height:1.12;overflow-wrap:anywhere;padding:.32em .4em;gap:.3em}
+ #steps:has(button:nth-child(3):last-child) button:last-child{grid-column:1/-1}
+ #steps button{font-size:12px;padding:.51em .63em}
+ #caption{font-size:clamp(14px,3.85cqw,20px);min-height:4.9em;padding-block:2cqw}
+ #controls{gap:6px;font-size:12px}
+ #controls button,#page{padding:.4em .5em}
+ #page{max-width:43vw}
+ #transport{gap:6px}
+ #notes{font-size:14px;width:96%;padding:14px 18px}
+ #zoom{display:inline-block}
+ #visual{overflow-x:auto;scrollbar-width:thin}
+ #visual.zoomed #drawing{width:220%;max-width:none}
+ #drawing{min-height:1px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #brand,#help{display:none}
+ #locale-picker{font-size:11px}
+ #language{padding-block:.2em}
+ #controls button,#controls select{font-size:11px;padding:.25em .42em}
+ .stage header{font-size:12px}
+ #cue{font-size:11px}
+ #app{padding:4px 1%;gap:4px}
+ #controls,.cluster{gap:4px;font-size:12px}
+ #steps button{font-size:11px;padding:.28em .4em}
+ #caption{font-size:max(12px,1.8cqw)}
+ #page{max-width:19vw}
+ button,select{padding:.35em .55em}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{
+ @page{size:landscape;margin:8mm}
+ body{background:white;color:black}
+ #app{display:none!important}
+ #print{display:block!important}
+ #print section{break-inside:avoid;break-after:page}
+ #print section:last-child{break-after:auto}
+ #print svg{width:100%;background:#0b2424;print-color-adjust:exact;display:block;max-height:55vh}
+ #print p{margin-block:.6em}
+}
+</style>
+</head>
+<body>
+<main id="app" tabindex="-1" data-mode="film">
+ <div id="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25V7h4v18zm8 0V7l17 9z" fill="currentColor"/></svg><strong id="name"></strong><span id="subtitle"></span><span id="mode-name"></span></div>
+ <article class="stage" id="stage" aria-labelledby="title">
+  <header>
+   <span id="chapter"></span><span id="source" hidden></span><span id="counter"></span>
+   <label id="locale-picker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+     <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.5 6.5Q12 9 19.5 6.5M4.5 17.5Q12 15 19.5 17.5"/>
+    </svg><select id="language" aria-label="语言"></select>
+   </label>
+  </header>
+  <h1 id="title"></h1>
+  <nav id="steps" aria-label="本页步骤"></nav>
+  <div id="visual"><svg id="drawing" viewBox="0 0 1280 480" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <p id="caption" aria-live="polite"></p>
+  <aside id="notes" hidden><button id="close" aria-label="关闭讲稿">×</button><h2 id="notes-title"></h2><p id="notes-body"></p></aside>
+  <div id="trace"></div>
+ </article>
+ <nav id="controls" aria-label="播放控制">
+  <div id="transport"><button id="play" class="accent">播放</button><input id="seek" type="range" aria-label="动画进度" value="0" min="0" step="0.001"><output id="clock"></output></div>
+  <div class="cluster"><button id="back" title="左方向键">上一步</button><button class="accent" id="next" title="右方向键或空格">下一步</button><span id="cue"></span></div>
+  <div class="cluster"><button id="prev-page" title="Page Up">上一页</button><button id="next-page" title="Page Down">下一页</button><select id="page" aria-label="跳转页面"></select></div>
+  <div class="cluster">
+   <button id="reset">重播本页</button><button id="auto" aria-pressed="false">页内连播</button>
+   <button id="voice" aria-pressed="true">旁白已开</button><button id="speaker" aria-expanded="false" aria-controls="notes">讲稿</button>
+   <button id="zoom" aria-pressed="false">放大</button><button id="full">全屏</button><button id="swap"></button>
+  </div>
+ </nav>
+ <div id="notice" role="status"></div>
+ <footer id="help">← → 逐步回看或推进　·　Page Up / Page Down 翻页　·　空格推进或播放　·　Home / End 首尾页　·　F 全屏</footer>
+</main>
+<div id="print" hidden></div>
+<audio id="sound" preload="metadata"></audio>
+<script id="story" type="application/json">{"title":"从串行到 AI 并行探索","locale":"zh-CN","subtitle":"","pages":[{"title":"三项需求都得排队等吗？","chapter":"","steps":[{"label":"需求","seconds":9,"caption":"产品经理把三个使用场景和需求一起交给工程师。","notes":"A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 产品经理把三个使用场景和需求一起交给工程师。"},{"label":"首次排序","seconds":9,"caption":"先按价值和紧急度放入四象限。A 排在最前面。","notes":"A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 先按价值和紧急度放入四象限。A 排在最前面。"},{"label":"串行","seconds":9,"caption":"如果做完 A 才启动 B，后两项连原型都要等。","notes":"A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 如果做完 A 才启动 B，后两项连原型都要等。"}],"layers":[{"from":1,"alt":"需求","svg":"\u003cg transform=\"translate(115 165)\"\u003e\u003ccircle cx=\"0\" cy=\"0\" r=\"56\" fill=\"#31575A\" /\u003e\u003cpath d=\"M-43 42Q-37 9 1 9Q38 9 44 42Q0 70 -43 42Z\" fill=\"#9BEFC7\" stroke=\"#9BEFC7\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003ccircle cx=\"1\" cy=\"-7\" r=\"30\" fill=\"#FFC78F\" /\u003e\u003cpath d=\"M-27 3Q-48 -27 -12 -39Q12 -53 37 -25L13 -27L-1 -17L-18 -21Z\" fill=\"#201f36\" stroke=\"#201f36\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003ccircle cx=\"0\" cy=\"-7\" r=\"3\" fill=\"#0F282A\" /\u003e\u003ccircle cx=\"20\" cy=\"-7\" r=\"3\" fill=\"#0F282A\" /\u003e\u003cpath d=\"M6 7Q13 13 20 4\" fill=\"none\" stroke=\"#0F282A\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003c/g\u003e\u003ctext x=\"115\" y=\"259\" fill=\"#FFF8E6\" font-size=\"27\" data-fit=\"210\" text-anchor=\"middle\" font-weight=\"700\"\u003e产品经理\u003c/text\u003e\u003ccircle cx=\"55\" cy=\"323\" r=\"25\" fill=\"#FFAB6B\" /\u003e\u003ctext x=\"55\" y=\"333\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"46\" text-anchor=\"middle\" font-weight=\"700\"\u003eA\u003c/text\u003e\u003ccircle cx=\"118\" cy=\"323\" r=\"25\" fill=\"#75BEFA\" /\u003e\u003ctext x=\"118\" y=\"333\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"46\" text-anchor=\"middle\" font-weight=\"700\"\u003eB\u003c/text\u003e\u003ccircle cx=\"181\" cy=\"323\" r=\"25\" fill=\"#C5A5FF\" /\u003e\u003ctext x=\"181\" y=\"333\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"46\" text-anchor=\"middle\" font-weight=\"700\"\u003eC\u003c/text\u003e\u003cpath d=\"M209 195h47l-11 -11m11 11l-11 11\" fill=\"none\" stroke=\"#9BEFC7\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003ctext x=\"451\" y=\"59\" fill=\"#FFF8E6\" font-size=\"28\" data-fit=\"240\" text-anchor=\"middle\" font-weight=\"700\"\u003e首次排序\u003c/text\u003e\u003crect x=\"276\" y=\"80\" width=\"351\" height=\"329\" rx=\"15\" fill=\"#244545\" /\u003e\u003ctext x=\"949\" y=\"59\" fill=\"#FFF8E6\" font-size=\"28\" data-fit=\"240\" text-anchor=\"middle\" font-weight=\"700\"\u003e串行\u003c/text\u003e\u003crect x=\"659\" y=\"80\" width=\"585\" height=\"329\" rx=\"15\" fill=\"#143536\" /\u003e\u003ccircle cx=\"709\" cy=\"151\" r=\"23\" fill=\"#FFAB6B\" /\u003e\u003ctext x=\"709\" y=\"161\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"42\" text-anchor=\"middle\" font-weight=\"700\"\u003eA\u003c/text\u003e\u003crect x=\"756\" y=\"126\" width=\"464\" height=\"50\" rx=\"9\" fill=\"#355453\" /\u003e\u003ccircle cx=\"709\" cy=\"245\" r=\"23\" fill=\"#75BEFA\" /\u003e\u003ctext x=\"709\" y=\"255\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"42\" text-anchor=\"middle\" font-weight=\"700\"\u003eB\u003c/text\u003e\u003crect x=\"756\" y=\"220\" width=\"464\" height=\"50\" rx=\"9\" fill=\"#355453\" /\u003e\u003ccircle cx=\"709\" cy=\"339\" r=\"23\" fill=\"#C5A5FF\" /\u003e\u003ctext x=\"709\" y=\"349\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"42\" text-anchor=\"middle\" font-weight=\"700\"\u003eC\u003c/text\u003e\u003crect x=\"756\" y=\"314\" width=\"464\" height=\"50\" rx=\"9\" fill=\"#355453\" /\u003e","enter":"none","to":3,"x":0,"y":0,"width":1280,"height":480,"delay":0,"duration":0.7},{"from":2,"alt":"首次排序","svg":"\u003crect x=\"292\" y=\"97\" width=\"318\" height=\"288\" rx=\"20\" fill=\"#16383A\" /\u003e\u003crect x=\"454\" y=\"102\" width=\"151\" height=\"132\" rx=\"12\" fill=\"#305952\" /\u003e\u003cpath d=\"M451 101v280 M298 241h305 M443 110l8 -9l8 9 M592 233l10 8l-10 8\" fill=\"none\" stroke=\"#75A29C\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003ctext x=\"421\" y=\"129\" fill=\"#CFEAE5\" font-size=\"22\" data-fit=\"113\" text-anchor=\"end\" font-weight=\"700\"\u003e价值\u003c/text\u003e\u003ctext x=\"595\" y=\"271\" fill=\"#CFEAE5\" font-size=\"22\" data-fit=\"135\" text-anchor=\"end\" font-weight=\"700\"\u003e紧急度\u003c/text\u003e\u003ccircle cx=\"497\" cy=\"188\" r=\"27\" fill=\"#FFAB6B\" /\u003e\u003ctext x=\"497\" y=\"198\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"50\" text-anchor=\"middle\" font-weight=\"700\"\u003eA\u003c/text\u003e\u003ccircle cx=\"359\" cy=\"304\" r=\"27\" fill=\"#C5A5FF\" /\u003e\u003ctext x=\"359\" y=\"314\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"50\" text-anchor=\"middle\" font-weight=\"700\"\u003eC\u003c/text\u003e\u003ccircle cx=\"377\" cy=\"188\" r=\"27\" fill=\"#75BEFA\" /\u003e\u003ctext x=\"377\" y=\"198\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"50\" text-anchor=\"middle\" font-weight=\"700\"\u003eB\u003c/text\u003e","enter":"slide","duration":1,"to":3,"x":0,"y":0,"width":1280,"height":480,"delay":0},{"from":3,"alt":"串行","svg":"\u003crect x=\"756\" y=\"121\" width=\"153\" height=\"59\" rx=\"12\" fill=\"#FFAB6B\" /\u003e\u003ctext x=\"832\" y=\"159\" fill=\"#0F282A\" font-size=\"25\" data-fit=\"137\" text-anchor=\"middle\" font-weight=\"700\"\u003eA\u003c/text\u003e\u003crect x=\"911\" y=\"215\" width=\"153\" height=\"59\" rx=\"12\" fill=\"#75BEFA\" /\u003e\u003ctext x=\"987\" y=\"253\" fill=\"#0F282A\" font-size=\"25\" data-fit=\"137\" text-anchor=\"middle\" font-weight=\"700\"\u003eB\u003c/text\u003e\u003crect x=\"1066\" y=\"309\" width=\"154\" height=\"59\" rx=\"12\" fill=\"#C5A5FF\" /\u003e\u003ctext x=\"1143\" y=\"347\" fill=\"#0F282A\" font-size=\"25\" data-fit=\"138\" text-anchor=\"middle\" font-weight=\"700\"\u003eC\u003c/text\u003e\u003ctext x=\"833\" y=\"254\" fill=\"#FFF8E6\" font-size=\"23\" data-fit=\"121\" text-anchor=\"middle\" font-weight=\"700\"\u003e等待\u003c/text\u003e\u003ctext x=\"910\" y=\"350\" fill=\"#FFF8E6\" font-size=\"23\" data-fit=\"220\" text-anchor=\"middle\" font-weight=\"700\"\u003e等待\u003c/text\u003e\u003cpath d=\"M757 385H1214l-13 -10m13 10l-13 10\" fill=\"none\" stroke=\"#FFF8E6\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e","enter":"reveal","duration":1.8,"to":3,"x":0,"y":0,"width":1280,"height":480,"delay":0}]},{"title":"工程师的时间用在哪里？","chapter":"","steps":[{"label":"定路线","seconds":9,"caption":"工程师错开时间，为每一项确定技术路线、一级步骤和提示词。","notes":"横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师错开时间，为每一项确定技术路线、一级步骤和提示词。"},{"label":"AI 探索","seconds":9,"caption":"AI 在三条路线上并行试做。蓝色区段可以重叠。","notes":"横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 AI 在三条路线上并行试做。蓝色区段可以重叠。"},{"label":"验证演示","seconds":9,"caption":"工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。","notes":"横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。"}],"layers":[{"from":1,"alt":"定路线","svg":"\u003cg transform=\"translate(78 64)\"\u003e\u003ccircle cx=\"0\" cy=\"0\" r=\"56\" fill=\"#31575A\" /\u003e\u003cpath d=\"M-43 42Q-37 9 1 9Q38 9 44 42Q0 70 -43 42Z\" fill=\"#FFAB6B\" stroke=\"#FFAB6B\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003ccircle cx=\"1\" cy=\"-7\" r=\"30\" fill=\"#FFC78F\" /\u003e\u003cpath d=\"M-27 3Q-48 -27 -12 -39Q12 -53 37 -25L13 -27L-1 -17L-18 -21Z\" fill=\"#35222a\" stroke=\"#35222a\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003ccircle cx=\"0\" cy=\"-7\" r=\"3\" fill=\"#0F282A\" /\u003e\u003ccircle cx=\"20\" cy=\"-7\" r=\"3\" fill=\"#0F282A\" /\u003e\u003cpath d=\"M6 7Q13 13 20 4\" fill=\"none\" stroke=\"#0F282A\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003c/g\u003e\u003ccircle cx=\"78\" cy=\"58\" r=\"11\" fill=\"#0F282A\" /\u003e\u003ccircle cx=\"101\" cy=\"58\" r=\"11\" fill=\"#0F282A\" /\u003e\u003ccircle cx=\"78\" cy=\"58\" r=\"7\" fill=\"#75BEFA\" /\u003e\u003ccircle cx=\"101\" cy=\"58\" r=\"7\" fill=\"#75BEFA\" /\u003e\u003cpath d=\"M66 58H54\" fill=\"none\" stroke=\"#0F282A\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003ctext x=\"165\" y=\"55\" fill=\"#9BEFC7\" font-size=\"25\" data-fit=\"150\" text-anchor=\"start\" font-weight=\"700\"\u003e定路线\u003c/text\u003e\u003ctext x=\"579\" y=\"55\" fill=\"#75BEFA\" font-size=\"27\" data-fit=\"245\" text-anchor=\"middle\" font-weight=\"700\"\u003eAI 探索\u003c/text\u003e\u003ctext x=\"1016\" y=\"55\" fill=\"#FFAB6B\" font-size=\"25\" data-fit=\"218\" text-anchor=\"middle\" font-weight=\"700\"\u003e验证演示\u003c/text\u003e\u003ctext x=\"1196\" y=\"55\" fill=\"#9BEFC7\" font-size=\"32\" data-fit=\"105\" text-anchor=\"middle\" font-weight=\"700\"\u003e70%\u003c/text\u003e\u003cpath d=\"M162 85H1112l-14 -9m14 9l-14 9\" fill=\"none\" stroke=\"#A1C8BB\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003cpath d=\"M165 81v353\" fill=\"none\" stroke=\"#355453\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003cpath d=\"M321 81v353\" fill=\"none\" stroke=\"#355453\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003cpath d=\"M477 81v353\" fill=\"none\" stroke=\"#355453\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003cpath d=\"M633 81v353\" fill=\"none\" stroke=\"#355453\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003cpath d=\"M789 81v353\" fill=\"none\" stroke=\"#355453\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003cpath d=\"M945 81v353\" fill=\"none\" stroke=\"#355453\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003cpath d=\"M1101 81v353\" fill=\"none\" stroke=\"#355453\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e","enter":"none","to":3,"x":0,"y":0,"width":1280,"height":480,"delay":0,"duration":0.7},{"from":1,"alt":"需求","svg":"\u003ccircle cx=\"78\" cy=\"165\" r=\"27\" fill=\"#FFAB6B\" /\u003e\u003ctext x=\"78\" y=\"175\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"50\" text-anchor=\"middle\" font-weight=\"700\"\u003eA\u003c/text\u003e\u003crect x=\"165\" y=\"135\" width=\"932\" height=\"59\" rx=\"11\" fill=\"#1A3B3E\" /\u003e","enter":"none","to":3,"x":0,"y":0,"width":1280,"height":480,"delay":0,"duration":0.7},{"from":1,"alt":"定路线","svg":"\u003crect x=\"165\" y=\"135\" width=\"138\" height=\"59\" rx=\"12\" fill=\"#9BEFC7\" /\u003e\u003ctext x=\"234\" y=\"173\" fill=\"#0F282A\" font-size=\"25\" data-fit=\"122\" text-anchor=\"middle\" font-weight=\"700\"\u003e定路线\u003c/text\u003e","enter":"grow","delay":0.4,"duration":0.76,"to":3,"x":0,"y":0,"width":1280,"height":480},{"from":1,"alt":"需求","svg":"\u003ccircle cx=\"78\" cy=\"275\" r=\"27\" fill=\"#75BEFA\" /\u003e\u003ctext x=\"78\" y=\"285\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"50\" text-anchor=\"middle\" font-weight=\"700\"\u003eB\u003c/text\u003e\u003crect x=\"165\" y=\"245\" width=\"932\" height=\"59\" rx=\"11\" fill=\"#1A3B3E\" /\u003e","enter":"none","to":3,"x":0,"y":0,"width":1280,"height":480,"delay":0,"duration":0.7},{"from":1,"alt":"定路线","svg":"\u003crect x=\"316\" y=\"245\" width=\"138\" height=\"59\" rx=\"12\" fill=\"#9BEFC7\" /\u003e\u003ctext x=\"385\" y=\"283\" fill=\"#0F282A\" font-size=\"25\" data-fit=\"122\" text-anchor=\"middle\" font-weight=\"700\"\u003e定路线\u003c/text\u003e","enter":"grow","delay":1.3,"duration":0.76,"to":3,"x":0,"y":0,"width":1280,"height":480},{"from":1,"alt":"需求","svg":"\u003ccircle cx=\"78\" cy=\"385\" r=\"27\" fill=\"#C5A5FF\" /\u003e\u003ctext x=\"78\" y=\"395\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"50\" text-anchor=\"middle\" font-weight=\"700\"\u003eC\u003c/text\u003e\u003crect x=\"165\" y=\"355\" width=\"932\" height=\"59\" rx=\"11\" fill=\"#1A3B3E\" /\u003e","enter":"none","to":3,"x":0,"y":0,"width":1280,"height":480,"delay":0,"duration":0.7},{"from":1,"alt":"定路线","svg":"\u003crect x=\"467\" y=\"355\" width=\"138\" height=\"59\" rx=\"12\" fill=\"#9BEFC7\" /\u003e\u003ctext x=\"536\" y=\"393\" fill=\"#0F282A\" font-size=\"25\" data-fit=\"122\" text-anchor=\"middle\" font-weight=\"700\"\u003e定路线\u003c/text\u003e","enter":"grow","delay":2.2,"duration":0.76,"to":3,"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"AI 探索","svg":"\u003crect x=\"307\" y=\"135\" width=\"334\" height=\"59\" rx=\"12\" fill=\"#75BEFA\" /\u003e\u003ctext x=\"474\" y=\"173\" fill=\"#0F282A\" font-size=\"25\" data-fit=\"318\" text-anchor=\"middle\" font-weight=\"700\"\u003eAI 探索\u003c/text\u003e","enter":"grow","delay":0.0,"duration":3.2,"to":3,"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"AI 探索","svg":"\u003ccircle cx=\"326\" cy=\"184\" r=\"5\" fill=\"#FFF8E6\" /\u003e","enter":"fade","delay":0.0,"duration":0.2,"motion":{"dx":291,"dy":0,"seconds":3.1,"delay":0.0,"scale":1},"to":3,"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"AI 探索","svg":"\u003crect x=\"458\" y=\"245\" width=\"334\" height=\"59\" rx=\"12\" fill=\"#75BEFA\" /\u003e\u003ctext x=\"625\" y=\"283\" fill=\"#0F282A\" font-size=\"25\" data-fit=\"318\" text-anchor=\"middle\" font-weight=\"700\"\u003eAI 探索\u003c/text\u003e","enter":"grow","delay":0.53,"duration":3.2,"to":3,"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"AI 探索","svg":"\u003ccircle cx=\"477\" cy=\"294\" r=\"5\" fill=\"#FFF8E6\" /\u003e","enter":"fade","delay":0.53,"duration":0.2,"motion":{"dx":291,"dy":0,"seconds":3.1,"delay":0.53,"scale":1},"to":3,"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"AI 探索","svg":"\u003crect x=\"609\" y=\"355\" width=\"334\" height=\"59\" rx=\"12\" fill=\"#75BEFA\" /\u003e\u003ctext x=\"776\" y=\"393\" fill=\"#0F282A\" font-size=\"25\" data-fit=\"318\" text-anchor=\"middle\" font-weight=\"700\"\u003eAI 探索\u003c/text\u003e","enter":"grow","delay":1.06,"duration":3.2,"to":3,"x":0,"y":0,"width":1280,"height":480},{"from":2,"alt":"AI 探索","svg":"\u003ccircle cx=\"628\" cy=\"404\" r=\"5\" fill=\"#FFF8E6\" /\u003e","enter":"fade","delay":1.06,"duration":0.2,"motion":{"dx":291,"dy":0,"seconds":3.1,"delay":1.06,"scale":1},"to":3,"x":0,"y":0,"width":1280,"height":480},{"from":3,"alt":"验证演示","svg":"\u003crect x=\"645\" y=\"135\" width=\"142\" height=\"59\" rx=\"12\" fill=\"#FFAB6B\" /\u003e\u003ctext x=\"716\" y=\"173\" fill=\"#0F282A\" font-size=\"25\" data-fit=\"126\" text-anchor=\"middle\" font-weight=\"700\"\u003e验证演示\u003c/text\u003e","enter":"rise","delay":0.0,"duration":0.68,"to":3,"x":0,"y":0,"width":1280,"height":480},{"from":3,"alt":"验证演示","svg":"\u003ccircle cx=\"1196\" cy=\"164\" r=\"28\" fill=\"#9BEFC7\" /\u003e\u003cpath d=\"M1184 166l8 8l15 -18\" fill=\"none\" stroke=\"#0F282A\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e","enter":"zoom","delay":0.75,"to":3,"x":0,"y":0,"width":1280,"height":480,"duration":0.7},{"from":3,"alt":"验证演示","svg":"\u003crect x=\"796\" y=\"245\" width=\"142\" height=\"59\" rx=\"12\" fill=\"#FFAB6B\" /\u003e\u003ctext x=\"867\" y=\"283\" fill=\"#0F282A\" font-size=\"25\" data-fit=\"126\" text-anchor=\"middle\" font-weight=\"700\"\u003e验证演示\u003c/text\u003e","enter":"rise","delay":1.2,"duration":0.68,"to":3,"x":0,"y":0,"width":1280,"height":480},{"from":3,"alt":"验证演示","svg":"\u003ccircle cx=\"1196\" cy=\"274\" r=\"28\" fill=\"#9BEFC7\" /\u003e\u003cpath d=\"M1184 276l8 8l15 -18\" fill=\"none\" stroke=\"#0F282A\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e","enter":"zoom","delay":1.95,"to":3,"x":0,"y":0,"width":1280,"height":480,"duration":0.7},{"from":3,"alt":"验证演示","svg":"\u003crect x=\"947\" y=\"355\" width=\"142\" height=\"59\" rx=\"12\" fill=\"#FFAB6B\" /\u003e\u003ctext x=\"1018\" y=\"393\" fill=\"#0F282A\" font-size=\"25\" data-fit=\"126\" text-anchor=\"middle\" font-weight=\"700\"\u003e验证演示\u003c/text\u003e","enter":"rise","delay":2.4,"duration":0.68,"to":3,"x":0,"y":0,"width":1280,"height":480},{"from":3,"alt":"验证演示","svg":"\u003ccircle cx=\"1196\" cy=\"384\" r=\"28\" fill=\"#9BEFC7\" /\u003e\u003cpath d=\"M1184 386l8 8l15 -18\" fill=\"none\" stroke=\"#0F282A\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e","enter":"zoom","delay":3.15,"to":3,"x":0,"y":0,"width":1280,"height":480,"duration":0.7}]},{"title":"看完原型，先交付哪一项？","chapter":"","steps":[{"label":"共同复盘","seconds":9,"caption":"演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。","notes":"这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。"},{"label":"专注重构","seconds":9,"caption":"一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。","notes":"这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。"},{"label":"交付","seconds":9,"caption":"用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。","notes":"这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。"}],"layers":[{"from":1,"alt":"共同复盘","svg":"\u003crect x=\"26\" y=\"95\" width=\"318\" height=\"288\" rx=\"20\" fill=\"#16383A\" /\u003e\u003crect x=\"188\" y=\"100\" width=\"151\" height=\"132\" rx=\"12\" fill=\"#305952\" /\u003e\u003cpath d=\"M185 99v280 M32 239h305 M177 108l8 -9l8 9 M326 231l10 8l-10 8\" fill=\"none\" stroke=\"#75A29C\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003ctext x=\"155\" y=\"127\" fill=\"#CFEAE5\" font-size=\"22\" data-fit=\"113\" text-anchor=\"end\" font-weight=\"700\"\u003e价值\u003c/text\u003e\u003ctext x=\"329\" y=\"269\" fill=\"#CFEAE5\" font-size=\"22\" data-fit=\"135\" text-anchor=\"end\" font-weight=\"700\"\u003e紧急度\u003c/text\u003e\u003ccircle cx=\"231\" cy=\"186\" r=\"27\" fill=\"#FFAB6B\" /\u003e\u003ctext x=\"231\" y=\"196\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"50\" text-anchor=\"middle\" font-weight=\"700\"\u003eA\u003c/text\u003e\u003ccircle cx=\"93\" cy=\"302\" r=\"27\" fill=\"#C5A5FF\" /\u003e\u003ctext x=\"93\" y=\"312\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"50\" text-anchor=\"middle\" font-weight=\"700\"\u003eC\u003c/text\u003e\u003ctext x=\"185\" y=\"59\" fill=\"#FFF8E6\" font-size=\"28\" data-fit=\"240\" text-anchor=\"middle\" font-weight=\"700\"\u003e共同复盘\u003c/text\u003e\u003ctext x=\"624\" y=\"59\" fill=\"#FFF8E6\" font-size=\"28\" data-fit=\"240\" text-anchor=\"middle\" font-weight=\"700\"\u003e专注重构\u003c/text\u003e\u003ctext x=\"1083\" y=\"59\" fill=\"#FFF8E6\" font-size=\"28\" data-fit=\"240\" text-anchor=\"middle\" font-weight=\"700\"\u003e交付\u003c/text\u003e\u003crect x=\"398\" y=\"95\" width=\"456\" height=\"288\" rx=\"15\" fill=\"#183739\" /\u003e\u003crect x=\"900\" y=\"95\" width=\"348\" height=\"288\" rx=\"15\" fill=\"#183739\" /\u003e\u003ctext x=\"625\" y=\"160\" fill=\"#75BEFA\" font-size=\"40\" data-fit=\"124\" text-anchor=\"middle\" font-weight=\"700\"\u003e70%\u003c/text\u003e\u003ctext x=\"1074\" y=\"160\" fill=\"#9BEFC7\" font-size=\"40\" data-fit=\"155\" text-anchor=\"middle\" font-weight=\"700\"\u003e100%\u003c/text\u003e","enter":"none","to":3,"x":0,"y":0,"width":1280,"height":480,"delay":0,"duration":0.7},{"from":1,"alt":"首次排序","svg":"\u003cpath d=\"M110 185L302 139\" fill=\"none\" stroke=\"#75BEFA\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003ccircle cx=\"110\" cy=\"185\" r=\"18\" fill=\"#4A7275\" /\u003e","enter":"fade","to":3,"x":0,"y":0,"width":1280,"height":480,"delay":0,"duration":0.7},{"from":1,"alt":"共同复盘","svg":"\u003ccircle cx=\"110\" cy=\"185\" r=\"27\" fill=\"#75BEFA\" /\u003e\u003ctext x=\"110\" y=\"195\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"50\" text-anchor=\"middle\" font-weight=\"700\"\u003eB\u003c/text\u003e","enter":"none","motion":{"dx":192,"dy":-46,"seconds":2.7,"delay":0.55,"scale":1},"to":3,"x":0,"y":0,"width":1280,"height":480,"delay":0,"duration":0.7},{"from":2,"alt":"专注重构","svg":"\u003ccircle cx=\"449\" cy=\"255\" r=\"27\" fill=\"#75BEFA\" /\u003e\u003ctext x=\"449\" y=\"265\" fill=\"#0F282A\" font-size=\"29\" data-fit=\"50\" text-anchor=\"middle\" font-weight=\"700\"\u003eB\u003c/text\u003e\u003crect x=\"504\" y=\"201\" width=\"89\" height=\"101\" rx=\"15\" fill=\"#0A171D\" /\u003e\u003ctext x=\"548\" y=\"266\" fill=\"#FFF8E6\" font-size=\"44\" data-fit=\"70\" text-anchor=\"middle\" font-weight=\"700\"\u003e?\u003c/text\u003e\u003cpath d=\"M606 252h50l-9 -9m9 9l-9 9\" fill=\"none\" stroke=\"#9BEFC7\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003crect x=\"677\" y=\"195\" width=\"133\" height=\"36\" rx=\"8\" fill=\"#9BEFC7\" /\u003e\u003ctext x=\"743\" y=\"222\" fill=\"#0F282A\" font-size=\"24\" data-fit=\"95\" text-anchor=\"middle\" font-weight=\"700\"\u003e1\u003c/text\u003e\u003crect x=\"677\" y=\"239\" width=\"133\" height=\"36\" rx=\"8\" fill=\"#9BEFC7\" /\u003e\u003ctext x=\"743\" y=\"266\" fill=\"#0F282A\" font-size=\"24\" data-fit=\"95\" text-anchor=\"middle\" font-weight=\"700\"\u003e2\u003c/text\u003e\u003crect x=\"677\" y=\"283\" width=\"133\" height=\"36\" rx=\"8\" fill=\"#9BEFC7\" /\u003e\u003ctext x=\"743\" y=\"310\" fill=\"#0F282A\" font-size=\"24\" data-fit=\"95\" text-anchor=\"middle\" font-weight=\"700\"\u003e3\u003c/text\u003e\u003ctext x=\"637\" y=\"362\" fill=\"#FFF8E6\" font-size=\"26\" data-fit=\"258\" text-anchor=\"middle\" font-weight=\"700\"\u003e专注重构\u003c/text\u003e","enter":"rise","to":3,"x":0,"y":0,"width":1280,"height":480,"delay":0,"duration":0.7},{"from":3,"alt":"交付","svg":"\u003cpath d=\"M861 246h32l-8 -8m8 8l-8 8\" fill=\"none\" stroke=\"#FFAB6B\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003crect x=\"971\" y=\"190\" width=\"208\" height=\"147\" rx=\"14\" fill=\"#FFF8E6\" /\u003e\u003cpath d=\"M1000 217l10 10l18 -21\" fill=\"none\" stroke=\"#0F282A\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003crect x=\"1046\" y=\"210\" width=\"98\" height=\"10\" rx=\"5\" fill=\"#59837A\" /\u003e\u003cpath d=\"M1000 260l10 10l18 -21\" fill=\"none\" stroke=\"#0F282A\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003crect x=\"1046\" y=\"253\" width=\"98\" height=\"10\" rx=\"5\" fill=\"#59837A\" /\u003e\u003cpath d=\"M1000 303l10 10l18 -21\" fill=\"none\" stroke=\"#0F282A\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /\u003e\u003crect x=\"1046\" y=\"296\" width=\"98\" height=\"10\" rx=\"5\" fill=\"#59837A\" /\u003e\u003ctext x=\"1075\" y=\"370\" fill=\"#FFF8E6\" font-size=\"23\" data-fit=\"246\" text-anchor=\"middle\" font-weight=\"700\"\u003e交付\u003c/text\u003e","enter":"zoom","to":3,"x":0,"y":0,"width":1280,"height":480,"delay":0,"duration":0.7}]}],"translations":{"en":{"1":"1","100%":"100%","2":"2","3":"3","70%":"70%","?":"?","A":"A","AI 在三条路线上并行试做。蓝色区段可以重叠。":"AI tries all three approaches in parallel. The blue intervals overlap.","AI 探索":"AI trials","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 产品经理把三个使用场景和需求一起交给工程师。":"A, B and C are example requests. The axes reflect a provisional judgment. Engineers own the prototypes. The product manager shares all three use cases and requirements at once.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 先按价值和紧急度放入四象限。A 排在最前面。":"A, B and C are example requests. The axes reflect a provisional judgment. Engineers own the prototypes. Rank by value and urgency. A starts at the top right.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 如果做完 A 才启动 B，后两项连原型都要等。":"A, B and C are example requests. The axes reflect a provisional judgment. Engineers own the prototypes. If B starts only after A is done, even the first demos of B and C have to wait.","B":"B","C":"C","一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"Focus on one item. Keep the main steps and redesign B’s internals from first principles.","三项需求都得排队等吗？":"Must all three ideas wait in line?","专注重构":"Rebuild","串行":"Sequential","交付":"Delivery","产品经理":"Product manager","产品经理把三个使用场景和需求一起交给工程师。":"The product manager shares all three use cases and requirements at once.","从串行到 AI 并行探索":"From a queue to parallel AI trials","价值":"Value","先按价值和紧急度放入四象限。A 排在最前面。":"Rank by value and urgency. A starts at the top right.","共同复盘":"Review together","如果做完 A 才启动 B，后两项连原型都要等。":"If B starts only after A is done, even the first demos of B and C have to wait.","定路线":"Plan","工程师的时间用在哪里？":"Where does the engineer spend time?","工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"The engineer tests and shows each demo. Here, 70% marks the limit of this round of AI exploration.","工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"The engineer staggers the work, defining the approach, main steps and prompts for each trial.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 AI 在三条路线上并行试做。蓝色区段可以重叠。":"Time runs left to right. The same engineer handles green and orange. No speedup was measured. AI tries all three approaches in parallel. The blue intervals overlap.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"Time runs left to right. The same engineer handles green and orange. No speedup was measured. The engineer tests and shows each demo. Here, 70% marks the limit of this round of AI exploration.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"Time runs left to right. The same engineer handles green and orange. No speedup was measured. The engineer staggers the work, defining the approach, main steps and prompts for each trial.","演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"The demos reveal an urgent dependency on B. The team moves B up and to the right.","用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"Compare with the baseline on real cases. Check edge cases and document how to reproduce and roll back before shipping.","看完原型，先交付哪一项？":"After the demos, which one ships first?","等待":"Waiting","紧急度":"Urgency","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"The percentages describe responsibilities, not elapsed time. Only new evidence warrants a change in priority. Focus on one item. Keep the main steps and redesign B’s internals from first principles.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"The percentages describe responsibilities, not elapsed time. Only new evidence warrants a change in priority. The demos reveal an urgent dependency on B. The team moves B up and to the right.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"The percentages describe responsibilities, not elapsed time. Only new evidence warrants a change in priority. Compare with the baseline on real cases. Check edge cases and document how to reproduce and roll back before shipping.","需求":"Requests","首次排序":"First ranking","验证演示":"Test \u0026 show"},"zh-TW":{"1":"1","100%":"100%","2":"2","3":"3","70%":"70%","?":"?","A":"A","AI 在三条路线上并行试做。蓝色区段可以重叠。":"AI 在三條路線上平行試作。藍色區段可以重疊。","AI 探索":"AI 探索","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 产品经理把三个使用场景和需求一起交给工程师。":"A、B、C 為示例需求。座標是團隊暫時的判斷，原型由工程師負責。 產品經理一次交給工程師三個使用情境與需求。","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 先按价值和紧急度放入四象限。A 排在最前面。":"A、B、C 為示例需求。座標是團隊暫時的判斷，原型由工程師負責。 先依價值和緊急度放入四象限。A 暫列第一。","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 如果做完 A 才启动 B，后两项连原型都要等。":"A、B、C 為示例需求。座標是團隊暫時的判斷，原型由工程師負責。 若做完 A 才啟動 B，後兩項連原型都得等。","B":"B","C":"C","一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"一次專注一項。保留關鍵步驟，從基本條件重做 B 的內部算法。","三项需求都得排队等吗？":"三項需求都得排隊等嗎？","专注重构":"專注重構","串行":"串行","交付":"交付","产品经理":"產品經理","产品经理把三个使用场景和需求一起交给工程师。":"產品經理一次交給工程師三個使用情境與需求。","从串行到 AI 并行探索":"從串行到 AI 平行探索","价值":"價值","先按价值和紧急度放入四象限。A 排在最前面。":"先依價值和緊急度放入四象限。A 暫列第一。","共同复盘":"共同檢視","如果做完 A 才启动 B，后两项连原型都要等。":"若做完 A 才啟動 B，後兩項連原型都得等。","定路线":"定路線","工程师的时间用在哪里？":"工程師的時間用在哪裡？","工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"工程師逐項驗證，再向產品經理展示。70% 代表本輪 AI 的探索邊界。","工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"工程師錯開時間，為每一項訂定路線、主要步驟與提示詞。","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 AI 在三条路线上并行试做。蓝色区段可以重叠。":"橫軸只表先後。綠色和橘色由同一人負責，未實測加速倍數。 AI 在三條路線上平行試作。藍色區段可以重疊。","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"橫軸只表先後。綠色和橘色由同一人負責，未實測加速倍數。 工程師逐項驗證，再向產品經理展示。70% 代表本輪 AI 的探索邊界。","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"橫軸只表先後。綠色和橘色由同一人負責，未實測加速倍數。 工程師錯開時間，為每一項訂定路線、主要步驟與提示詞。","演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"展示揭露了 B 的緊急相依需求。雙方重看四象限，調高 B 的優先順序。","用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"以實際樣例對照舊版，核對邊界條件，寫清重現和回復方法後才能交付。","看完原型，先交付哪一项？":"看完原型，先交付哪一項？","等待":"等待","紧急度":"緊急度","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"百分比是分工比喻，不能估工期。只有新證據才需要調整排序。 一次專注一項。保留關鍵步驟，從基本條件重做 B 的內部算法。","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"百分比是分工比喻，不能估工期。只有新證據才需要調整排序。 展示揭露了 B 的緊急相依需求。雙方重看四象限，調高 B 的優先順序。","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"百分比是分工比喻，不能估工期。只有新證據才需要調整排序。 以實際樣例對照舊版，核對邊界條件，寫清重現和回復方法後才能交付。","需求":"需求","首次排序":"初次排序","验证演示":"驗證展示"},"ja":{"1":"1","100%":"100%","2":"2","3":"3","70%":"70%","?":"?","A":"A","AI 在三条路线上并行试做。蓝色区段可以重叠。":"AIが三つを並行して試すため、青い区間が重なります。","AI 探索":"AI試作","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 产品经理把三个使用场景和需求一起交给工程师。":"A、B、Cは例です。位置は暫定で、試作はエンジニアが担当します。 プロダクト担当が三つの場面と要望をまとめて伝えます。","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 先按价值和紧急度放入四象限。A 排在最前面。":"A、B、Cは例です。位置は暫定で、試作はエンジニアが担当します。 価値と緊急度の四象限に置くと、Aが最優先です。","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 如果做完 A 才启动 B，后两项连原型都要等。":"A、B、Cは例です。位置は暫定で、試作はエンジニアが担当します。 Aの完了を待つと、BとCは試作も始められません。","B":"B","C":"C","一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"一度に一つだけ。主要手順を保ち、原理からBの内部を再設計します。","三项需求都得排队等吗？":"三つとも順番待ち？","专注重构":"再設計","串行":"直列","交付":"提供","产品经理":"プロダクト担当","产品经理把三个使用场景和需求一起交给工程师。":"プロダクト担当が三つの場面と要望をまとめて伝えます。","从串行到 AI 并行探索":"順番待ちからAIの並行試作へ","价值":"価値","先按价值和紧急度放入四象限。A 排在最前面。":"価値と緊急度の四象限に置くと、Aが最優先です。","共同复盘":"共同で検討","如果做完 A 才启动 B，后两项连原型都要等。":"Aの完了を待つと、BとCは試作も始められません。","定路线":"設計","工程师的时间用在哪里？":"エンジニアは何に時間を使う？","工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"一つずつ検証して実演します。70%は今回のAI試作の限界を表します。","工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"エンジニアが時間をずらし、各案の方針、主要な手順、指示文を決めます。","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 AI 在三条路线上并行试做。蓝色区段可以重叠。":"左から右が時間です。緑と橙は同じ人の作業です。速度向上は未計測です。 AIが三つを並行して試すため、青い区間が重なります。","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"左から右が時間です。緑と橙は同じ人の作業です。速度向上は未計測です。 一つずつ検証して実演します。70%は今回のAI試作の限界を表します。","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"左から右が時間です。緑と橙は同じ人の作業です。速度向上は未計測です。 エンジニアが時間をずらし、各案の方針、主要な手順、指示文を決めます。","演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"実演でBが急ぎの前提だと分かり、双方でBを右上へ移します。","用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"実例で旧版と比較し、境界条件を確かめ、再現と復元手順を記してから提供します。","看完原型，先交付哪一项？":"試作を見て、どれを先に届ける？","等待":"待機","紧急度":"緊急度","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"割合は役割の比喩で、工数ではありません。新しい根拠がある時だけ順位を変えます。 一度に一つだけ。主要手順を保ち、原理からBの内部を再設計します。","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"割合は役割の比喩で、工数ではありません。新しい根拠がある時だけ順位を変えます。 実演でBが急ぎの前提だと分かり、双方でBを右上へ移します。","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"割合は役割の比喩で、工数ではありません。新しい根拠がある時だけ順位を変えます。 実例で旧版と比較し、境界条件を確かめ、再現と復元手順を記してから提供します。","需求":"要望","首次排序":"初回の順位","验证演示":"検証と実演"},"ko":{"1":"1","100%":"100%","2":"2","3":"3","70%":"70%","?":"?","A":"A","AI 在三条路线上并行试做。蓝色区段可以重叠。":"AI가 병렬로 시험하므로 파란 구간이 겹칩니다.","AI 探索":"AI 탐색","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 产品经理把三个使用场景和需求一起交给工程师。":"세 요청의 위치는 임시 판단입니다. 시제품은 엔지니어가 담당합니다. 제품 관리자가 세 가지 사용 상황과 요구 사항을 함께 전달합니다.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 先按价值和紧急度放入四象限。A 排在最前面。":"세 요청의 위치는 임시 판단입니다. 시제품은 엔지니어가 담당합니다. 가치와 긴급도에 따라 네 구역에 놓으면 A가 먼저입니다.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 如果做完 A 才启动 B，后两项连原型都要等。":"세 요청의 위치는 임시 판단입니다. 시제품은 엔지니어가 담당합니다. A가 끝나야 B를 시작하면 B와 C는 시제품도 기다려야 합니다.","B":"B","C":"C","一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"한 번에 하나씩 주요 단계를 유지하며 기본 원리부터 B의 내부를 다시 설계합니다.","三项需求都得排队等吗？":"세 가지 요청 모두 순서를 기다려야 할까요?","专注重构":"재설계","串行":"순차","交付":"출시","产品经理":"제품 관리자","产品经理把三个使用场景和需求一起交给工程师。":"제품 관리자가 세 가지 사용 상황과 요구 사항을 함께 전달합니다.","从串行到 AI 并行探索":"순차 작업에서 AI 병렬 탐색으로","价值":"가치","先按价值和紧急度放入四象限。A 排在最前面。":"가치와 긴급도에 따라 네 구역에 놓으면 A가 먼저입니다.","共同复盘":"공동 검토","如果做完 A 才启动 B，后两项连原型都要等。":"A가 끝나야 B를 시작하면 B와 C는 시제품도 기다려야 합니다.","定路线":"설계","工程师的时间用在哪里？":"엔지니어는 어디에 시간을 쓸까요?","工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"엔지니어가 각각 검증하고 시연합니다. 70%는 이번 AI 탐색의 한계입니다.","工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"엔지니어가 시간을 나눠 각 항목의 접근법, 주요 단계, 프롬프트를 정합니다.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 AI 在三条路线上并行试做。蓝色区段可以重叠。":"시간은 왼쪽에서 오른쪽으로 흐릅니다. 초록과 주황은 같은 사람의 작업이며 속도 향상은 측정하지 않았습니다. AI가 병렬로 시험하므로 파란 구간이 겹칩니다.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"시간은 왼쪽에서 오른쪽으로 흐릅니다. 초록과 주황은 같은 사람의 작업이며 속도 향상은 측정하지 않았습니다. 엔지니어가 각각 검증하고 시연합니다. 70%는 이번 AI 탐색의 한계입니다.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"시간은 왼쪽에서 오른쪽으로 흐릅니다. 초록과 주황은 같은 사람의 작업이며 속도 향상은 측정하지 않았습니다. 엔지니어가 시간을 나눠 각 항목의 접근법, 주요 단계, 프롬프트를 정합니다.","演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"시연 중 B가 시급한 선행 조건임을 발견해 함께 오른쪽 위로 옮깁니다.","用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"실제 사례로 기존 버전과 비교하고 경계 조건을 확인해 재현과 복구 절차를 남긴 뒤 출시합니다.","看完原型，先交付哪一项？":"시연을 보고 무엇부터 출시할까요?","等待":"대기","紧急度":"긴급도","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"비율은 역할을 설명하는 비유입니다. 새 근거가 있을 때만 우선순위를 바꿉니다. 한 번에 하나씩 주요 단계를 유지하며 기본 원리부터 B의 내부를 다시 설계합니다.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"비율은 역할을 설명하는 비유입니다. 새 근거가 있을 때만 우선순위를 바꿉니다. 시연 중 B가 시급한 선행 조건임을 발견해 함께 오른쪽 위로 옮깁니다.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"비율은 역할을 설명하는 비유입니다. 새 근거가 있을 때만 우선순위를 바꿉니다. 실제 사례로 기존 버전과 비교하고 경계 조건을 확인해 재현과 복구 절차를 남긴 뒤 출시합니다.","需求":"요청","首次排序":"첫 순위","验证演示":"검증 및 시연"},"es":{"1":"1","100%":"100%","2":"2","3":"3","70%":"70%","?":"?","A":"A","AI 在三条路线上并行试做。蓝色区段可以重叠。":"La IA explora las tres vías en paralelo. Los tramos azules se solapan.","AI 探索":"Pruebas IA","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 产品经理把三个使用场景和需求一起交给工程师。":"A, B y C son ejemplos. Las posiciones son provisionales. Ingeniería crea los prototipos. Producto comparte los tres casos de uso y sus requisitos a la vez.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 先按价值和紧急度放入四象限。A 排在最前面。":"A, B y C son ejemplos. Las posiciones son provisionales. Ingeniería crea los prototipos. Por valor y urgencia, A ocupa el cuadrante prioritario.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 如果做完 A 才启动 B，后两项连原型都要等。":"A, B y C son ejemplos. Las posiciones son provisionales. Ingeniería crea los prototipos. Si B empieza al terminar A, incluso los primeros prototipos de B y C se retrasan.","B":"B","C":"C","一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"Una tarea a la vez. Se conservan los pasos clave y se rediseña B desde los principios básicos.","三项需求都得排队等吗？":"¿Las tres ideas tienen que esperar su turno?","专注重构":"Rediseñar","串行":"En serie","交付":"Entrega","产品经理":"Producto","产品经理把三个使用场景和需求一起交给工程师。":"Producto comparte los tres casos de uso y sus requisitos a la vez.","从串行到 AI 并行探索":"De la cola a las pruebas de IA en paralelo","价值":"Valor","先按价值和紧急度放入四象限。A 排在最前面。":"Por valor y urgencia, A ocupa el cuadrante prioritario.","共同复盘":"Revisión conjunta","如果做完 A 才启动 B，后两项连原型都要等。":"Si B empieza al terminar A, incluso los primeros prototipos de B y C se retrasan.","定路线":"Diseño","工程师的时间用在哪里？":"¿A qué dedica su tiempo el ingeniero?","工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"El ingeniero prueba y muestra cada demo. El 70% marca el límite de esta exploración con IA.","工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"El ingeniero define por turnos el método, los pasos principales y las instrucciones.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 AI 在三条路线上并行试做。蓝色区段可以重叠。":"El tiempo va a la derecha. Verde y naranja ocupan a la misma persona. No se midió la mejora. La IA explora las tres vías en paralelo. Los tramos azules se solapan.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"El tiempo va a la derecha. Verde y naranja ocupan a la misma persona. No se midió la mejora. El ingeniero prueba y muestra cada demo. El 70% marca el límite de esta exploración con IA.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"El tiempo va a la derecha. Verde y naranja ocupan a la misma persona. No se midió la mejora. El ingeniero define por turnos el método, los pasos principales y las instrucciones.","演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"La demo revela una dependencia urgente de B. El equipo mueve B arriba a la derecha.","用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"Antes de entregar, compara casos reales con la versión anterior, prueba los límites y documenta cómo reproducir y revertir.","看完原型，先交付哪一项？":"Tras las demos, ¿qué se entrega primero?","等待":"Espera","紧急度":"Urgencia","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"Los porcentajes expresan responsabilidades, no plazos. Solo se cambia la prioridad con nuevas pruebas. Una tarea a la vez. Se conservan los pasos clave y se rediseña B desde los principios básicos.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"Los porcentajes expresan responsabilidades, no plazos. Solo se cambia la prioridad con nuevas pruebas. La demo revela una dependencia urgente de B. El equipo mueve B arriba a la derecha.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"Los porcentajes expresan responsabilidades, no plazos. Solo se cambia la prioridad con nuevas pruebas. Antes de entregar, compara casos reales con la versión anterior, prueba los límites y documenta cómo reproducir y revertir.","需求":"Peticiones","首次排序":"Prioridad inicial","验证演示":"Probar y mostrar"},"fr":{"1":"1","100%":"100%","2":"2","3":"3","70%":"70%","?":"?","A":"A","AI 在三条路线上并行试做。蓝色区段可以重叠。":"L’IA teste les trois pistes en parallèle. Les plages bleues se chevauchent.","AI 探索":"Essais IA","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 产品经理把三个使用场景和需求一起交给工程师。":"Les trois demandes sont fictives. Le classement est provisoire. Les ingénieurs réalisent les prototypes. Le responsable produit présente les trois usages et leurs besoins en même temps.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 先按价值和紧急度放入四象限。A 排在最前面。":"Les trois demandes sont fictives. Le classement est provisoire. Les ingénieurs réalisent les prototypes. Par valeur et urgence, A arrive en tête en haut à droite.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 如果做完 A 才启动 B，后两项连原型都要等。":"Les trois demandes sont fictives. Le classement est provisoire. Les ingénieurs réalisent les prototypes. Si B attend la fin de A, les premiers essais de B et C attendent aussi.","B":"B","C":"C","一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"Une seule tâche à la fois. On garde les étapes clés et on repense B à partir des principes de base.","三项需求都得排队等吗？":"Les trois idées doivent-elles attendre leur tour ?","专注重构":"Reconcevoir","串行":"En série","交付":"Livraison","产品经理":"Responsable produit","产品经理把三个使用场景和需求一起交给工程师。":"Le responsable produit présente les trois usages et leurs besoins en même temps.","从串行到 AI 并行探索":"De la file aux essais parallèles avec l’IA","价值":"Valeur","先按价值和紧急度放入四象限。A 排在最前面。":"Par valeur et urgence, A arrive en tête en haut à droite.","共同复盘":"Revue commune","如果做完 A 才启动 B，后两项连原型都要等。":"Si B attend la fin de A, les premiers essais de B et C attendent aussi.","定路线":"Conception","工程师的时间用在哪里？":"Où l’ingénieur investit-il son temps ?","工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"L’ingénieur teste puis présente chaque démo. 70 % indique la limite de cet essai avec l’IA.","工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"L’ingénieur définit à tour de rôle la méthode, les étapes clés et les consignes.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 AI 在三条路线上并行试做。蓝色区段可以重叠。":"Le temps va vers la droite. Une même personne assure le vert et l’orange. Le gain n’est pas mesuré. L’IA teste les trois pistes en parallèle. Les plages bleues se chevauchent.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"Le temps va vers la droite. Une même personne assure le vert et l’orange. Le gain n’est pas mesuré. L’ingénieur teste puis présente chaque démo. 70 % indique la limite de cet essai avec l’IA.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"Le temps va vers la droite. Une même personne assure le vert et l’orange. Le gain n’est pas mesuré. L’ingénieur définit à tour de rôle la méthode, les étapes clés et les consignes.","演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"La démo révèle qu’il faut B de toute urgence. L’équipe déplace B en haut à droite.","用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"Avant livraison, comparer sur des cas réels, tester les limites et documenter la reproduction et le retour arrière.","看完原型，先交付哪一项？":"Après les démos, que livrer en premier ?","等待":"Attente","紧急度":"Urgence","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"Ces pourcentages illustrent les rôles, pas les délais. Seuls de nouveaux éléments justifient un changement. Une seule tâche à la fois. On garde les étapes clés et on repense B à partir des principes de base.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"Ces pourcentages illustrent les rôles, pas les délais. Seuls de nouveaux éléments justifient un changement. La démo révèle qu’il faut B de toute urgence. L’équipe déplace B en haut à droite.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"Ces pourcentages illustrent les rôles, pas les délais. Seuls de nouveaux éléments justifient un changement. Avant livraison, comparer sur des cas réels, tester les limites et documenter la reproduction et le retour arrière.","需求":"Besoins","首次排序":"Priorité initiale","验证演示":"Test et démo"},"de":{"1":"1","100%":"100%","2":"2","3":"3","70%":"70%","?":"?","A":"A","AI 在三条路线上并行试做。蓝色区段可以重叠。":"Die KI testet drei Ansätze parallel. Die blauen Zeiträume überlappen sich.","AI 探索":"KI-Tests","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 产品经理把三个使用场景和需求一起交给工程师。":"A, B und C sind Beispiele. Die Einstufung ist vorläufig. Die Technik baut die Prototypen. Die Produktleitung stellt alle drei Anwendungsfälle und Anforderungen gemeinsam vor.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 先按价值和紧急度放入四象限。A 排在最前面。":"A, B und C sind Beispiele. Die Einstufung ist vorläufig. Die Technik baut die Prototypen. Nach Nutzen und Dringlichkeit steht A oben rechts an erster Stelle.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 如果做完 A 才启动 B，后两项连原型都要等。":"A, B und C sind Beispiele. Die Einstufung ist vorläufig. Die Technik baut die Prototypen. Beginnt B erst nach A, müssen selbst die Prototypen für B und C warten.","B":"B","C":"C","一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"Eine Aufgabe zur Zeit. Die Hauptschritte bleiben, die Details von B entstehen aus den Grundprinzipien neu.","三项需求都得排队等吗？":"Müssen alle drei Ideen warten?","专注重构":"Neu entwerfen","串行":"Nacheinander","交付":"Auslieferung","产品经理":"Produktleitung","产品经理把三个使用场景和需求一起交给工程师。":"Die Produktleitung stellt alle drei Anwendungsfälle und Anforderungen gemeinsam vor.","从串行到 AI 并行探索":"Von der Warteschlange zu parallelen KI-Tests","价值":"Nutzen","先按价值和紧急度放入四象限。A 排在最前面。":"Nach Nutzen und Dringlichkeit steht A oben rechts an erster Stelle.","共同复盘":"Gemeinsam prüfen","如果做完 A 才启动 B，后两项连原型都要等。":"Beginnt B erst nach A, müssen selbst die Prototypen für B und C warten.","定路线":"Planung","工程师的时间用在哪里？":"Wofür braucht die Fachkraft Zeit?","工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"Die Fachkraft prüft und zeigt jede Demo. 70 % steht für die Grenze dieser KI-Runde.","工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"Die Fachkraft legt nacheinander Ansatz, Hauptschritte und Prompts fest.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 AI 在三条路线上并行试做。蓝色区段可以重叠。":"Zeit läuft nach rechts. Grün und Orange gehören derselben Person. Es gibt keine gemessene Beschleunigung. Die KI testet drei Ansätze parallel. Die blauen Zeiträume überlappen sich.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"Zeit läuft nach rechts. Grün und Orange gehören derselben Person. Es gibt keine gemessene Beschleunigung. Die Fachkraft prüft und zeigt jede Demo. 70 % steht für die Grenze dieser KI-Runde.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"Zeit läuft nach rechts. Grün und Orange gehören derselben Person. Es gibt keine gemessene Beschleunigung. Die Fachkraft legt nacheinander Ansatz, Hauptschritte und Prompts fest.","演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"Die Demo zeigt, dass B dringend benötigt wird. Das Team verschiebt B nach rechts oben.","用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"Vor der Freigabe mit echten Fällen vergleichen, Grenzfälle testen und Reproduktion sowie Rückkehr dokumentieren.","看完原型，先交付哪一项？":"Was wird nach der Demo zuerst geliefert?","等待":"Warten","紧急度":"Dringlichkeit","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"Die Prozentwerte beschreiben Rollen, keine Fristen. Prioritäten ändern sich nur bei neuen Erkenntnissen. Eine Aufgabe zur Zeit. Die Hauptschritte bleiben, die Details von B entstehen aus den Grundprinzipien neu.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"Die Prozentwerte beschreiben Rollen, keine Fristen. Prioritäten ändern sich nur bei neuen Erkenntnissen. Die Demo zeigt, dass B dringend benötigt wird. Das Team verschiebt B nach rechts oben.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"Die Prozentwerte beschreiben Rollen, keine Fristen. Prioritäten ändern sich nur bei neuen Erkenntnissen. Vor der Freigabe mit echten Fällen vergleichen, Grenzfälle testen und Reproduktion sowie Rückkehr dokumentieren.","需求":"Bedarf","首次排序":"Erste Einstufung","验证演示":"Test und Demo"},"pt-BR":{"1":"1","100%":"100%","2":"2","3":"3","70%":"70%","?":"?","A":"A","AI 在三条路线上并行试做。蓝色区段可以重叠。":"A IA testa os três caminhos em paralelo. Os trechos azuis se sobrepõem.","AI 探索":"Testes IA","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 产品经理把三个使用场景和需求一起交给工程师。":"Os três pedidos são exemplos. A posição é provisória. A engenharia cria os protótipos. A equipe de produto apresenta os três usos e requisitos de uma vez.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 先按价值和紧急度放入四象限。A 排在最前面。":"Os três pedidos são exemplos. A posição é provisória. A engenharia cria os protótipos. Por valor e urgência, A fica em primeiro, no alto à direita.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 如果做完 A 才启动 B，后两项连原型都要等。":"Os três pedidos são exemplos. A posição é provisória. A engenharia cria os protótipos. Se B só começar após A, até os protótipos de B e C terão de esperar.","B":"B","C":"C","一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"Um item por vez. Mantêm-se as etapas principais e refaz-se B a partir dos princípios básicos.","三项需求都得排队等吗？":"As três ideias precisam esperar na fila?","专注重构":"Redesenhar","串行":"Em série","交付":"Entrega","产品经理":"Produto","产品经理把三个使用场景和需求一起交给工程师。":"A equipe de produto apresenta os três usos e requisitos de uma vez.","从串行到 AI 并行探索":"Da fila aos testes paralelos com IA","价值":"Valor","先按价值和紧急度放入四象限。A 排在最前面。":"Por valor e urgência, A fica em primeiro, no alto à direita.","共同复盘":"Revisão conjunta","如果做完 A 才启动 B，后两项连原型都要等。":"Se B só começar após A, até os protótipos de B e C terão de esperar.","定路线":"Planejar","工程师的时间用在哪里？":"Onde o engenheiro investe seu tempo?","工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"O engenheiro testa e mostra cada demo. 70% marca o limite desta exploração com IA.","工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"O engenheiro define em turnos o método, as etapas principais e os comandos.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 AI 在三条路线上并行试做。蓝色区段可以重叠。":"O tempo corre para a direita. A mesma pessoa cuida do verde e do laranja. Não se mediu aceleração. A IA testa os três caminhos em paralelo. Os trechos azuis se sobrepõem.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"O tempo corre para a direita. A mesma pessoa cuida do verde e do laranja. Não se mediu aceleração. O engenheiro testa e mostra cada demo. 70% marca o limite desta exploração com IA.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"O tempo corre para a direita. A mesma pessoa cuida do verde e do laranja. Não se mediu aceleração. O engenheiro define em turnos o método, as etapas principais e os comandos.","演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"A demo revela uma dependência urgente de B. A equipe move B para o alto à direita.","用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"Antes da entrega, compare com a versão anterior em casos reais, teste limites e documente como reproduzir e reverter.","看完原型，先交付哪一项？":"Após os testes, o que entregar primeiro?","等待":"Espera","紧急度":"Urgência","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"Os percentuais ilustram papéis, não prazos. Só se altera a prioridade com novas evidências. Um item por vez. Mantêm-se as etapas principais e refaz-se B a partir dos princípios básicos.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"Os percentuais ilustram papéis, não prazos. Só se altera a prioridade com novas evidências. A demo revela uma dependência urgente de B. A equipe move B para o alto à direita.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"Os percentuais ilustram papéis, não prazos. Só se altera a prioridade com novas evidências. Antes da entrega, compare com a versão anterior em casos reais, teste limites e documente como reproduzir e reverter.","需求":"Pedidos","首次排序":"Ordem inicial","验证演示":"Teste e demo"},"ru":{"1":"1","100%":"100%","2":"2","3":"3","70%":"70%","?":"?","A":"A","AI 在三条路线上并行试做。蓝色区段可以重叠。":"ИИ параллельно проверяет три подхода. Синие интервалы пересекаются.","AI 探索":"Пробы ИИ","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 产品经理把三个使用场景和需求一起交给工程师。":"Задачи условны, позиции предварительны. Прототипы создаёт инженер. Менеджер продукта сразу передаёт три сценария и требования.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 先按价值和紧急度放入四象限。A 排在最前面。":"Задачи условны, позиции предварительны. Прототипы создаёт инженер. По ценности и срочности A пока на первом месте.","A、B、C 是三个示例需求。坐标只代表团队当前的判断，原型由工程师负责。 如果做完 A 才启动 B，后两项连原型都要等。":"Задачи условны, позиции предварительны. Прототипы создаёт инженер. Если B начнётся только после A, придётся ждать даже первых версий B и C.","B":"B","C":"C","一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"Одна задача за раз. Инженер сохраняет главные этапы и заново проектирует детали B из базовых принципов.","三项需求都得排队等吗？":"Всем трём идеям нужно ждать очереди?","专注重构":"Пересборка","串行":"По очереди","交付":"Выпуск","产品经理":"Менеджер продукта","产品经理把三个使用场景和需求一起交给工程师。":"Менеджер продукта сразу передаёт три сценария и требования.","从串行到 AI 并行探索":"От очереди к параллельным пробам с ИИ","价值":"Ценность","先按价值和紧急度放入四象限。A 排在最前面。":"По ценности и срочности A пока на первом месте.","共同复盘":"Общий разбор","如果做完 A 才启动 B，后两项连原型都要等。":"Если B начнётся только после A, придётся ждать даже первых версий B и C.","定路线":"План","工程师的时间用在哪里？":"На что уходит время инженера?","工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"Инженер проверяет и показывает каждый вариант. 70% обозначает предел этого этапа работы с ИИ.","工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"Инженер по очереди выбирает подход, основные этапы и запросы для каждой задачи.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 AI 在三条路线上并行试做。蓝色区段可以重叠。":"Время идёт вправо. Зелёный и оранжевый — один инженер. Ускорение не измерялось. ИИ параллельно проверяет три подхода. Синие интервалы пересекаются.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师逐项验证，再给产品经理演示。70% 表示这轮 AI 能探索到的边界。":"Время идёт вправо. Зелёный и оранжевый — один инженер. Ускорение не измерялось. Инженер проверяет и показывает каждый вариант. 70% обозначает предел этого этапа работы с ИИ.","横轴仅表示先后。绿色和橙色都占用同一个人的时间。图示没有测量提速倍数。 工程师错开时间，为每一项确定技术路线、一级步骤和提示词。":"Время идёт вправо. Зелёный и оранжевый — один инженер. Ускорение не измерялось. Инженер по очереди выбирает подход, основные этапы и запросы для каждой задачи.","演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"Показ выявил срочную зависимость от B. Команда сдвигает B вправо вверх.","用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"Перед выпуском сравните версии на реальных примерах, проверьте границы и опишите повторение тестов и откат.","看完原型，先交付哪一项？":"Что выпустить первым после показа?","等待":"Ожидание","紧急度":"Срочность","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 一次专注一项。工程师保留关键步骤，从基本约束重新设计 B 的内部算法。":"Проценты отражают роли, а не сроки. Меняйте приоритет только при новых данных. Одна задача за раз. Инженер сохраняет главные этапы и заново проектирует детали B из базовых принципов.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 演示暴露了 B 的紧急依赖。双方重看四象限，把 B 调到优先位置。":"Проценты отражают роли, а не сроки. Меняйте приоритет только при новых данных. Показ выявил срочную зависимость от B. Команда сдвигает B вправо вверх.","这是分工比喻，不能用百分比估工期。优先级可保持原位，调整要有新证据。 用真实样例对照旧版，核对边界条件，写清复现和回退办法，才能交付。":"Проценты отражают роли, а не сроки. Меняйте приоритет только при новых данных. Перед выпуском сравните версии на реальных примерах, проверьте границы и опишите повторение тестов и откат.","需求":"Запросы","首次排序":"Приоритеты","验证演示":"Тест и показ"}}}</script>
+<script>
+'use strict';
+(() => {
+const $ = id=>document.getElementById(id);
+const app=$('app'), stage=$('stage'), sound=$('sound'), fig=$('drawing');
+const model=JSON.parse($('story').textContent);
+const messages={
+  "zh-CN": {
+    "name": "简体中文",
+    "language": "语言",
+    "slide": "第 # 页",
+    "step": "第 # 步",
+    "back": "上一步",
+    "next": "下一步",
+    "previous": "上一页",
+    "forward": "下一页",
+    "notes": "讲稿",
+    "close": "关闭讲稿",
+    "expand": "放大",
+    "shrink": "还原",
+    "full": "全屏",
+    "exit": "退出全屏",
+    "toSlides": "切换到 PPT",
+    "toFilm": "切换到动画",
+    "slides": "逐步演示",
+    "film": "动画放映",
+    "play": "播放",
+    "pause": "暂停",
+    "replay": "重播",
+    "auto": "页内连播",
+    "halt": "停止连播",
+    "replaySlide": "重播本页",
+    "reset": "重置本页",
+    "voiceOn": "旁白已开",
+    "voiceOff": "旁白已关",
+    "stepNav": "本页步骤",
+    "controls": "播放控制",
+    "jump": "跳转页面",
+    "timeline": "动画进度",
+    "newSlide": "进入下一页的第一步",
+    "keyboard": "← → 逐步回看或推进 · Page Up / Page Down 翻页 · 空格推进或播放 · Home / End 首尾页 · F 全屏",
+    "noAudio": "旁白无法播放，将按字幕时间继续。",
+    "noFull": "当前浏览器不支持页面全屏，请使用浏览器的全屏快捷键。",
+    "original": "内容语言"
+  },
+  "en": {
+    "name": "English",
+    "language": "Language",
+    "slide": "Slide #",
+    "step": "Step #",
+    "back": "Back",
+    "next": "Next step",
+    "previous": "Prev slide",
+    "forward": "Next slide",
+    "notes": "Notes",
+    "close": "Close notes",
+    "expand": "Zoom in",
+    "shrink": "Fit",
+    "full": "Full screen",
+    "exit": "Exit full screen",
+    "toSlides": "Switch to slides",
+    "toFilm": "Switch to film",
+    "slides": "Live slides",
+    "film": "Autoplay",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "auto": "Play slide",
+    "halt": "Stop",
+    "replaySlide": "Replay slide",
+    "reset": "Reset slide",
+    "voiceOn": "Voice on",
+    "voiceOff": "Voice off",
+    "stepNav": "Slide steps",
+    "controls": "Playback controls",
+    "jump": "Go to slide",
+    "timeline": "Timeline",
+    "newSlide": "Start the next slide",
+    "keyboard": "← → Step · Page Up / Page Down Slide · Space Advance or play · Home / End First or last slide · F Full screen",
+    "noAudio": "Narration unavailable. Playback will follow the captions.",
+    "noFull": "Use your browser’s full-screen shortcut.",
+    "original": "Content language"
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "language": "語言",
+    "slide": "第 # 頁",
+    "step": "第 # 步",
+    "back": "上一步",
+    "next": "下一步",
+    "previous": "上一頁",
+    "forward": "下一頁",
+    "notes": "講稿",
+    "close": "關閉講稿",
+    "expand": "放大",
+    "shrink": "還原",
+    "full": "全螢幕",
+    "exit": "結束全螢幕",
+    "toSlides": "切換至簡報",
+    "toFilm": "切換至動畫",
+    "slides": "逐步簡報",
+    "film": "動畫放映",
+    "play": "播放",
+    "pause": "暫停",
+    "replay": "重播",
+    "auto": "本頁連播",
+    "halt": "停止連播",
+    "replaySlide": "重播本頁",
+    "reset": "重設本頁",
+    "voiceOn": "旁白已開啟",
+    "voiceOff": "旁白已關閉",
+    "stepNav": "本頁步驟",
+    "controls": "播放控制",
+    "jump": "跳至頁面",
+    "timeline": "播放進度",
+    "newSlide": "從下一頁的第一步開始",
+    "keyboard": "← → 切換步驟 · Page Up / Page Down 翻頁 · 空白鍵推進或播放 · Home / End 首尾頁 · F 全螢幕",
+    "noAudio": "無法播放旁白，將依字幕時間繼續播放。",
+    "noFull": "請使用瀏覽器的全螢幕快速鍵。",
+    "original": "內容語言"
+  },
+  "ja": {
+    "name": "日本語",
+    "language": "言語",
+    "slide": "スライド #",
+    "step": "ステップ #",
+    "back": "前の手順",
+    "next": "次の手順",
+    "previous": "前のページ",
+    "forward": "次のページ",
+    "notes": "ノート",
+    "close": "ノートを閉じる",
+    "expand": "拡大",
+    "shrink": "元に戻す",
+    "full": "全画面",
+    "exit": "全画面を終了",
+    "toSlides": "スライドに切替",
+    "toFilm": "動画に切替",
+    "slides": "手動再生",
+    "film": "自動再生",
+    "play": "再生",
+    "pause": "一時停止",
+    "replay": "もう一度",
+    "auto": "このページを再生",
+    "halt": "停止",
+    "replaySlide": "このページを再生",
+    "reset": "最初に戻す",
+    "voiceOn": "音声オン",
+    "voiceOff": "音声オフ",
+    "stepNav": "スライドの手順",
+    "controls": "再生操作",
+    "jump": "ページに移動",
+    "timeline": "再生位置",
+    "newSlide": "次のページの最初の手順へ",
+    "keyboard": "← → ステップ · Page Up / Page Down ページ移動 · スペースで進む／再生 · Home / End 最初／最後 · F 全画面",
+    "noAudio": "音声を再生できないため、字幕の時間に合わせて続けます。",
+    "noFull": "ブラウザの全画面ショートカットをお使いください。",
+    "original": "本文の言語"
+  },
+  "ko": {
+    "name": "한국어",
+    "language": "언어",
+    "slide": "슬라이드 #",
+    "step": "단계 #",
+    "back": "이전 단계",
+    "next": "다음 단계",
+    "previous": "이전 장",
+    "forward": "다음 장",
+    "notes": "발표 노트",
+    "close": "발표 노트 닫기",
+    "expand": "확대",
+    "shrink": "원래 크기",
+    "full": "전체 화면",
+    "exit": "전체 화면 종료",
+    "toSlides": "슬라이드로 전환",
+    "toFilm": "자동 재생으로 전환",
+    "slides": "단계별 발표",
+    "film": "자동 재생",
+    "play": "재생",
+    "pause": "일시 정지",
+    "replay": "다시 재생",
+    "auto": "이 장 재생",
+    "halt": "중지",
+    "replaySlide": "이 장 다시 재생",
+    "reset": "이 장 초기화",
+    "voiceOn": "해설 켜짐",
+    "voiceOff": "해설 꺼짐",
+    "stepNav": "슬라이드 단계",
+    "controls": "재생 도구",
+    "jump": "슬라이드 이동",
+    "timeline": "재생 위치",
+    "newSlide": "다음 장 첫 단계로 이동",
+    "keyboard": "← → 단계 이동 · Page Up / Page Down 슬라이드 이동 · 스페이스 진행 또는 재생 · Home / End 처음 또는 끝 · F 전체 화면",
+    "noAudio": "해설을 재생할 수 없어 자막 시간에 맞춰 계속합니다.",
+    "noFull": "브라우저의 전체 화면 단축키를 사용하세요.",
+    "original": "콘텐츠 언어"
+  },
+  "es": {
+    "name": "Español",
+    "language": "Idioma",
+    "slide": "Diapositiva #",
+    "step": "Paso #",
+    "back": "Atrás",
+    "next": "Avanzar",
+    "previous": "Anterior",
+    "forward": "Siguiente",
+    "notes": "Notas",
+    "close": "Cerrar notas",
+    "expand": "Ampliar",
+    "shrink": "Ajustar",
+    "full": "Pantalla completa",
+    "exit": "Salir de pantalla completa",
+    "toSlides": "Modo manual",
+    "toFilm": "Modo automático",
+    "slides": "Presentación manual",
+    "film": "Reproducción automática",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "replay": "Repetir",
+    "auto": "Reproducir página",
+    "halt": "Detener",
+    "replaySlide": "Repetir página",
+    "reset": "Reiniciar página",
+    "voiceOn": "Voz activada",
+    "voiceOff": "Voz desactivada",
+    "stepNav": "Pasos de la diapositiva",
+    "controls": "Controles de reproducción",
+    "jump": "Ir a la diapositiva",
+    "timeline": "Posición de reproducción",
+    "newSlide": "Primer paso de la siguiente diapositiva",
+    "keyboard": "← → Paso · Re Pág / Av Pág Diapositiva · Espacio Avanzar o reproducir · Inicio / Fin Primera o última · F Pantalla completa",
+    "noAudio": "No se puede reproducir la voz. Se usará el tiempo de los subtítulos.",
+    "noFull": "Usa el atajo de pantalla completa del navegador.",
+    "original": "Idioma del contenido"
+  },
+  "fr": {
+    "name": "Français",
+    "language": "Langue",
+    "slide": "Diapositive #",
+    "step": "Étape #",
+    "back": "Reculer",
+    "next": "Avancer",
+    "previous": "Page préc.",
+    "forward": "Page suiv.",
+    "notes": "Notes",
+    "close": "Fermer les notes",
+    "expand": "Agrandir",
+    "shrink": "Ajuster",
+    "full": "Plein écran",
+    "exit": "Quitter le plein écran",
+    "toSlides": "Mode manuel",
+    "toFilm": "Mode auto",
+    "slides": "Présentation manuelle",
+    "film": "Lecture automatique",
+    "play": "Lire",
+    "pause": "Pause",
+    "replay": "Revoir",
+    "auto": "Lire la diapo",
+    "halt": "Arrêter",
+    "replaySlide": "Revoir la diapo",
+    "reset": "Réinitialiser",
+    "voiceOn": "Voix activée",
+    "voiceOff": "Voix coupée",
+    "stepNav": "Étapes de la diapositive",
+    "controls": "Commandes de lecture",
+    "jump": "Aller à la diapositive",
+    "timeline": "Position de lecture",
+    "newSlide": "Première étape de la diapositive suivante",
+    "keyboard": "← → Étape · Page ↑ / Page ↓ Diapo · Espace Avancer ou lire · Début / Fin Première ou dernière · F Plein écran",
+    "noAudio": "La narration est indisponible. La lecture suivra les sous-titres.",
+    "noFull": "Utilisez le raccourci plein écran de votre navigateur.",
+    "original": "Langue du contenu"
+  },
+  "de": {
+    "name": "Deutsch",
+    "language": "Sprache",
+    "slide": "Folie #",
+    "step": "Schritt #",
+    "back": "Zurück",
+    "next": "Weiter",
+    "previous": "Folie zurück",
+    "forward": "Folie vor",
+    "notes": "Notizen",
+    "close": "Notizen schließen",
+    "expand": "Vergrößern",
+    "shrink": "Einpassen",
+    "full": "Vollbild",
+    "exit": "Vollbild beenden",
+    "toSlides": "Zu den Folien",
+    "toFilm": "Zum Film",
+    "slides": "Folienvortrag",
+    "film": "Automatische Wiedergabe",
+    "play": "Start",
+    "pause": "Pause",
+    "replay": "Wiederholen",
+    "auto": "Folie abspielen",
+    "halt": "Stopp",
+    "replaySlide": "Folie wiederholen",
+    "reset": "Zurücksetzen",
+    "voiceOn": "Ton an",
+    "voiceOff": "Ton aus",
+    "stepNav": "Schritte der Folie",
+    "controls": "Wiedergabesteuerung",
+    "jump": "Zur Folie springen",
+    "timeline": "Wiedergabeposition",
+    "newSlide": "Erster Schritt der nächsten Folie",
+    "keyboard": "← → Schritt · Bild ↑ / Bild ↓ Folie · Leertaste Weiter oder Start · Pos1 / Ende Erste oder letzte Folie · F Vollbild",
+    "noAudio": "Der Ton ist nicht verfügbar. Die Wiedergabe folgt den Untertiteln.",
+    "noFull": "Verwende die Vollbildtaste des Browsers.",
+    "original": "Inhaltssprache"
+  },
+  "pt-BR": {
+    "name": "Português (Brasil)",
+    "language": "Idioma",
+    "slide": "Slide #",
+    "step": "Etapa #",
+    "back": "Voltar",
+    "next": "Avançar",
+    "previous": "Slide anterior",
+    "forward": "Próximo slide",
+    "notes": "Notas",
+    "close": "Fechar notas",
+    "expand": "Ampliar",
+    "shrink": "Ajustar",
+    "full": "Tela cheia",
+    "exit": "Sair da tela cheia",
+    "toSlides": "Modo manual",
+    "toFilm": "Modo automático",
+    "slides": "Apresentação manual",
+    "film": "Reprodução automática",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "replay": "Repetir",
+    "auto": "Reproduzir slide",
+    "halt": "Parar",
+    "replaySlide": "Repetir slide",
+    "reset": "Reiniciar slide",
+    "voiceOn": "Narração ativa",
+    "voiceOff": "Sem narração",
+    "stepNav": "Etapas do slide",
+    "controls": "Controles de reprodução",
+    "jump": "Ir para o slide",
+    "timeline": "Posição da reprodução",
+    "newSlide": "Primeira etapa do próximo slide",
+    "keyboard": "← → Etapa · Page Up / Page Down Slide · Espaço Avançar ou reproduzir · Home / End Primeiro ou último · F Tela cheia",
+    "noAudio": "A narração não está disponível. A reprodução seguirá as legendas.",
+    "noFull": "Use o atalho de tela cheia do navegador.",
+    "original": "Idioma do conteúdo"
+  },
+  "ru": {
+    "name": "Русский",
+    "language": "Язык",
+    "slide": "Слайд #",
+    "step": "Шаг #",
+    "back": "Шаг назад",
+    "next": "Шаг вперёд",
+    "previous": "Пред. слайд",
+    "forward": "След. слайд",
+    "notes": "Заметки",
+    "close": "Закрыть заметки",
+    "expand": "Увеличить",
+    "shrink": "По размеру",
+    "full": "Во весь экран",
+    "exit": "Выйти из полного экрана",
+    "toSlides": "К слайдам",
+    "toFilm": "Автопоказ",
+    "slides": "Ручной показ",
+    "film": "Автопоказ",
+    "play": "Пуск",
+    "pause": "Пауза",
+    "replay": "Повторить",
+    "auto": "Показ слайда",
+    "halt": "Стоп",
+    "replaySlide": "Повтор слайда",
+    "reset": "Сначала",
+    "voiceOn": "Звук вкл.",
+    "voiceOff": "Звук выкл.",
+    "stepNav": "Шаги слайда",
+    "controls": "Управление показом",
+    "jump": "Перейти к слайду",
+    "timeline": "Позиция воспроизведения",
+    "newSlide": "Первый шаг следующего слайда",
+    "keyboard": "← → Шаг · Page Up / Page Down Слайд · Пробел Далее или пуск · Home / End Первый или последний · F Во весь экран",
+    "noAudio": "Озвучка недоступна. Показ продолжится по времени субтитров.",
+    "noFull": "Используйте клавишу полноэкранного режима браузера.",
+    "original": "Язык материала"
+  }
+};
+// Language affects the text and SVG labels only. It never resets the timeline.
+const original=model.locale||'zh-CN';
+const translations=model.translations||{};
+const picker=$('language');
+let language, contentLanguage, ui, dictionary;
+const preference='ppt-step-presentation.lang.'+model.title;
+function languageFor(code){
+  const key=String(code||'').toLowerCase().replaceAll('_','-');
+  if(/^zh($|-)/.test(key))return /(^|-)(hant|tw|hk|mo)($|-)/.test(key)?'zh-TW':'zh-CN';
+  if(/^pt($|-)/.test(key))return 'pt-BR';
+  return Object.keys(messages).find(x=>x===key.split('-')[0]);
+}
+function tr(value){
+  if(!value||!dictionary)return value;
+  const key=value.trim();
+  return Object.hasOwn(dictionary,key)?dictionary[key]:value;
+}
+function notice(kind){
+  $('notice').dataset.kind=kind;
+  $('notice').textContent=ui[kind]||'';
+}
+function translateDrawing(inner){
+  // Text runs are assigned as plain text. The translated string cannot insert SVG.
+  for(const node of inner.querySelectorAll('text')){
+    const width=Number(node.getAttribute('data-fit'))||node.getComputedTextLength();
+    if(dictionary){
+      const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+      let run;
+      while((run=walker.nextNode())){
+        const key=run.data.trim();
+        if(key)run.data=run.data.replace(key,()=>tr(key));
+      }
+    }
+    const measured=node.getComputedTextLength();
+    if(!width||measured<=width+.1||node.hasAttribute('textLength'))continue;
+    const font=Number(node.getAttribute('font-size'));
+    if(font&&!node.querySelector('tspan')){
+      const adjusted=Math.max(font*.76,Math.floor(font*width/measured));
+      node.setAttribute('font-size',adjusted);
+      if(!node.hasAttribute('dominant-baseline')&&!node.hasAttribute('dy'))node.setAttribute('dy',(adjusted-font)*.33);
+    }
+    if(node.getComputedTextLength()>width+.1){
+      node.setAttribute('textLength',width);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+  }
+}
+function applyLanguage(code){
+  language=code;ui=messages[language];
+  contentLanguage=Object.hasOwn(translations,language)?language:original;
+  dictionary=translations[contentLanguage];
+  document.documentElement.lang=language;
+  picker.value=language;
+  $('source').hidden=contentLanguage===language;
+  $('source').textContent=ui.original+' · '+messages[contentLanguage].name;
+  for(const id of ['name','subtitle','chapter','title','notes-title','notes-body','caption','page','drawing']){
+    $(id).setAttribute('lang',contentLanguage);
+  }
+  const labels={language:'language',page:'jump',close:'close',steps:'stepNav',controls:'controls',seek:'timeline'};
+  for(const [id,key] of Object.entries(labels))$(id).setAttribute('aria-label',ui[key]);
+  $('name').textContent=tr(model.title);
+  $('subtitle').textContent=tr(model.subtitle);
+  $('help').textContent=ui.keyboard;
+  $('back').title=ui.back+' (←)';
+  $('prev-page').title=ui.previous+' (Page Up)';
+  $('next-page').title=ui.forward+' (Page Down)';
+  $('back').textContent=ui.back;
+  $('next').textContent=ui.next;
+  $('prev-page').textContent=ui.previous;
+  $('next-page').textContent=ui.forward;
+  $('speaker').textContent=ui.notes;
+  $('zoom').textContent=$('visual').classList.contains('zoomed')?ui.shrink:ui.expand;
+  $('full').textContent=document.fullscreenElement?ui.exit:ui.full;
+  if($('notice').dataset.kind)notice($('notice').dataset.kind);
+  $('page').replaceChildren(...pages.map((pg,i)=>new Option((i+1)+' · '+tr(pg.chapter&&pages.filter(other=>other.chapter===pg.chapter).length===1?pg.chapter:pg.title),String(i))));
+  if(pos>=0){
+    const x=$('visual').scrollLeft;
+    page=-1;select(pos);render(pos,absolute);controls();
+    $('visual').scrollLeft=x;
+  }
+}
+function initLanguages(){
+  for(const [code,item] of Object.entries(messages)){
+    const opt=new Option(item.name,code);opt.lang=code;picker.add(opt);
+  }
+  let saved;
+  try{saved=localStorage.getItem(preference)}catch{}
+  const requested=languageFor(new URLSearchParams(location.search).get('lang'));
+  const candidates=(navigator.languages||[navigator.language]).map(languageFor);
+  const preferred=candidates.find(c=>c===original||Object.hasOwn(translations,c));
+  applyLanguage(requested||languageFor(saved)||preferred||original);
+  picker.onchange=()=>{
+    applyLanguage(picker.value);
+    try{localStorage.setItem(preference,language)}catch{}
+    app.focus({preventScroll:true});
+  };
+}
+
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const small=matchMedia('(max-width:720px) and (orientation:portrait)');
+const svgNS='http://www.w3.org/2000/svg';
+const create=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
+const svg=tag=>document.createElementNS(svgNS,tag);
+const clamp=x=>Math.max(0,Math.min(1,x));
+const eased=x=>x*x*(3-2*x);
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const all=[],first=[],pages=model.pages;
+let duration=0;
+pages.forEach((p,i)=>{
+  first.push(all.length);
+
+  p.steps.forEach((step,j)=>{
+    const start=duration;
+    duration+=step.seconds;
+    all.push({p:i,j,step,start,end:duration});
+  });
+});
+const last=all.length-1;
+const endPage=p=>(first[p+1]??all.length)-1;
+const locate=t=>{let a=0,b=last;while(a<b){let m=(a+b)>>1;if(all[m].end<=t)a=m+1;else b=m}return a};
+let mode=app.dataset.mode, absolute=0, pos=-1, page=-1, layers=[], rail=[];
+let running='', anim=0, serial=0, syncing=false, lastFit=0, hasNarration=all.some(x=>x.step.audio);
+const film=()=>mode==='film';
+function mountDrawing(target,pg){
+  target.replaceChildren();
+  return pages[pg].layers.map((def,k)=>{
+    const outer=svg('g'),inner=svg('g');
+    if(def.svg){
+      const doc=new DOMParser().parseFromString('<svg xmlns="'+svgNS+'">'+def.svg+'</svg>','image/svg+xml');
+      for(const child of doc.documentElement.children)inner.append(document.importNode(child,true));
+    }else{
+      const image=svg('image');
+      for(const prop of ['x','y','width','height'])image.setAttribute(prop,def[prop]);
+      image.setAttribute('href',def.src);image.setAttribute('preserveAspectRatio','xMidYMid meet');inner.append(image);
+    }
+    const size=def.motion?.scale && def.motion.scale!==1?svg('g'):null;
+    if(size){
+      size.style.transformBox='fill-box';size.style.transformOrigin='center';
+      size.append(inner);outer.append(size);
+    }else outer.append(inner);
+    target.append(outer);
+    if(def.svg)translateDrawing(inner);
+    let reveal=null;
+    if(def.enter==='reveal'){
+      const clip=svg('clipPath');clip.id=target.id+'-reveal-'+k;reveal=svg('rect');
+      reveal.setAttribute('height',480);clip.append(reveal);target.prepend(clip);
+      outer.setAttribute('clip-path','url(#'+clip.id+')');
+    }
+    const lines=def.enter==='draw'?[...inner.querySelectorAll('path,polyline,line,polygon,circle,rect,ellipse')].map(el=>{
+      const length=el.getTotalLength()||1;return {el,length,dash:el.getAttribute('stroke-dasharray'),offset:el.getAttribute('stroke-dashoffset')};
+    }):[];
+    const origin=all[first[pg]+def.from-1].start;
+    return {def,origin,outer,inner,lines,reveal,size};
+  });
+}
+function paint(list,n,t,still=false){
+  const names=[];
+  // Keep the opening frame legible even if every new layer fades in.
+  const active=list.filter(({def:d})=>d.from<=n&&n<=d.to);
+  const anchor=active.some(({def:d})=>d.from<n||(!d.delay&&d.enter==='none'))?null:active[0]?.def;
+  for(const {def:d,origin,outer,inner,lines,reveal,size} of list){
+    const visible=d.from<=n&&n<=d.to;
+    outer.style.display=visible?'':'none';
+    if(!visible)continue;
+    const sec=t-origin;
+    const part=(delay,len)=>still||reduced.matches?1:len?clamp((sec-delay)/len):Number(sec>=delay);
+    const v=eased(Math.max(d===anchor ? 0.5:0,part(d.delay,d.duration))),r=1-v;
+    const m=d.motion, mv=m?eased(part(m.delay,m.seconds)):0;
+    const start=d.enter==='none'||d.enter==='draw'||d.enter==='reveal'?1:v;
+    const opacity=(d!==anchor&&!still&&!reduced.matches&&sec<d.delay)?0:start;
+    if(opacity>0&&(!reveal||v>0)&&(d.enter!=='grow'||v>0))names.push(tr(d.alt).trim());
+    outer.setAttribute('opacity',opacity);
+    outer.setAttribute('transform','translate('+((m?m.dx*mv:0)-(d.enter==='slide'?68*r:0))+' '+((m?m.dy*mv:0)+(d.enter==='rise'?32*r:0))+')');
+    if(size)size.style.transform='scale('+(1+(m.scale-1)*mv)+')';
+    inner.style.transformBox='fill-box';
+    inner.style.transformOrigin=d.enter==='grow'?'left center':'center';
+    inner.style.transform=d.enter==='zoom'?'scale('+(1-.16*r)+')':d.enter==='grow'?'scaleX('+v+')':'none';
+    if(reveal)reveal.setAttribute('width',1280*v);
+    for(const {el,length,dash,offset} of lines){
+      if(v>=1){
+        if(dash==null)el.removeAttribute('stroke-dasharray');else el.setAttribute('stroke-dasharray',dash);
+        if(offset==null)el.removeAttribute('stroke-dashoffset');else el.setAttribute('stroke-dashoffset',offset);
+      }else{
+        el.setAttribute('stroke-dasharray',length+' '+length);
+        el.setAttribute('stroke-dashoffset',length*r);
+      }
+    }
+  }
+  return [...new Set(names)].map(s=>/[。！？.!?]$/.test(s)?s:s+(/^zh|^ja/.test(contentLanguage)?'。':'.')).join(' ');
+}
+function fit(){
+  cancelAnimationFrame(lastFit);
+  lastFit=requestAnimationFrame(()=>{
+    stage.style.width='';
+    if(small.matches)return;
+    const css=getComputedStyle(app);
+    const extra=[...app.children].filter(el=>el!==stage&&el.offsetHeight)
+      .reduce((sum,el)=>sum+el.getBoundingClientRect().height+parseFloat(css.rowGap),0);
+    const room=Math.max(168,window.innerHeight-extra-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)-3);
+    for(let a=0;a<3;a++){
+      const box=stage.getBoundingClientRect();
+      if(box.height<=room+1)break;
+      stage.style.width=Math.floor(box.width*room/box.height)+'px';
+    }
+  });
+}
+function select(i){
+  const {p,j,step}=all[i],pg=pages[p];
+  const changed=p!==page;
+  if(changed){
+    page=p;layers=mountDrawing(fig,p);
+    $('title').textContent=tr(pg.title);$('chapter').textContent=tr(pg.chapter||model.title);
+    $('page').title=tr(pg.title);$('page').value=String(p);$('counter').textContent=ui.slide.replace('#',(p+1)+' / '+pages.length);
+    $('visual').scrollLeft=0;
+    rail=pg.steps.map((s,k)=>{
+      const b=create('button');b.lang=contentLanguage;b.append(create('b',String(k+1).padStart(2,'0')),document.createTextNode(tr(s.label)));
+      b.onclick=()=>navigate(first[p]+k);return b;
+    });
+    $('steps').replaceChildren(...rail);
+  }
+  app.dataset.page=p+1;app.dataset.step=j+1;
+  rail.forEach((b,k)=>{if(k===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  const railBox=$('steps').getBoundingClientRect(),rb=rail[j].getBoundingClientRect();
+  if(rb.left<railBox.left||rb.right>railBox.right)$('steps').scrollLeft+=rb.left-railBox.left-(railBox.width-rb.width)/2;
+  $('notes-title').textContent=(j+1)+'　'+tr(step.label);
+  $('notes-body').textContent=tr(step.notes||step.caption);
+  $('notes').scrollTop=0;
+  $('caption').textContent=tr(step.caption);
+  $('cue').textContent=ui.step.replace('#',(j+1)+' / '+pg.steps.length);
+  $('back').disabled=i===0;$('next').disabled=i===last;
+  $('prev-page').disabled=p===0;$('next-page').disabled=p===pages.length-1;
+  $('next').classList.toggle('turn',i===endPage(p)&&i!==last);
+  $('next').title=i===endPage(p)&&i!==last?ui.newSlide:ui.next+' (→)';
+  fit();
+}
+function render(i,t){
+  absolute=Math.max(0,Math.min(duration,t));
+  if(pos!==i){pos=i;select(i)}
+  const row=all[pos];
+  const desc=paint(layers,row.j+1,absolute);
+  if(fig.getAttribute('aria-label')!==desc)fig.setAttribute('aria-label',desc);
+  $('seek').value=absolute;
+  $('clock').textContent=clock(absolute)+' / '+clock(duration);
+  $('trace').style.transform='scaleX('+(film()?absolute/duration:(row.j+1)/pages[page].steps.length)+')';
+}
+function controls(){
+  app.dataset.mode=mode;app.dataset.running=running||'paused';
+  $('mode-name').textContent=film()?ui.film:ui.slides;
+  $('transport').hidden=!film();$('auto').hidden=film();
+  $('swap').textContent=film()?ui.toSlides:ui.toFilm;
+  $('play').textContent=running?ui.pause:absolute>=duration?ui.replay:ui.play;
+  $('auto').textContent=running==='page'?ui.halt:ui.auto;
+  $('auto').setAttribute('aria-pressed',String(running==='page'));
+  $('voice').hidden=!hasNarration;
+  $('voice').textContent=sound.muted?ui.voiceOff:ui.voiceOn;
+  $('voice').setAttribute('aria-pressed',String(!sound.muted));
+  $('reset').textContent=film()?ui.replaySlide:ui.reset;
+  document.title=tr(model.title)+' · '+$('mode-name').textContent;
+  fit();
+}
+function stop(){
+  serial++;cancelAnimationFrame(anim);sound.pause();running='';syncing=false;controls();
+}
+function advanceRun(kind){
+  const row=all[pos];
+  if(kind==='step'||pos===last||(kind==='page'&&pos===endPage(row.p))){
+    render(pos,row.end);stop();return;
+  }
+  run(pos+1,kind,0);
+}
+function run(i,kind,offset){
+  cancelAnimationFrame(anim);sound.pause();
+  const token=++serial;
+  const row=all[i],v=row.step;
+  running=kind;syncing=false;
+  render(i,row.start+offset);controls();
+  let base=performance.now()-offset*1000;
+  function tick(now){
+    if(token!==serial)return;
+    let elapsed=syncing?sound.currentTime:Math.max(0,(now-base)/1000);
+    if((syncing&&sound.ended)||elapsed>=v.seconds){advanceRun(kind);return}
+    render(i,row.start+elapsed);
+    anim=requestAnimationFrame(tick);
+  }
+  function silent(){
+    if(token!==serial)return;
+    syncing=false;base=performance.now()-offset*1000;anim=requestAnimationFrame(tick);
+  }
+  if(v.audio){
+    if(sound.getAttribute('src')!==v.audio)sound.src=v.audio;
+    sound.currentTime=offset;
+    sound.play().then(()=>{
+      if(token!==serial)return;
+      syncing=true;anim=requestAnimationFrame(tick);
+    }).catch(()=>{
+      if(token!==serial)return;
+      notice('noAudio');silent();
+    });
+  }else silent();
+}
+function startFilm(){
+  if(running){stop();return}
+  const t=absolute>=duration-.0001?0:absolute,i=locate(t);
+  run(i,'film',Math.max(0,t-all[i].start));
+}
+function preview(i){
+  stop();
+  const row=all[i],t=row.start;
+  render(i,t);
+  if(reduced.matches){render(i,row.end);return}
+  const token=serial,begin=performance.now();
+  const marked=pages[row.p].layers.filter(d=>d.from===row.j+1);
+  const span=Math.max(.1,...marked.map(d=>Math.max(d.delay+d.duration,d.motion?d.motion.delay+d.motion.seconds:0)));
+  const length=Math.min(1.45,span);
+  function tick(now){
+    if(serial!==token)return;
+    const f=clamp((now-begin)/(length*1000));
+    render(i,f===1?row.end:t+f*span);
+    if(f<1)anim=requestAnimationFrame(tick);
+  }
+  anim=requestAnimationFrame(tick);
+}
+let filmResume=null;
+function navigate(i){
+  if(i<0||i>last)return;
+  filmResume=null;
+  const resume=film()&&running==='film',cont=!film()&&running==='page'&&page!==all[i].p;
+  stop();
+  if(resume||cont)run(i,resume?'film':'page',0);
+  else if(!film()){
+    if(hasNarration&&!sound.muted&&all[i].step.audio)run(i,'step',0);
+    else preview(i);
+  }else {render(i,all[i].start);controls()}
+}
+function swap(){
+  const i=pos,t=absolute;
+  if(film())filmResume={i,t};
+  stop();mode=film()?'ppt':'film';controls();
+  if(!film())render(i,all[i].end);
+  else render(i,filmResume?.i===i?filmResume.t:all[i].start);
+  controls();
+}
+function note(open){
+  $('notes').hidden=!open;$('speaker').setAttribute('aria-expanded',String(open));
+}
+$('next').onclick=()=>navigate(pos+1);$('back').onclick=()=>navigate(pos-1);
+$('prev-page').onclick=()=>navigate(first[page-1]??-1);
+$('next-page').onclick=()=>navigate(first[page+1]??-1);
+$('page').onchange=e=>{navigate(first[+e.target.value]);app.focus({preventScroll:true})};
+$('play').onclick=startFilm;
+$('reset').onclick=()=>{stop();if(film())run(first[page],'film',0);else navigate(first[page])};
+$('auto').onclick=()=>{filmResume=null;if(running==='page')stop();else run(first[page],'page',0)};
+$('swap').onclick=swap;
+$('seek').oninput=e=>{
+  const t=+e.target.value;
+  if(running){const i=locate(t);run(i,'film',t-all[i].start)}
+  else{stop();render(locate(t),t);controls()}
+};
+$('speaker').onclick=()=>note($('notes').hidden);$('close').onclick=()=>note(false);
+$('voice').onclick=()=>{
+  sound.muted=!sound.muted;controls();
+  if(!film()&&running!=='page'){
+    if(sound.muted){stop();render(pos,all[pos].end)}
+    else if(all[pos].step.audio)run(pos,'step',0);
+  }
+};
+$('zoom').onclick=()=>{$('zoom').setAttribute('aria-pressed',String($('visual').classList.toggle('zoomed')));$('zoom').textContent=$('visual').classList.contains('zoomed')?ui.shrink:ui.expand};
+$('full').onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await app.requestFullscreen()}
+  catch{notice('noFull')}
+};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?ui.exit:ui.full;fit()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
+document.addEventListener('keydown',e=>{
+  if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
+  if(e.key==='Escape'&&!$('notes').hidden){note(false);return}
+  if(e.target.closest('input,textarea,select,a,[contenteditable]'))return;
+  if(e.key===' '&&e.target.closest('button')&&!e.target.matches('#next,#play'))return;
+  const actions={ArrowRight:()=>navigate(pos+1),ArrowLeft:()=>navigate(pos-1),
+   ArrowDown:()=>navigate(pos+1),ArrowUp:()=>navigate(pos-1),
+   PageUp:()=>$('prev-page').click(),PageDown:()=>$('next-page').click(),
+   Home:()=>navigate(0),End:()=>navigate(first.at(-1)),
+   ' ':()=>film()?startFilm():navigate(pos+1),f:()=>$('full').click(),F:()=>$('full').click()};
+  if(!Object.hasOwn(actions,e.key))return;
+  e.preventDefault();if(!e.repeat)actions[e.key]();
+});
+window.addEventListener('resize',fit);
+window.addEventListener('beforeprint',()=>{
+  if(running)stop();
+  const out=$('print');out.replaceChildren();
+  all.forEach(({p,j,step},i)=>{
+    const section=create('section'),v=svg('svg');v.id='print-'+i;v.setAttribute('viewBox','0 0 1280 480');
+    section.lang=contentLanguage;
+    v.lang=contentLanguage;
+    section.append(create('h2',tr(pages[p].title)+' · '+tr(step.label)),v,create('p',tr(step.caption)));
+    if(step.notes&&step.notes!==step.caption)section.append(create('p',tr(step.notes)));
+    out.append(section);paint(mountDrawing(v,p),j+1,all[i].end,true);
+  });
+});
+window.addEventListener('afterprint',()=>$('print').replaceChildren());
+$('seek').max=String(duration);
+initLanguages();
+const match=location.hash.match(/^#(ppt|film)(?:-(\d+)(?:-(\d+))?)?$/);
+if(match)mode=match[1];
+const p0=Math.min(pages.length-1,Math.max(0,Number(match?.[2]||1)-1));
+const start=first[p0]+Math.min(pages[p0].steps.length-1,Math.max(0,Number(match?.[3]||1)-1));
+sound.muted=!film();
+controls();
+if(film())render(start,all[start].start);else preview(start);
+})();
+</script>
+</body>
+</html>
