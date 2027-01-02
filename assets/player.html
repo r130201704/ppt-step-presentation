@@ -28,10 +28,6 @@ button[aria-pressed="true"]{color:var(--mint);border-color:var(--mint)}
 .stage{position:relative;flex:none;container-type:inline-size;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 20px 80px #01101040}
 .stage header{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.96cqw 3.05cqw 0;color:var(--mint);font-weight:700;font-size:1.32cqw}
 #chapter{flex:1;min-width:0;overflow-wrap:anywhere}
-#locale-picker{display:inline-flex;align-items:center;gap:.42em;color:var(--mint);position:relative;font-size:clamp(13px,1.15cqw,18px)}
-#locale-picker svg{position:absolute;width:1.25em;height:1.25em;left:.58em;pointer-events:none}
-#language{padding:.3em .52em .3em 2.15em;border-radius:.62em;background:#123635;max-width:44vw}
-#language option{color:var(--fg);background:var(--panel)}
 #source{color:var(--gold);font-size:.86em;line-height:1.3}
 #brand strong,#subtitle{overflow-wrap:anywhere}
 #brand #mode-name{max-width:33%;white-space:normal;text-align:right}
@@ -82,8 +78,6 @@ h1{padding:.56cqw 3.05cqw 1.15cqw;font-size:3.13cqw;letter-spacing:-.02em;line-h
  #brand strong{font-size:13px}
  .stage header{gap:.45em;flex-wrap:wrap}
  #chapter{flex-basis:auto;max-width:65%}
- #locale-picker{font-size:12px}
- #language{max-width:46vw}
  #source{width:100%}
  #counter{margin-left:auto}
  #brand{gap:6px;font-size:12px}
@@ -108,8 +102,6 @@ h1{padding:.56cqw 3.05cqw 1.15cqw;font-size:3.13cqw;letter-spacing:-.02em;line-h
 }
 @media(max-height:510px) and (orientation:landscape){
  #brand,#help{display:none}
- #locale-picker{font-size:11px}
- #language{padding-block:.2em}
  #controls button,#controls select{font-size:11px;padding:.25em .42em}
  .stage header{font-size:12px}
  #cue{font-size:11px}
@@ -119,6 +111,126 @@ h1{padding:.56cqw 3.05cqw 1.15cqw;font-size:3.13cqw;letter-spacing:-.02em;line-h
  #caption{font-size:max(12px,1.8cqw)}
  #page{max-width:19vw}
  button,select{padding:.35em .55em}
+}
+/* A theme frames the art. The drawing uses its original colors and background in every edition. */
+#theme-picker,#locale-picker{display:flex;align-items:center;position:relative;min-width:0;color:var(--mint);font-size:clamp(13px,1.15cqw,18px)}
+#theme-picker svg,#locale-picker svg{position:absolute;width:1.25em;height:1.25em;left:.58em;pointer-events:none}
+#theme,#language{padding:.3em .52em .3em 2.15em;border-radius:.62em;background:var(--field,#123635);max-width:100%;text-overflow:ellipsis}
+#theme option,#language option{color:var(--fg);background:var(--panel)}
+#theme-picker{margin-right:-.38em}
+#steps button:focus-visible{outline-color:var(--fg)}
+#steps button[aria-current]:focus-visible{outline-color:var(--active,#10322c)}
+
+:root[data-theme=paper]{
+ color-scheme:light;--bg:#f2eee6;--panel:#fffdf8;--mint:#943729;--fg:#222323;--dim:#5e5751;--border:#d4cbbd;
+ --gold:#704416;--field:#fffdf8;--active:#fff;--over:#f9eae2;--hot:#762917;
+ --serif:Georgia,"Times New Roman","Songti SC","SimSun","Yu Mincho","Batang",serif
+}
+:root[data-theme=blueprint]{
+ --bg:#060f20;--panel:#0c2342;--mint:#76e2ff;--fg:#f1f8ff;--dim:#bdd4ed;--border:#365e89;
+ --gold:#ffcb65;--field:#112e50;--active:#051a31;--over:#164165;--hot:#b1eeff;
+ --mono:Consolas,"SFMono-Regular","Liberation Mono",monospace
+}
+@media screen{
+ :is([data-theme=paper],[data-theme=blueprint]) :is(button,select){border-radius:4px;background:var(--field)}
+ :is([data-theme=paper],[data-theme=blueprint]) :is(button:not(:disabled),select):hover{background:var(--over);border-color:var(--mint)}
+ :is([data-theme=paper],[data-theme=blueprint]) #controls .accent{color:var(--active)}
+ :is([data-theme=paper],[data-theme=blueprint]) #controls .accent:hover{background:var(--hot)}
+ :is([data-theme=paper],[data-theme=blueprint]) :is(#theme,#language){border-radius:4px}
+ :is([data-theme=paper],[data-theme=blueprint]) #help{color:var(--dim)}
+ :is([data-theme=paper],[data-theme=blueprint]) #notes{background:var(--panel);border-color:var(--mint);border-radius:4px;box-shadow:0 9px 32px #06162855}
+ :is([data-theme=paper],[data-theme=blueprint]) #steps{scroll-padding-inline:0}
+
+ /* Paper uses a centered headline, numbered tabs and an inset figure. */
+ [data-theme=paper] body{background:var(--bg)}
+ [data-theme=paper] .stage{border-radius:2px;box-shadow:0 6px 22px #55483216,0 1px 0 #695d4922;border-top:4px solid var(--mint)}
+ [data-theme=paper] .stage header{font-weight:600}
+ [data-theme=paper] #chapter{display:flex;align-items:center;gap:.8em;letter-spacing:.045em}
+ [data-theme=paper] #chapter::after{content:"";height:1px;flex:1;background:var(--border)}
+ [data-theme=paper] h1{font-family:var(--serif);line-height:1.18;letter-spacing:0;text-align:center}
+ [data-theme=paper] #steps{margin-inline:3.05cqw;padding-inline:0;border-top:1px solid var(--border);gap:.5cqw}
+ [data-theme=paper] #steps button{border:0;border-radius:0;background:transparent;border-bottom:3px solid transparent}
+ [data-theme=paper] #steps button:hover{background:var(--over)}
+ [data-theme=paper] #steps b{font-family:var(--serif);font-size:1.1em;line-height:1}
+ [data-theme=paper] #steps button[aria-current]{color:var(--mint);border-color:var(--mint);background:#f6eae2}
+ [data-theme=paper] #steps button[aria-current]:focus-visible{outline-color:var(--mint)}
+ [data-theme=paper] #visual{width:auto;margin:.62cqw 3.05cqw 0}
+ [data-theme=paper] #caption{font-family:var(--serif);font-weight:600;gap:1.25cqw;border:0;line-height:1.42}
+ [data-theme=paper] #caption::before{content:"";height:1.6em;flex:0 0 .2em;background:var(--mint)}
+ [data-theme=paper] #notes{border:1px solid var(--border);border-top:4px solid var(--mint);font-family:var(--serif);font-size:1.1em}
+ [data-theme=paper] #notes h2{color:var(--mint)}
+ [data-theme=paper] #trace{height:3px;background:var(--mint)}
+
+ /* Blueprint uses drafting rules, a gridded surround and a distinct annotation band. */
+ [data-theme=blueprint] body,[data-theme=blueprint] #app:fullscreen{
+   background:linear-gradient(#36649624 1px,transparent 1px) center / 24px 24px,
+   linear-gradient(90deg,#36649624 1px,transparent 1px) center / 24px 24px,var(--bg)
+ }
+ [data-theme=blueprint] .stage{border-radius:4px;border:1px solid #578aca;box-shadow:0 0 0 3px #0a203d,0 0 0 4px #1d416b;background:linear-gradient(110deg,#0e2f55,#0b1e39)}
+ [data-theme=blueprint] :is(#chapter,#counter,#clock,#cue,#steps b,#notes h2){font-family:var(--mono);letter-spacing:.035em}
+ [data-theme=blueprint] #chapter{border-left:.64em solid var(--mint);padding-left:.7em}
+ [data-theme=blueprint] h1{letter-spacing:.005em;font-weight:800}
+ [data-theme=blueprint] #steps{padding:0;margin-inline:3.05cqw;gap:2px}
+ [data-theme=blueprint] #steps button{justify-content:flex-start;background:#0a1c37;color:var(--dim);border-radius:0;border:1px solid #396897;gap:.72em}
+ [data-theme=blueprint] #steps button:hover{background:var(--over)}
+ [data-theme=blueprint] #steps b{font-size:1em;color:var(--mint);padding-right:.7em;border-right:1px solid;opacity:1}
+ [data-theme=blueprint] #steps button[aria-current]{background:var(--mint);border-color:var(--mint);color:var(--active)}
+ [data-theme=blueprint] #steps button[aria-current] b{color:inherit}
+ [data-theme=blueprint] #visual{margin:.9cqw 1.25cqw 0;width:auto;outline:1px solid #6293bc}
+ [data-theme=blueprint] #caption{background:#091a32;border:0;margin:0;padding-inline:3.05cqw;gap:1.25cqw;line-height:1.36;font-weight:580}
+ [data-theme=blueprint] #caption::before{content:"";flex:0 0 1em;height:1em;background:repeating-linear-gradient(-55deg,var(--gold) 0 .13em,transparent .13em .29em)}
+ [data-theme=blueprint] #trace{background:var(--gold)}
+ [data-theme=blueprint] #notes{border-radius:0;background:#07172d;border-left:5px solid var(--gold)}
+ [data-theme=blueprint] #notes h2{border-bottom:1px solid var(--border);padding-bottom:.5em}
+ [data-theme=blueprint] #seek{accent-color:var(--gold)}
+}
+@media(min-width:721px), (orientation:landscape){
+ [data-theme=paper] h1{font-size:3.35cqw}
+ [data-theme=paper] #caption{font-size:1.94cqw}
+}
+@media(max-width:720px) and (orientation:portrait){
+ .stage header{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:5px 7px;font-size:clamp(12px,3.15cqw,16px)}
+ #chapter{max-width:none;grid-column:1;grid-row:1}
+ #counter{grid-column:2;grid-row:1;white-space:normal;text-align:right}
+ #source{grid-column:1/-1}
+ #theme-picker,#locale-picker{font-size:12px;margin:0}
+ #theme,#language{width:100%;padding-block:.38em}
+ [data-theme=paper] #visual,[data-theme=blueprint] #visual{margin:.8cqw 1.35cqw 0}
+ [data-theme=blueprint] #steps button{gap:.4em}
+ [data-theme=blueprint] #steps b{padding-right:.36em}
+ [data-theme=paper] #caption,[data-theme=blueprint] #caption{gap:2cqw}
+ [data-theme=blueprint] #caption::before{flex-basis:.6em}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #theme-picker,#locale-picker{font-size:11px}
+ #theme,#language{padding-block:.2em}
+ [data-theme=paper] #caption{font-size:max(12px,1.94cqw)}
+ .stage header{gap:.5em}
+ #theme-picker{margin-right:0}
+}
+@supports(field-sizing:content){
+ #theme,#language{field-sizing:content}
+}
+@media(max-width:370px) and (orientation:portrait){
+ .stage header{grid-template-columns:42% 1fr}
+ #theme-picker svg,#locale-picker svg{display:none}
+ #theme,#language{padding-inline:.42em}
+ #app{gap:6px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .stage header{font-size:11px;line-height:1.18}
+ #theme-picker svg,#locale-picker svg{display:none}
+ #theme,#language{padding-left:.4em}
+ #app:fullscreen{padding:4px 1%}
+ [data-theme=blueprint] #chapter{font-family:inherit;letter-spacing:normal}
+ [data-theme=blueprint] #counter{letter-spacing:normal}
+}
+/* On short phones keep the slide, both selectors and playback controls in view. */
+@media(max-width:480px) and (max-height:710px) and (orientation:portrait){
+ #brand{display:none}
+ #app{padding-block:5px;gap:5px}
+ #controls,.cluster{gap:4px}
+ #controls button,#page{padding-block:.3em}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media print{
@@ -139,6 +251,11 @@ h1{padding:.56cqw 3.05cqw 1.15cqw;font-size:3.13cqw;letter-spacing:-.02em;line-h
  <article class="stage" id="stage" aria-labelledby="title">
   <header>
    <span id="chapter"></span><span id="source" hidden></span><span id="counter"></span>
+   <label id="theme-picker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+     <rect x="2.5" y="3.5" width="19" height="17" rx="3"/><path d="M3 9h18M9 9v11"/>
+    </svg><select id="theme" aria-label="视觉主题"></select>
+   </label>
    <label id="locale-picker">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
      <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.5 6.5Q12 9 19.5 6.5M4.5 17.5Q12 15 19.5 17.5"/>
@@ -176,6 +293,10 @@ const app=$('app'), stage=$('stage'), sound=$('sound'), fig=$('drawing');
 const model=JSON.parse($('story').textContent);
 const messages={
   "zh-CN": {
+    "theme": "视觉主题",
+    "stage": "现场投影",
+    "paper": "纸刊讲义",
+    "blueprint": "技术蓝图",
     "name": "简体中文",
     "language": "语言",
     "slide": "第 # 页",
@@ -214,6 +335,10 @@ const messages={
     "original": "内容语言"
   },
   "en": {
+    "theme": "Visual theme",
+    "stage": "Stage",
+    "paper": "Paper",
+    "blueprint": "Blueprint",
     "name": "English",
     "language": "Language",
     "slide": "Slide #",
@@ -252,6 +377,10 @@ const messages={
     "original": "Content language"
   },
   "zh-TW": {
+    "theme": "視覺主題",
+    "stage": "現場投影",
+    "paper": "紙刊講義",
+    "blueprint": "技術藍圖",
     "name": "繁體中文",
     "language": "語言",
     "slide": "第 # 頁",
@@ -290,6 +419,10 @@ const messages={
     "original": "內容語言"
   },
   "ja": {
+    "theme": "表示テーマ",
+    "stage": "ステージ",
+    "paper": "誌面",
+    "blueprint": "設計図",
     "name": "日本語",
     "language": "言語",
     "slide": "スライド #",
@@ -328,6 +461,10 @@ const messages={
     "original": "本文の言語"
   },
   "ko": {
+    "theme": "화면 테마",
+    "stage": "무대",
+    "paper": "인쇄물",
+    "blueprint": "설계도",
     "name": "한국어",
     "language": "언어",
     "slide": "슬라이드 #",
@@ -366,6 +503,10 @@ const messages={
     "original": "콘텐츠 언어"
   },
   "es": {
+    "theme": "Tema visual",
+    "stage": "Escenario",
+    "paper": "Papel",
+    "blueprint": "Plano",
     "name": "Español",
     "language": "Idioma",
     "slide": "Diapositiva #",
@@ -404,6 +545,10 @@ const messages={
     "original": "Idioma del contenido"
   },
   "fr": {
+    "theme": "Thème visuel",
+    "stage": "Scène",
+    "paper": "Papier",
+    "blueprint": "Plan",
     "name": "Français",
     "language": "Langue",
     "slide": "Diapositive #",
@@ -442,6 +587,10 @@ const messages={
     "original": "Langue du contenu"
   },
   "de": {
+    "theme": "Darstellung",
+    "stage": "Bühne",
+    "paper": "Papier",
+    "blueprint": "Bauplan",
     "name": "Deutsch",
     "language": "Sprache",
     "slide": "Folie #",
@@ -480,6 +629,10 @@ const messages={
     "original": "Inhaltssprache"
   },
   "pt-BR": {
+    "theme": "Tema visual",
+    "stage": "Palco",
+    "paper": "Papel",
+    "blueprint": "Planta",
     "name": "Português (Brasil)",
     "language": "Idioma",
     "slide": "Slide #",
@@ -518,6 +671,10 @@ const messages={
     "original": "Idioma do conteúdo"
   },
   "ru": {
+    "theme": "Тема оформления",
+    "stage": "Сцена",
+    "paper": "Бумага",
+    "blueprint": "Чертёж",
     "name": "Русский",
     "language": "Язык",
     "slide": "Слайд #",
@@ -559,7 +716,20 @@ const messages={
 // Language affects the text and SVG labels only. It never resets the timeline.
 const original=model.locale||'zh-CN';
 const translations=model.translations||{};
-const picker=$('language');
+const picker=$('language'), themePicker=$('theme');
+const themes=['stage','paper','blueprint'];
+// A direct link can override this story's preset. Theme choices stay in this tab.
+const requestedTheme=new URLSearchParams(location.search).get('theme');
+const root=document.documentElement;
+root.dataset.theme=[requestedTheme,model.theme,'stage'].find(t=>themes.includes(t));
+themePicker.onchange=()=>{
+  root.dataset.theme=themePicker.value;
+  if (parent!==window && new URLSearchParams(location.search).get('studio')==='1') {
+    parent.postMessage({studioTheme:themePicker.value},location.protocol==='file:'?'*':location.origin);
+  }
+  fit();
+  app.focus({preventScroll:true});
+};
 let language, contentLanguage, ui, dictionary;
 const preference='ppt-step-presentation.lang.'+model.title;
 function languageFor(code){
@@ -609,12 +779,15 @@ function applyLanguage(code){
   dictionary=translations[contentLanguage];
   document.documentElement.lang=language;
   picker.value=language;
+  themePicker.replaceChildren(...themes.map(value=>new Option(ui[value],value)));
+  themePicker.value=root.dataset.theme;
+  themePicker.title=ui.theme;
   $('source').hidden=contentLanguage===language;
   $('source').textContent=ui.original+' · '+messages[contentLanguage].name;
   for(const id of ['name','subtitle','chapter','title','notes-title','notes-body','caption','page','drawing']){
     $(id).setAttribute('lang',contentLanguage);
   }
-  const labels={language:'language',page:'jump',close:'close',steps:'stepNav',controls:'controls',seek:'timeline'};
+  const labels={language:'language',theme:'theme',page:'jump',close:'close',steps:'stepNav',controls:'controls',seek:'timeline'};
   for(const [id,key] of Object.entries(labels))$(id).setAttribute('aria-label',ui[key]);
   $('name').textContent=tr(model.title);
   $('subtitle').textContent=tr(model.subtitle);
@@ -747,20 +920,29 @@ function paint(list,n,t,still=false){
   }
   return [...new Set(names)].map(s=>/[。！？.!?]$/.test(s)?s:s+(/^zh|^ja/.test(contentLanguage)?'。':'.')).join(' ');
 }
+function showCurrentStep(){
+  const strip=$('steps'),current=strip.querySelector('[aria-current]');
+  if(!current||strip.scrollWidth<=strip.clientWidth)return;
+  const bounds=strip.getBoundingClientRect(),button=current.getBoundingClientRect();
+  if(button.left<bounds.left||button.right>bounds.right){
+    strip.scrollLeft+=button.left-bounds.left-(bounds.width-button.width)/2;
+  }
+}
 function fit(){
   cancelAnimationFrame(lastFit);
   lastFit=requestAnimationFrame(()=>{
     stage.style.width='';
-    if(small.matches)return;
+    if(small.matches){showCurrentStep();return}
     const css=getComputedStyle(app);
     const extra=[...app.children].filter(el=>el!==stage&&el.offsetHeight)
       .reduce((sum,el)=>sum+el.getBoundingClientRect().height+parseFloat(css.rowGap),0);
     const room=Math.max(168,window.innerHeight-extra-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)-3);
-    for(let a=0;a<3;a++){
+    for(let a=0;a<7;a++){
       const box=stage.getBoundingClientRect();
       if(box.height<=room+1)break;
-      stage.style.width=Math.floor(box.width*room/box.height)+'px';
+      stage.style.width=Math.floor(box.width*room/box.height-(a>1?4:0))+'px';
     }
+    showCurrentStep();
   });
 }
 function select(i){
@@ -779,8 +961,6 @@ function select(i){
   }
   app.dataset.page=p+1;app.dataset.step=j+1;
   rail.forEach((b,k)=>{if(k===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
-  const railBox=$('steps').getBoundingClientRect(),rb=rail[j].getBoundingClientRect();
-  if(rb.left<railBox.left||rb.right>railBox.right)$('steps').scrollLeft+=rb.left-railBox.left-(railBox.width-rb.width)/2;
   $('notes-title').textContent=(j+1)+'　'+tr(step.label);
   $('notes-body').textContent=tr(step.notes||step.caption);
   $('notes').scrollTop=0;
