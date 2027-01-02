@@ -86,6 +86,10 @@ def safe_svg(fragment, where):
                   where, f"{node.tag} 内不允许 {child.tag}")
             check(text or not (child.tail or "").strip(), where, "文字应放入 text 元素")
         for key, value in node.attrib.items():
+            if key == "data-fit" and node.tag == "text":
+                check(re.fullmatch(r"[1-9][0-9]{0,3}", value) and int(value) <= 1280,
+                      where, "data-fit 只能是 1 至 1280 的整数")
+                continue
             check(key in ATTRS, where, f"不允许 SVG 属性 {key}")
             rule = {"fill": COLOR, "stroke": COLOR, "transform": TRANSFORM}.get(key, PLAIN)
             check(rule.fullmatch(value.strip()), where, f"不允许的 SVG 属性值 {key}")
@@ -147,8 +151,47 @@ def timing(item, where, limit, key):
           where, f"请检查 delay 和 {key}，本步时长为 {limit} 秒")
 
 
+LOCALES = ("zh-CN", "en", "zh-TW", "ja", "ko", "es", "fr", "de", "pt-BR", "ru")
+
+
+def story_strings(story):
+    """Collect text runs only. Timing, identifiers, and geometry are never translated."""
+    yield story["title"]
+    yield story["subtitle"]
+    for page in story["pages"]:
+        yield page["title"]
+        yield page["chapter"]
+        for step in page["steps"]:
+            yield from (step[key] for key in ("label", "caption", "notes"))
+        for layer in page["layers"]:
+            yield layer["alt"]
+            if "svg" in layer:
+                for node in ET.fromstring("<g>" + layer["svg"] + "</g>").iter("text"):
+                    yield from node.itertext()
+
+
+def validate_languages(story):
+    default = story.setdefault("locale", "zh-CN")
+    check(default in LOCALES, "locale", "支持 " + ", ".join(LOCALES))
+    translations = story.setdefault("translations", {})
+    check(isinstance(translations, dict), "translations", "需要按语言代码分组的翻译表")
+    keys = {s.strip() for s in story_strings(story) if s.strip()}
+    for code, text in translations.items():
+        where = "translations." + code
+        check(code in LOCALES and code != default, where, "不支持的语言代码或与原文语言重复")
+        check(isinstance(text, dict), where, "需要原文与译文的键值对")
+        missing = keys - text.keys()
+        extra = text.keys() - keys
+        if missing:
+            raise ValueError(f"{where}: 缺少 {len(missing)} 条译文，例如 {min(missing)!r}")
+        if extra:
+            raise ValueError(f"{where}: 多出 {len(extra)} 条译文，例如 {min(extra)!r}")
+        for key, value in text.items():
+            check(isinstance(value, str) and value.strip(), where, f"译文为空或类型错误 {key!r}")
+
+
 def normalize(story, root):
-    fields(story, "story", "title pages", "subtitle")
+    fields(story, "story", "title pages", "subtitle locale translations")
     strings(story, "story", "title", "subtitle")
     for page, p in items(story["pages"], "pages"):
         fields(page, p, "title steps layers", "chapter")
@@ -191,6 +234,7 @@ def normalize(story, root):
         for i in range(1, len(steps) + 1):
             check(i in visible, f"{p} 第 {i} 步", "缺少可见图层")
             check(i in changed, f"{p} 第 {i} 步", "需新增或移除至少一个图层")
+    validate_languages(story)
     return story
 
 
@@ -288,8 +332,17 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("dist"), help="输出目录，默认 dist")
     parser.add_argument("--name", default="deck", help="文件名前缀，默认 deck")
     parser.add_argument("--force", action="store_true", help="允许覆盖已有文件")
+    parser.add_argument("--strings", action="store_true", help="只向标准输出写翻译表，供 AI 补全")
     args = parser.parse_args()
     try:
+        if args.strings:
+            raw = json.loads(args.story.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
+            if isinstance(raw, dict):
+                raw.pop("translations", None)
+            normalized = normalize(raw, args.story.resolve().parent)
+            table = dict.fromkeys((s.strip() for s in story_strings(normalized) if s.strip()), "")
+            print(json.dumps(table, ensure_ascii=False, indent=2))
+            return
         for path in build(args.story, args.out, args.name, args.force):
             print(path)
     except (OSError, ValueError, OverflowError, RecursionError) as exc:
