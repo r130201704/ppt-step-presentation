@@ -4,7 +4,7 @@
 
 **A IA transforma seu roteiro em dois arquivos HTML que funcionam offline. Controle cada etapa durante a apresentação e depois compartilhe a animação com legendas e reprodução automática.**
 
-**Testar online**　[Ao vivo ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=pt-BR)　·　[Reprodução automática ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=pt-BR)　·　[Baixar a skill ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)
+**Testar online**　[Ao vivo ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=pt-BR)　·　[Reprodução automática ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=pt-BR)　·　[Baixar a skill ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/ppt-step-presentation-v1.4.0.zip)
 
 [![Compare duas ruas sob a mesma chuva e veja como um jardim de chuva retém parte da água e reduz o volume que chega à tubulação.](assets/demo.gif)](https://r130201704.github.io/ppt-step-presentation/?lang=pt-BR)
 
@@ -18,7 +18,23 @@ Use ← e → para avançar ou voltar uma etapa e Page Up e Page Down para mudar
 
 A demonstração tem 3 slides e 10 etapas. Dura 82 segundos, sem narração. A interface oferece 10 idiomas. Para criar conteúdo multilíngue, peça à IA que preencha as tabelas de tradução do roteiro visual.
 
-**Baixar**　[Ao vivo](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.ppt.html)　·　[Reprodução automática](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.film.html)　·　[Roteiro visual original](examples/story.json)
+**Baixar**　[Ao vivo](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/rain.ppt.html)　·　[Reprodução automática](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/rain.film.html)　·　[Roteiro visual original](examples/story.json)
+
+## [Estúdio de prompts ↗](https://r130201704.github.io/ppt-step-presentation/?lang=pt-BR#studio)
+
+Esta página só gera o prompt. O arquivo para download é o roteiro visual de exemplo com o tema escolhido. Cole o prompt no Codex com a skill instalada. Peça à IA que refaça as cenas e traduções, gere os dois arquivos HTML e os teste offline.
+
+- **[Lado a lado](https://r130201704.github.io/ppt-step-presentation/?lang=pt-BR&layout=compare&theme=stage#studio)** · [Como a cidade recebe a água da chuva?](examples/story.json)　Como ao comparar duas ruas sob a mesma chuva, mostre lado a lado o mesmo ponto de partida, varie um fator e acompanhe como surgem as diferenças.
+- **[Passo a passo](https://r130201704.github.io/ppt-step-presentation/?lang=pt-BR&layout=explain&theme=paper#studio)** · [Como uma rede neural reconhece um gato?](examples/cat.json)　Como no caminho dos pixels até o reconhecimento de um gato, mostre uma mudança por etapa, explique a causa e leve o resultado à etapa seguinte.
+- **[Jornada](https://r130201704.github.io/ppt-step-presentation/?lang=pt-BR&layout=journey&theme=blueprint#studio)** · [A viagem de uma xícara de café pelo mundo](examples/coffee.json)　Siga o mesmo objeto do início ao fim, como um lote de café da fazenda à xícara. Mostre as ações e as mudanças em cada parada.
+
+Tema visual　Projeção ao vivo `stage`　·　Apostila impressa `paper`　·　Desenho técnico `blueprint`
+
+Ao adaptar, atualize o objetivo, as camadas, as legendas, as notas e todas as traduções em conjunto.
+
+```sh
+python scripts/build.py examples/cat.json --theme blueprint --out dist --name cat-blueprint
+```
 
 ## Galeria de exemplos
 
@@ -100,7 +116,7 @@ python scripts/build.py examples/parallel.json --out dist --name parallel
 
 ## Crie sua animação
 
-**[Baixar a skill · v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)**
+**[Baixar a skill · v1.4.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/ppt-step-presentation-v1.4.0.zip)**
 
 Instale o Python 3.9 ou mais recente. Baixe o ZIP da skill e extraia os arquivos. Faça uma cópia de segurança de qualquer pasta anterior com o mesmo nome. Coloque a pasta extraída em `~/.codex/skills/ppt-step-presentation` e reinicie o Codex.
 
@@ -110,7 +126,7 @@ Use $ppt-step-presentation para explicar a crianças em dois slides animados por
 
 ## Guia de uso
 
-[Notas da versão v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.3.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
+[Notas da versão v1.4.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.4.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
 
 ```sh
 python scripts/build.py examples/story.json --out dist --name rain

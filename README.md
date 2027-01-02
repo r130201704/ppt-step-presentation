@@ -4,7 +4,7 @@
 
 **Turn your script into two offline HTML files with AI. Lead the room one step at a time, then share a version that plays through with animation and captions.**
 
-**Try online**　[Live slides ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=en)　·　[Autoplay ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=en)　·　[Download skill ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)
+**Try online**　[Live slides ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=en)　·　[Autoplay ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=en)　·　[Download skill ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/ppt-step-presentation-v1.4.0.zip)
 
 [![Follow the same downpour on two streets and see how a rain garden holds some water back, easing the load on the drain.](assets/demo.gif)](https://r130201704.github.io/ppt-step-presentation/?lang=en)
 
@@ -18,7 +18,23 @@ Use ← and → for individual steps and Page Up and Page Down to change slides.
 
 The demo has 3 slides and 10 steps. It runs for 82 seconds without narration. The player has 10 interface languages. For a new multilingual story, ask your AI to fill in the translation tables in the storyboard.
 
-**Download**　[Live slides](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.ppt.html)　·　[Autoplay](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.film.html)　·　[Source storyboard](examples/story.json)
+**Download**　[Live slides](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/rain.ppt.html)　·　[Autoplay](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/rain.film.html)　·　[Source storyboard](examples/story.json)
+
+## [Prompt studio ↗](https://r130201704.github.io/ppt-step-presentation/?lang=en#studio)
+
+This page generates a prompt only. The download is the sample storyboard with the selected theme. Paste the prompt into Codex with the skill installed. Ask the AI to redraw the scenes, rewrite the translations, build both HTML files and test them offline.
+
+- **[Side by side](https://r130201704.github.io/ppt-step-presentation/?lang=en&layout=compare&theme=stage#studio)** · [How does a city catch the rain?](examples/story.json)　As in a comparison of two streets in the same storm, start both sides under identical conditions, change one factor and trace how the outcomes diverge.
+- **[Step by step](https://r130201704.github.io/ppt-step-presentation/?lang=en&layout=explain&theme=paper#studio)** · [How does a neural network recognize a cat?](examples/cat.json)　As in tracing how pixels lead to recognizing a cat, show one key change at a time, explain why it happens and carry its result into the next step.
+- **[Follow a journey](https://r130201704.github.io/ppt-step-presentation/?lang=en&layout=journey&theme=blueprint#studio)** · [A cup of coffee travels the world](examples/coffee.json)　Follow one subject from start to finish, like a batch of coffee beans from farm to cup. Show what happens at each stop and how the subject changes.
+
+Visual theme　Live projection `stage`　·　Print handout `paper`　·　Technical blueprint `blueprint`
+
+When adapting the story, update the goal, layers, captions, notes and all translations together.
+
+```sh
+python scripts/build.py examples/cat.json --theme blueprint --out dist --name cat-blueprint
+```
 
 ## Example gallery
 
@@ -100,7 +116,7 @@ python scripts/build.py examples/parallel.json --out dist --name parallel
 
 ## Make your own animation
 
-**[Download skill · v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)**
+**[Download skill · v1.4.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/ppt-step-presentation-v1.4.0.zip)**
 
 Install Python 3.9 or later. Download and unzip the skill package. Back up any existing copy, place the extracted skill folder at `~/.codex/skills/ppt-step-presentation` and restart Codex.
 
@@ -110,7 +126,7 @@ Use $ppt-step-presentation to make two animated slides for children. Show why a 
 
 ## User guide
 
-[Release notes v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.3.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
+[Release notes v1.4.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.4.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
 
 ```sh
 python scripts/build.py examples/story.json --out dist --name rain

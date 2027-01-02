@@ -4,7 +4,7 @@
 
 **原稿をもとに、AI がオフラインで使える HTML ファイルを 2 つ作ります。発表用は自分のペースで進め、配布用はアニメーションと字幕で最後まで再生できます。**
 
-**オンラインで試す**　[発表用 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=ja)　·　[自動再生 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=ja)　·　[スキルをダウンロード ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)
+**オンラインで試す**　[発表用 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=ja)　·　[自動再生 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=ja)　·　[スキルをダウンロード ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/ppt-step-presentation-v1.4.0.zip)
 
 [![同じ雨が降る二つの通りを比べ、雨庭が雨水の一部をたくわえて排水管の負担を減らす仕組みを見てみましょう。](assets/demo.gif)](https://r130201704.github.io/ppt-step-presentation/?lang=ja)
 
@@ -18,7 +18,23 @@
 
 サンプルはスライド 3 枚、全 10 ステップ、82 秒で、音声解説はありません。操作画面は 10 言語に対応しています。多言語の作品を作るときは、各言語の翻訳表を絵コンテに追加するよう AI に依頼してください。
 
-**ダウンロード**　[発表用](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.ppt.html)　·　[自動再生](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.film.html)　·　[元の絵コンテ](examples/story.json)
+**ダウンロード**　[発表用](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/rain.ppt.html)　·　[自動再生](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/rain.film.html)　·　[元の絵コンテ](examples/story.json)
+
+## [プロンプト作成室 ↗](https://r130201704.github.io/ppt-step-presentation/?lang=ja#studio)
+
+このページで作るのはプロンプトだけです。ダウンロードできるのは選んだテーマを適用した見本の絵コンテです。スキルを導入した Codex にプロンプトを貼り付け、AI に場面と翻訳を作り直し、HTML を 2 つ作成してオフラインで確認するよう依頼してください。
+
+- **[左右で比較](https://r130201704.github.io/ppt-step-presentation/?lang=ja&layout=compare&theme=stage#studio)** · [まちはどうやって雨を受け止めるの？](examples/story.json)　同じ雨が降る二つの通りを比べるように、左右を同じ状態から始め、条件を一つ変えて結果に差が生まれる過程を示してください。
+- **[順を追って解説](https://r130201704.github.io/ppt-step-presentation/?lang=ja&layout=explain&theme=paper#studio)** · [ニューラルネットはどうやって猫を見分ける？](examples/cat.json)　画素から猫を見分けるまでのように、一度に一つの変化とその理由を示し、結果を次の段階につなげてください。
+- **[過程をたどる](https://r130201704.github.io/ppt-step-presentation/?lang=ja&layout=journey&theme=blueprint#studio)** · [一杯のコーヒーの世界旅行](examples/coffee.json)　一つのロットの豆が農園から一杯のコーヒーになるまでのように、同じ対象を追って各地点での作業と変化を示してください。
+
+表示テーマ　会場投影 `stage`　·　配布資料 `paper`　·　技術図面 `blueprint`
+
+作り替えるときは、説明の目的、レイヤー、字幕、発表原稿、すべての訳文を一緒に更新してください。
+
+```sh
+python scripts/build.py examples/cat.json --theme blueprint --out dist --name cat-blueprint
+```
 
 ## 作例ギャラリー
 
@@ -100,7 +116,7 @@ python scripts/build.py examples/parallel.json --out dist --name parallel
 
 ## 自分のアニメーションを作る
 
-**[スキルをダウンロード · v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)**
+**[スキルをダウンロード · v1.4.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/ppt-step-presentation-v1.4.0.zip)**
 
 Python 3.9 以降をインストールし、スキルの ZIP をダウンロードして展開します。既存の同名フォルダーをバックアップしてから、展開したスキルのフォルダーを `~/.codex/skills/ppt-step-presentation` に配置し、Codex を再起動してください。
 
@@ -110,7 +126,7 @@ $ppt-step-presentation を使って、手を懐中電灯に近づけると壁の
 
 ## 使い方
 
-[リリースノート v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.3.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
+[リリースノート v1.4.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.4.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
 
 ```sh
 python scripts/build.py examples/story.json --out dist --name rain

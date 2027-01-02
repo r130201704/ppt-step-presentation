@@ -4,7 +4,7 @@
 
 **把讲稿交给 AI，生成两份可离线打开的 HTML。一份由你控制每一步，另一份让听众跟着动画和字幕看完讲解。**
 
-**在线体验**　[现场讲解版 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=zh-CN)　·　[自动放映版 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=zh-CN)　·　[下载技能包 ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)
+**在线体验**　[现场讲解版 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=zh-CN)　·　[自动放映版 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=zh-CN)　·　[下载技能包 ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/ppt-step-presentation-v1.4.0.zip)
 
 [![同一场雨落在两条街上，看看雨水花园怎样留住部分雨水，减轻排水管的负担。](assets/demo.gif)](https://r130201704.github.io/ppt-step-presentation/?lang=zh-CN)
 
@@ -18,7 +18,23 @@
 
 示例共 3 页、10 步、82 秒，无配音。播放器内置 10 种界面语言。制作多语言作品时，请让 AI 在分镜里填好各语言的正文译表。
 
-**下载**　[现场讲解版](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.ppt.html)　·　[自动放映版](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.film.html)　·　[源分镜](examples/story.json)
+**下载**　[现场讲解版](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/rain.ppt.html)　·　[自动放映版](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/rain.film.html)　·　[源分镜](examples/story.json)
+
+## [提示词工作台 ↗](https://r130201704.github.io/ppt-step-presentation/?lang=zh-CN#studio)
+
+网页只生成提示词。下载的是选定视觉主题的示例分镜。请将提示词粘贴到已安装此技能的 Codex，让 AI 按你的题目重写画面和译文，生成两份 HTML 并离线检查。
+
+- **[并排比较](https://r130201704.github.io/ppt-step-presentation/?lang=zh-CN&layout=compare&theme=stage#studio)** · [一座城市怎样接住一场雨？](examples/story.json)　像比较同一场雨中的两条街一样，左右并排展示相同起点，改变一个条件，跟踪差异产生的过程和结果。
+- **[分步讲解](https://r130201704.github.io/ppt-step-presentation/?lang=zh-CN&layout=explain&theme=paper#studio)** · [神经网络怎样认出猫？](examples/cat.json)　像从像素到认出猫一样，每一步只展示一个关键变化，把上一步的结果接到下一步，并解释原因。
+- **[流程旅程](https://r130201704.github.io/ppt-step-presentation/?lang=zh-CN&layout=journey&theme=blueprint#studio)** · [一杯咖啡的全球旅行](examples/coffee.json)　像跟随一批咖啡豆从产地走到杯中一样，沿路径追踪同一对象，标出每站的动作与变化。
+
+视觉主题　现场投影 `stage`　·　纸刊讲义 `paper`　·　技术蓝图 `blueprint`
+
+改编时请同步更新讲解目标、图层、字幕、讲稿和全部译文。
+
+```sh
+python scripts/build.py examples/cat.json --theme blueprint --out dist --name cat-blueprint
+```
 
 ## 案例画廊
 
@@ -100,7 +116,7 @@ python scripts/build.py examples/parallel.json --out dist --name parallel
 
 ## 制作自己的动画
 
-**[下载技能包 · v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)**
+**[下载技能包 · v1.4.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/ppt-step-presentation-v1.4.0.zip)**
 
 安装 Python 3.9 或更新版本。下载并解压技能 ZIP 包。先备份已有的同名文件夹，再把解压出的技能文件夹放到 `~/.codex/skills/ppt-step-presentation`，重启 Codex。
 
@@ -110,7 +126,7 @@ python scripts/build.py examples/parallel.json --out dist --name parallel
 
 ## 使用指南
 
-[版本说明 v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.3.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
+[版本说明 v1.4.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.4.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
 
 ```sh
 python scripts/build.py examples/story.json --out dist --name rain

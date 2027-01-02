@@ -4,7 +4,7 @@
 
 **발표 원고를 AI에 건네면 오프라인에서 열 수 있는 HTML 파일 두 개가 만들어집니다. 현장에서는 직접 진행하고, 발표 후에는 애니메이션과 자막이 자동으로 재생되는 파일을 공유하세요.**
 
-**온라인 체험**　[발표용 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=ko)　·　[자동 재생 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=ko)　·　[스킬 다운로드 ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)
+**온라인 체험**　[발표용 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=ko)　·　[자동 재생 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=ko)　·　[스킬 다운로드 ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/ppt-step-presentation-v1.4.0.zip)
 
 [![같은 비가 내리는 두 거리를 비교하며 빗물정원이 물을 잠시 머금어 배수관의 부담을 줄이는 과정을 살펴보세요.](assets/demo.gif)](https://r130201704.github.io/ppt-step-presentation/?lang=ko)
 
@@ -18,7 +18,23 @@
 
 예시는 슬라이드 3장, 총 10단계, 82초 분량이며 음성 해설은 없습니다. 플레이어 메뉴는 10개 언어를 지원합니다. 다국어 작품을 만들 때는 AI에 각 언어의 번역표를 스토리보드에 채워 달라고 요청하세요.
 
-**다운로드**　[발표용](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.ppt.html)　·　[자동 재생](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.film.html)　·　[원본 스토리보드](examples/story.json)
+**다운로드**　[발표용](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/rain.ppt.html)　·　[자동 재생](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/rain.film.html)　·　[원본 스토리보드](examples/story.json)
+
+## [프롬프트 작업실 ↗](https://r130201704.github.io/ppt-step-presentation/?lang=ko#studio)
+
+이 페이지에서는 프롬프트만 생성합니다. 다운로드 파일은 선택한 테마를 적용한 예시 스토리보드입니다. 스킬이 설치된 Codex에 프롬프트를 붙여 넣으세요. AI가 장면과 번역을 새로 작성하고 HTML 두 파일을 만든 뒤 오프라인에서 확인합니다.
+
+- **[나란히 비교](https://r130201704.github.io/ppt-step-presentation/?lang=ko&layout=compare&theme=stage#studio)** · [도시는 내리는 비를 어떻게 받아 낼까요?](examples/story.json)　같은 비가 내리는 두 거리를 비교하듯 양쪽을 같은 상태에서 시작해 조건 하나를 바꾸고 결과가 어떻게 달라지는지 나란히 보여 주세요.
+- **[단계별 설명](https://r130201704.github.io/ppt-step-presentation/?lang=ko&layout=explain&theme=paper#studio)** · [신경망은 어떻게 고양이를 알아볼까요?](examples/cat.json)　픽셀에서 고양이를 알아보기까지의 과정처럼 한 단계에 한 가지 핵심 변화와 그 이유를 설명하고 결과를 다음 단계에 연결하세요.
+- **[과정 따라가기](https://r130201704.github.io/ppt-step-presentation/?lang=ko&layout=journey&theme=blueprint#studio)** · [커피 한 잔의 세계 여행](examples/coffee.json)　같은 원두가 농장에서 커피 한 잔이 되기까지의 여정처럼 하나의 대상을 따라가며 각 지점의 동작과 변화를 보여 주세요.
+
+화면 테마　현장 상영 `stage`　·　인쇄용 자료 `paper`　·　기술 도면 `blueprint`
+
+각색할 때는 설명 목표, 레이어, 자막, 발표 대본과 번역문 전체를 함께 수정하세요.
+
+```sh
+python scripts/build.py examples/cat.json --theme blueprint --out dist --name cat-blueprint
+```
 
 ## 사례 갤러리
 
@@ -100,7 +116,7 @@ python scripts/build.py examples/parallel.json --out dist --name parallel
 
 ## 나만의 애니메이션 만들기
 
-**[스킬 다운로드 · v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)**
+**[스킬 다운로드 · v1.4.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.4.0/ppt-step-presentation-v1.4.0.zip)**
 
 Python 3.9 이상을 설치하고 스킬 ZIP 파일을 다운로드해 압축을 풉니다. 같은 이름의 폴더가 있다면 먼저 백업하세요. 압축을 푼 스킬 폴더를 `~/.codex/skills/ppt-step-presentation` 경로에 놓고 Codex를 다시 시작하세요.
 
@@ -110,7 +126,7 @@ $ppt-step-presentation 스킬로 손을 손전등에 가까이 대면 벽에 생
 
 ## 사용 안내
 
-[버전 안내 v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.3.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
+[버전 안내 v1.4.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.4.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
 
 ```sh
 python scripts/build.py examples/story.json --out dist --name rain
