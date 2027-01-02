@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "player.html"
 MODES = ("ppt", "film")
+THEMES = ("stage", "paper", "blueprint")
 ENTERS = {"fade", "rise", "slide", "zoom", "reveal", "grow", "draw", "none"}
 TAGS = set("g path line rect circle ellipse polyline polygon text tspan".split())
 ATTRS = set("""
@@ -191,7 +192,8 @@ def validate_languages(story):
 
 
 def normalize(story, root):
-    fields(story, "story", "title pages", "subtitle locale translations")
+    fields(story, "story", "title pages", "subtitle locale translations theme")
+    check(story.setdefault("theme", "stage") in THEMES, "theme", "支持 " + ", ".join(THEMES))
     strings(story, "story", "title", "subtitle")
     for page, p in items(story["pages"], "pages"):
         fields(page, p, "title steps layers", "chapter")
@@ -308,13 +310,16 @@ def publish(out, files, force):
     return targets
 
 
-def build(source, out, name="deck", force=False):
+def build(source, out, name="deck", force=False, theme=None):
     check(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}", name)
           and not re.fullmatch(r"CON|PRN|AUX|NUL|(?:COM|LPT)\d", name.upper()),
           "--name", "请用 1 至 64 位英文字母、数字、下划线或短横线，首位为字母或数字，避开设备名")
     source = source.resolve(strict=True)
     raw = json.loads(source.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
     story = normalize(raw, source.parent)
+    if theme is not None:
+        check(theme in THEMES, "--theme", "支持 " + ", ".join(THEMES))
+        story["theme"] = theme
     payload = json.dumps(story, ensure_ascii=False, allow_nan=False, separators=(",", ":")).translate(ESCAPE)
     template = TEMPLATE.read_text(encoding="utf-8")
     check(template.count("@@MODE@@") == template.count("@@STORY@@") == 1,
@@ -331,6 +336,7 @@ def main():
     parser.add_argument("story", type=Path, help="UTF-8 JSON 分镜")
     parser.add_argument("--out", type=Path, default=Path("dist"), help="输出目录，默认 dist")
     parser.add_argument("--name", default="deck", help="文件名前缀，默认 deck")
+    parser.add_argument("--theme", choices=THEMES, help="本次主题，覆盖分镜设置，保留原稿")
     parser.add_argument("--force", action="store_true", help="允许覆盖已有文件")
     parser.add_argument("--strings", action="store_true", help="只向标准输出写翻译表，供 AI 补全")
     args = parser.parse_args()
@@ -343,7 +349,7 @@ def main():
             table = dict.fromkeys((s.strip() for s in story_strings(normalized) if s.strip()), "")
             print(json.dumps(table, ensure_ascii=False, indent=2))
             return
-        for path in build(args.story, args.out, args.name, args.force):
+        for path in build(args.story, args.out, args.name, args.force, args.theme):
             print(path)
     except (OSError, ValueError, OverflowError, RecursionError) as exc:
         parser.error(str(exc))
