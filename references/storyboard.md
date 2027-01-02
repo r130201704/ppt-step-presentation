@@ -30,11 +30,66 @@
 }
 ```
 
+## 最小双语分镜
+
+将下面这份独立分镜保存为 `work/story.json`。它只有一页、一步和一个图层。作品名和页标题相同，英文只需翻译一次。
+
+```json
+{
+  "locale": "zh-CN",
+  "title": "水往哪边流？",
+  "pages": [{
+    "title": "水往哪边流？",
+    "steps": [{
+      "label": "看箭头",
+      "caption": "水向右流。",
+      "notes": "请指出箭头的尖端。"
+    }],
+    "layers": [{
+      "from": 1,
+      "enter": "none",
+      "alt": "蓝色箭头指向右边。",
+      "svg": "<path d='M280 270 H1000 M940 210 L1000 270 L940 330' fill='none' stroke='#8ddff0' stroke-width='16'/><text x='640' y='170' text-anchor='middle' font-size='56' data-fit='440' fill='#ffdb94'>向右</text>"
+    }]
+  }],
+  "translations": {
+    "en": {
+      "水往哪边流？": "Which way does the water flow?",
+      "看箭头": "Look at the arrow",
+      "水向右流。": "The water flows to the right.",
+      "请指出箭头的尖端。": "Point to the tip of the arrow.",
+      "蓝色箭头指向右边。": "A blue arrow points to the right.",
+      "向右": "To the right"
+    }
+  }
+}
+```
+
+在技能根目录运行第一条命令，检查原文清单。运行第二条命令，生成 `dist/flow.ppt.html` 和 `dist/flow.film.html`。两份文件都包含两种语言。
+
+```sh
+python -X utf8 scripts/build.py work/story.json --strings
+python -X utf8 scripts/build.py work/story.json --out dist --name flow
+```
+
+### 提取原文和填写译文
+
+1. 用顶层 `locale` 声明原文语言。支持 `zh-CN`（简体中文）、`en`（英语）、`zh-TW`（繁体中文）、`ja`（日语）、`ko`（韩语）、`es`（西班牙语）、`fr`（法语）、`de`（德语）、`pt-BR`（巴西葡萄牙语）、`ru`（俄语）。旧版单语分镜可直接构建，省略 `locale` 默认按 `zh-CN` 处理。其他语言的单语稿可只填 `locale`。
+2. `--strings` 在内存中忽略已有的 `translations`，校验原分镜和素材，只向标准输出（stdout）写一份 JSON 对象。键是去掉首尾空白并去重的原文，值都是空字符串。上例输出 6 个键。命令不会改写分镜、生成 HTML 或调用 AI 自动翻译。
+3. 为每种目标语言复制一份清单，由作者或 AI 填写并校对译文，再放入 `translations` 对应语言码下。目标语言不能与原文语言重复。每种语言的键必须与清单完全一致，译文必须是非空字符串。改稿后重新提取，对照增删条目，再正常构建以校验译表。
+4. 清单包括作品名、副标题、页标题、章节、步骤名、字幕、讲稿、图层 `alt` 和 SVG `text` 内的文本。空白项跳过，`tspan` 内外的文字分段提取，XML 转义字符按解析后的文本填写。同一句原文在全稿共用同一译文，含义不同就先改写原文。译文只填纯文本，图片里的字需另做成 SVG 文字层才能切换。
+
+### 图中文字和播放语言
+
+- 仅 SVG `<text>` 可写 `data-fit`，填 1 至 1280 的整数，表示这个标注可用的宽度，单位为画布坐标。未填时以原文字宽为准。超宽时播放器可缩小字号、压缩字宽，已设 `textLength` 的文字沿用指定长度。给标注框留出内边距，长译文优先改短，逐种语言看实图。
+- 播放器提供十种界面语言。切换时，已有译表的内容同步更新，页、步和播放进度保留。没有对应译表时，控件仍可切换，正文保留原文，并显示内容语言。打开文件时依次采用有效的 `?lang=` 参数、浏览器为同名作品记住的选择、浏览器偏好中有正文的语言、原文语言。
+- 字幕按步骤显示，各语言共用时间轴。缺省 `notes` 时，讲稿面板显示当前字幕。每步最多嵌入一段共用的 PCM WAV，切换语言不会翻译、生成或切换旁白。无音频时按 `seconds` 计时。需要不同语言的配音时，分别替换录音并重新构建、复核时长。
+
 ## 字段与计时
 
 | 对象 | 必填 | 可选 |
 |---|---|---|
-| 顶层 | `title`、`pages` | `subtitle` |
+| 顶层 | `title`、`pages` | `subtitle`、`locale`、`translations` |
 | 每页 | `title`、`steps`、`layers` | `chapter` |
 | 每步 | 按钮短语 `label`、完整字幕 `caption` | `notes`、`seconds`（默认 6）、`audio` |
 | 每层 | `from`、`alt`、`svg` 或 `src` 二选一 | `to`、`enter`、`delay`、`duration`、`motion`，图片另可用 `x y width height` |
@@ -45,4 +100,4 @@
 - 时间单位为秒，两个 delay 都相对该层首次出现的步骤起点。入场延迟加时长、位移延迟加时长各自不能超过该步时长。入场默认至多 0.7 秒。动画结束后保持终态。手动操作会缩短预览，自播放保留真实时长。
 - SVG 只写 XML 片段，允许 `g path line rect circle ellipse polyline polygon text tspan`，直接写几何、填色、描边和文字属性。不要加 svg 外框、命名空间、style、脚本、事件、链接或外部资源。按 XML 规范转义特殊字符。详见 [构建器](../scripts/build.py) 的 TAGS 和 ATTRS。
 - 图片 `src` 是 PNG、JPEG、WebP 文件。位置和宽高默认为 0、0、1280、480，保持比例居中。旁白 `audio` 是逐步录制的 PCM WAV，实际时长覆盖 seconds，建议单声道 16 位。所有路径相对分镜所在目录，禁止绝对路径、上级目录和外链。构建时将素材完整嵌入两份 HTML，事先清除不宜发布的元数据。
-- 调试单步时可以在打开的文件地址后加 `#film-2-1` 或 `#ppt-2-1` 再刷新。两个数字分别是页和步。示例必须有对应页，超出范围会停在范围边界。
+- 调试单步时，在文件地址后加 `#film-2-1` 或 `#ppt-2-1` 再刷新。两个数字分别是从 1 起算的页和步，超出范围会停在边界。指定语言时把查询参数放在 `#` 前。例如给雨水示例加上 `?lang=en#film-2-1` 即可用英语打开放映版第 2 页第 1 步。上面的单页双语例子可用 `?lang=en#ppt-1-1`。
