@@ -4,7 +4,7 @@
 
 **Aus deinem Manuskript erstellt die KI zwei offline nutzbare HTML-Dateien. Im Vortrag bestimmst du das Tempo. Danach teilst du die automatisch ablaufende Animation mit Untertiteln.**
 
-**Online testen**　[Live-Vortrag ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=de)　·　[Automatische Wiedergabe ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=de)　·　[Skill herunterladen ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/ppt-step-presentation-v1.2.0.zip)
+**Online testen**　[Live-Vortrag ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=de)　·　[Automatische Wiedergabe ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=de)　·　[Skill herunterladen ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)
 
 [![Vergleiche zwei Straßen bei demselben Platzregen und sieh, wie ein Regengarten Wasser zurückhält und das Abflussrohr entlastet.](assets/demo.gif)](https://r130201704.github.io/ppt-step-presentation/?lang=de)
 
@@ -18,13 +18,89 @@ Mit ← und → wechselst du den Schritt, mit Bild ↑ und Bild ↓ die Folie. F
 
 Das Beispiel hat 3 Folien und 10 Schritte. Es dauert 82 Sekunden und enthält keinen gesprochenen Kommentar. Die Oberfläche bietet 10 Sprachen. Bitte die KI bei neuen mehrsprachigen Projekten, die Übersetzungstabellen im Storyboard auszufüllen.
 
-**Herunterladen**　[Live-Vortrag](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/rain.ppt.html)　·　[Automatische Wiedergabe](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/rain.film.html)　·　[Original-Storyboard](examples/story.json)
+**Herunterladen**　[Live-Vortrag](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.ppt.html)　·　[Automatische Wiedergabe](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.film.html)　·　[Original-Storyboard](examples/story.json)
+
+## Beispielgalerie
+
+Nutze den Prompt zum Abwandeln oder das Original-Storyboard für eine genaue Reproduktion.
+
+### Wie fängt eine Stadt den Regen auf?
+
+[Online testen](https://r130201704.github.io/ppt-step-presentation/?lang=de&case=rain#gallery)　·　[Live-Vortrag](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=de)　·　[Automatische Wiedergabe](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=de)　·　[Original-Storyboard](examples/story.json)
+
+<details>
+<summary>Prompt zum Anpassen kopieren</summary>
+
+```text
+$ppt-step-presentation Erkläre Grundschulkindern, wie ein Regengarten Pfützen verringert. Vergleiche zwei Straßen bei gleichem Regen. Animiere Abfluss, Speicherung, Versickerung und Überlauf. Kennzeichne Wassermengen als Beispiele und erkläre den Einfluss von Boden und Regenmenge. Übersetze Beschriftungen, Untertitel und Notizen in alle 10 unterstützten Sprachen. Liefere und teste zwei HTML-Dateien offline für den Live-Vortrag und die automatische Wiedergabe.
+```
+
+</details>
+
+### Warum fliegen Flugzeuge?
+
+[Online testen](https://r130201704.github.io/ppt-step-presentation/?lang=de&case=flight#gallery)　·　[Live-Vortrag](https://r130201704.github.io/ppt-step-presentation/examples/flight.ppt.html?lang=de)　·　[Automatische Wiedergabe](https://r130201704.github.io/ppt-step-presentation/examples/flight.film.html?lang=de)　·　[Original-Storyboard](examples/flight.json)
+
+<details>
+<summary>Prompt zum Anpassen kopieren</summary>
+
+```text
+$ppt-step-presentation Erkläre Jugendlichen den Auftrieb. Zeichne Strömung, Anstellwinkel und Druckkräfte am Flügelprofil ein. Die resultierende Druckkraft und die Ablenkung der Luft nach unten erklären denselben Auftrieb. Vermeide Doppelzählung, gleiche Laufzeiten und die Annahme, mehr Anstellwinkel sei immer besser. Übersetze Beschriftungen, Untertitel und Notizen in alle 10 unterstützten Sprachen. Liefere und teste zwei HTML-Dateien offline für den Live-Vortrag und die automatische Wiedergabe.
+```
+
+</details>
+
+### Wie erkennt ein neuronales Netz eine Katze?
+
+[Online testen](https://r130201704.github.io/ppt-step-presentation/?lang=de&case=cat#gallery)　·　[Live-Vortrag](https://r130201704.github.io/ppt-step-presentation/examples/cat.ppt.html?lang=de)　·　[Automatische Wiedergabe](https://r130201704.github.io/ppt-step-presentation/examples/cat.film.html?lang=de)　·　[Original-Storyboard](examples/cat.json)
+
+<details>
+<summary>Prompt zum Anpassen kopieren</summary>
+
+```text
+$ppt-step-presentation Zeige Einsteigern, wie ein neuronales Netz eine Katze erkennt. Vergrößere die Pixel einer eigenen Zeichnung, verschiebe ein Faltungsfenster und kombiniere Kantenreaktionen zu Hinweisen für die Klassifikation. Kennzeichne das Beispiel als Schema. Erfinde keine Genauigkeitswerte oder festen Bedeutungen einzelner Neuronen. Übersetze Beschriftungen, Untertitel und Notizen in alle 10 unterstützten Sprachen. Liefere und teste zwei HTML-Dateien offline für den Live-Vortrag und die automatische Wiedergabe.
+```
+
+</details>
+
+### Die Weltreise einer Tasse Kaffee
+
+[Online testen](https://r130201704.github.io/ppt-step-presentation/?lang=de&case=coffee#gallery)　·　[Live-Vortrag](https://r130201704.github.io/ppt-step-presentation/examples/coffee.ppt.html?lang=de)　·　[Automatische Wiedergabe](https://r130201704.github.io/ppt-step-presentation/examples/coffee.film.html?lang=de)　·　[Original-Storyboard](examples/coffee.json)
+
+<details>
+<summary>Prompt zum Anpassen kopieren</summary>
+
+```text
+$ppt-step-presentation Zeige Kaffeefans den Weg der Kirsche zur Tasse. Begleite dieselbe Charge von der Ernte über Entpulpen, Trocknen, Schälen, Rösten und Mahlen bis zum Brühen. Animiere auf einer Karte eine Beispielroute per Schiff von Brasilien nach Portugal. Vermeide erfundene Handelszahlen und Live-Positionen. Übersetze Beschriftungen, Untertitel und Notizen in alle 10 unterstützten Sprachen. Liefere und teste zwei HTML-Dateien offline für den Live-Vortrag und die automatische Wiedergabe.
+```
+
+</details>
+
+### Von der Warteschlange zu parallelen KI-Tests
+
+[Online testen](https://r130201704.github.io/ppt-step-presentation/?lang=de&case=parallel#gallery)　·　[Live-Vortrag](https://r130201704.github.io/ppt-step-presentation/examples/parallel.ppt.html?lang=de)　·　[Automatische Wiedergabe](https://r130201704.github.io/ppt-step-presentation/examples/parallel.film.html?lang=de)　·　[Original-Storyboard](examples/parallel.json)
+
+<details>
+<summary>Prompt zum Anpassen kopieren</summary>
+
+```text
+$ppt-step-presentation Vergleiche für ein fiktives Produktteam A, B und C auf derselben Zeitachse seriell und parallel. Das Produktmanagement ordnet Szenarien und Anforderungen vier Quadranten zu. Die Technik legt Wege und Hauptschritte fest. KI erstellt parallel Prototypen, die Technik prüft und zeigt jeden einzeln. Nach gemeinsamer Priorisierung jeweils nur eine Lösung neu entwerfen und prüfen. Nutze 70% für die Erkundungsgrenze und 100% für die Auslieferung als Metaphern ohne Tempozusagen. Übersetze Beschriftungen, Untertitel und Notizen in alle 10 unterstützten Sprachen. Liefere und teste zwei HTML-Dateien offline für den Live-Vortrag und die automatische Wiedergabe.
+```
+
+</details>
 
 
+```sh
+python scripts/build.py examples/story.json --out dist --name rain
+python scripts/build.py examples/flight.json --out dist --name flight
+python scripts/build.py examples/cat.json --out dist --name cat
+python scripts/build.py examples/coffee.json --out dist --name coffee
+python scripts/build.py examples/parallel.json --out dist --name parallel
+```
 
 ## Eigene Animation erstellen
 
-**[Skill herunterladen · v1.2.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/ppt-step-presentation-v1.2.0.zip)**
+**[Skill herunterladen · v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)**
 
 Installiere Python 3.9 oder neuer. Lade das ZIP-Archiv mit dem Skill herunter und entpacke es. Sichere einen vorhandenen gleichnamigen Ordner. Lege den entpackten Skill-Ordner unter `~/.codex/skills/ppt-step-presentation` ab und starte Codex neu.
 
@@ -34,7 +110,7 @@ Erkläre Grundschulkindern mit $ppt-step-presentation auf zwei animierten Folien
 
 ## Anleitung
 
-[Versionshinweise v1.2.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.2.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
+[Versionshinweise v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.3.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
 
 ```sh
 python scripts/build.py examples/story.json --out dist --name rain

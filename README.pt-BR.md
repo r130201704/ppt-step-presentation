@@ -4,7 +4,7 @@
 
 **A IA transforma seu roteiro em dois arquivos HTML que funcionam offline. Controle cada etapa durante a apresentação e depois compartilhe a animação com legendas e reprodução automática.**
 
-**Testar online**　[Ao vivo ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=pt-BR)　·　[Reprodução automática ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=pt-BR)　·　[Baixar a skill ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/ppt-step-presentation-v1.2.0.zip)
+**Testar online**　[Ao vivo ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=pt-BR)　·　[Reprodução automática ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=pt-BR)　·　[Baixar a skill ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)
 
 [![Compare duas ruas sob a mesma chuva e veja como um jardim de chuva retém parte da água e reduz o volume que chega à tubulação.](assets/demo.gif)](https://r130201704.github.io/ppt-step-presentation/?lang=pt-BR)
 
@@ -18,13 +18,89 @@ Use ← e → para avançar ou voltar uma etapa e Page Up e Page Down para mudar
 
 A demonstração tem 3 slides e 10 etapas. Dura 82 segundos, sem narração. A interface oferece 10 idiomas. Para criar conteúdo multilíngue, peça à IA que preencha as tabelas de tradução do roteiro visual.
 
-**Baixar**　[Ao vivo](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/rain.ppt.html)　·　[Reprodução automática](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/rain.film.html)　·　[Roteiro visual original](examples/story.json)
+**Baixar**　[Ao vivo](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.ppt.html)　·　[Reprodução automática](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.film.html)　·　[Roteiro visual original](examples/story.json)
+
+## Galeria de exemplos
+
+Adapte a história com o prompt ou use o roteiro visual original para recriá-la com precisão.
+
+### Como a cidade recebe a água da chuva?
+
+[Testar online](https://r130201704.github.io/ppt-step-presentation/?lang=pt-BR&case=rain#gallery)　·　[Ao vivo](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=pt-BR)　·　[Reprodução automática](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=pt-BR)　·　[Roteiro visual original](examples/story.json)
+
+<details>
+<summary>Copiar prompt de adaptação</summary>
+
+```text
+$ppt-step-presentation Explique às crianças como um jardim de chuva reduz as poças. Compare duas ruas sob a mesma chuva e anime o escoamento, a retenção, a infiltração e o extravasamento. Mostre volumes ilustrativos e explique a influência do solo e da chuva. Traduza os textos das figuras, as legendas e as notas para os 10 idiomas disponíveis. Entregue e teste offline dois arquivos HTML para apresentação ao vivo e reprodução automática.
+```
+
+</details>
+
+### Por que os aviões voam?
+
+[Testar online](https://r130201704.github.io/ppt-step-presentation/?lang=pt-BR&case=flight#gallery)　·　[Ao vivo](https://r130201704.github.io/ppt-step-presentation/examples/flight.ppt.html?lang=pt-BR)　·　[Reprodução automática](https://r130201704.github.io/ppt-step-presentation/examples/flight.film.html?lang=pt-BR)　·　[Roteiro visual original](examples/flight.json)
+
+<details>
+<summary>Copiar prompt de adaptação</summary>
+
+```text
+$ppt-step-presentation Explique a sustentação da asa a adolescentes. Marque o fluxo de ar, o ângulo de ataque e as forças de pressão no perfil da asa. A resultante dessas forças e o desvio do ar para baixo explicam a mesma sustentação. Evite somá-las, supor tempos de percurso iguais ou dizer que aumentar o ângulo sempre ajuda. Traduza os textos das figuras, as legendas e as notas para os 10 idiomas disponíveis. Entregue e teste offline dois arquivos HTML para apresentação ao vivo e reprodução automática.
+```
+
+</details>
+
+### Como uma rede neural reconhece um gato?
+
+[Testar online](https://r130201704.github.io/ppt-step-presentation/?lang=pt-BR&case=cat#gallery)　·　[Ao vivo](https://r130201704.github.io/ppt-step-presentation/examples/cat.ppt.html?lang=pt-BR)　·　[Reprodução automática](https://r130201704.github.io/ppt-step-presentation/examples/cat.film.html?lang=pt-BR)　·　[Roteiro visual original](examples/cat.json)
+
+<details>
+<summary>Copiar prompt de adaptação</summary>
+
+```text
+$ppt-step-presentation Mostre a iniciantes como uma rede neural reconhece um gato. Amplie os pixels de um desenho original, deslize uma janela de convolução e combine respostas a bordas em pistas para classificar. Indique que é uma ilustração e não invente acurácia nem significados fixos para neurônios. Traduza os textos das figuras, as legendas e as notas para os 10 idiomas disponíveis. Entregue e teste offline dois arquivos HTML para apresentação ao vivo e reprodução automática.
+```
+
+</details>
+
+### A viagem de uma xícara de café pelo mundo
+
+[Testar online](https://r130201704.github.io/ppt-step-presentation/?lang=pt-BR&case=coffee#gallery)　·　[Ao vivo](https://r130201704.github.io/ppt-step-presentation/examples/coffee.ppt.html?lang=pt-BR)　·　[Reprodução automática](https://r130201704.github.io/ppt-step-presentation/examples/coffee.film.html?lang=pt-BR)　·　[Roteiro visual original](examples/coffee.json)
+
+<details>
+<summary>Copiar prompt de adaptação</summary>
+
+```text
+$ppt-step-presentation Mostre aos amantes de café o caminho da cereja até a xícara. Acompanhe um lote na colheita, no despolpamento, na secagem, no descascamento, na torra, na moagem e no preparo. Anime um navio do Brasil a Portugal em uma rota ilustrativa no mapa, sem inventar dados comerciais nem posições reais. Traduza os textos das figuras, as legendas e as notas para os 10 idiomas disponíveis. Entregue e teste offline dois arquivos HTML para apresentação ao vivo e reprodução automática.
+```
+
+</details>
+
+### Da fila aos testes paralelos com IA
+
+[Testar online](https://r130201704.github.io/ppt-step-presentation/?lang=pt-BR&case=parallel#gallery)　·　[Ao vivo](https://r130201704.github.io/ppt-step-presentation/examples/parallel.ppt.html?lang=pt-BR)　·　[Reprodução automática](https://r130201704.github.io/ppt-step-presentation/examples/parallel.film.html?lang=pt-BR)　·　[Roteiro visual original](examples/parallel.json)
+
+<details>
+<summary>Copiar prompt de adaptação</summary>
+
+```text
+$ppt-step-presentation Para uma equipe fictícia de produto, compare A, B e C em série e em paralelo na mesma linha do tempo. Produto organiza cenários e requisitos em quatro quadrantes. Engenharia escolhe métodos e passos principais. A IA cria protótipos em paralelo e a engenharia testa e apresenta cada um. Após reverem juntos as prioridades, redesenhe e valide uma solução por vez. Use 70% para o limite da exploração e 100% para a entrega como metáforas, sem prometer ganhos de velocidade. Traduza os textos das figuras, as legendas e as notas para os 10 idiomas disponíveis. Entregue e teste offline dois arquivos HTML para apresentação ao vivo e reprodução automática.
+```
+
+</details>
 
 
+```sh
+python scripts/build.py examples/story.json --out dist --name rain
+python scripts/build.py examples/flight.json --out dist --name flight
+python scripts/build.py examples/cat.json --out dist --name cat
+python scripts/build.py examples/coffee.json --out dist --name coffee
+python scripts/build.py examples/parallel.json --out dist --name parallel
+```
 
 ## Crie sua animação
 
-**[Baixar a skill · v1.2.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/ppt-step-presentation-v1.2.0.zip)**
+**[Baixar a skill · v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)**
 
 Instale o Python 3.9 ou mais recente. Baixe o ZIP da skill e extraia os arquivos. Faça uma cópia de segurança de qualquer pasta anterior com o mesmo nome. Coloque a pasta extraída em `~/.codex/skills/ppt-step-presentation` e reinicie o Codex.
 
@@ -34,7 +110,7 @@ Use $ppt-step-presentation para explicar a crianças em dois slides animados por
 
 ## Guia de uso
 
-[Notas da versão v1.2.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.2.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
+[Notas da versão v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.3.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
 
 ```sh
 python scripts/build.py examples/story.json --out dist --name rain

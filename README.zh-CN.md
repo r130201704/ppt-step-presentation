@@ -4,7 +4,7 @@
 
 **把讲稿交给 AI，生成两份可离线打开的 HTML。一份由你控制每一步，另一份让听众跟着动画和字幕看完讲解。**
 
-**在线体验**　[现场讲解版 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=zh-CN)　·　[自动放映版 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=zh-CN)　·　[下载技能包 ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/ppt-step-presentation-v1.2.0.zip)
+**在线体验**　[现场讲解版 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=zh-CN)　·　[自动放映版 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=zh-CN)　·　[下载技能包 ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)
 
 [![同一场雨落在两条街上，看看雨水花园怎样留住部分雨水，减轻排水管的负担。](assets/demo.gif)](https://r130201704.github.io/ppt-step-presentation/?lang=zh-CN)
 
@@ -18,13 +18,89 @@
 
 示例共 3 页、10 步、82 秒，无配音。播放器内置 10 种界面语言。制作多语言作品时，请让 AI 在分镜里填好各语言的正文译表。
 
-**下载**　[现场讲解版](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/rain.ppt.html)　·　[自动放映版](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/rain.film.html)　·　[源分镜](examples/story.json)
+**下载**　[现场讲解版](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.ppt.html)　·　[自动放映版](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.film.html)　·　[源分镜](examples/story.json)
+
+## 案例画廊
+
+用提示词改编故事，用原始分镜准确重建演示。
+
+### 一座城市怎样接住一场雨？
+
+[在线体验](https://r130201704.github.io/ppt-step-presentation/?lang=zh-CN&case=rain#gallery)　·　[现场讲解版](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=zh-CN)　·　[自动放映版](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=zh-CN)　·　[源分镜](examples/story.json)
+
+<details>
+<summary>复制改编提示词</summary>
+
+```text
+$ppt-step-presentation 给小学生讲雨水花园怎样缓解积水。同一场雨下，并排展示两条街的径流、暂存、下渗和溢流。说明土壤和雨量会影响结果，水量仅作示意。用全部 10 种语言制作图注、字幕与讲稿，交付并离线测试现场讲解与自动放映两份 HTML。
+```
+
+</details>
+
+### 飞机为什么能飞起来？
+
+[在线体验](https://r130201704.github.io/ppt-step-presentation/?lang=zh-CN&case=flight#gallery)　·　[现场讲解版](https://r130201704.github.io/ppt-step-presentation/examples/flight.ppt.html?lang=zh-CN)　·　[自动放映版](https://r130201704.github.io/ppt-step-presentation/examples/flight.film.html?lang=zh-CN)　·　[源分镜](examples/flight.json)
+
+<details>
+<summary>复制改编提示词</summary>
+
+```text
+$ppt-step-presentation 给中学生讲机翼如何产生升力。用翼型侧视图标出来流、迎角和压力方向。用表面压力合力与气流向下偏转解释同一升力。不要重复相加、假设气流同时汇合或暗示迎角越大越好。用全部 10 种语言制作图注、字幕与讲稿，交付并离线测试现场讲解与自动放映两份 HTML。
+```
+
+</details>
+
+### 神经网络怎样认出猫？
+
+[在线体验](https://r130201704.github.io/ppt-step-presentation/?lang=zh-CN&case=cat#gallery)　·　[现场讲解版](https://r130201704.github.io/ppt-step-presentation/examples/cat.ppt.html?lang=zh-CN)　·　[自动放映版](https://r130201704.github.io/ppt-step-presentation/examples/cat.film.html?lang=zh-CN)　·　[源分镜](examples/cat.json)
+
+<details>
+<summary>复制改编提示词</summary>
+
+```text
+$ppt-step-presentation 给初学者讲神经网络怎样认出猫。放大原创猫图的像素，滑动卷积窗口，展示边缘响应怎样组合成分类线索。标明是原理示意，不虚构准确率或指定神经元的含义。用全部 10 种语言制作图注、字幕与讲稿，交付并离线测试现场讲解与自动放映两份 HTML。
+```
+
+</details>
+
+### 一杯咖啡的全球旅行
+
+[在线体验](https://r130201704.github.io/ppt-step-presentation/?lang=zh-CN&case=coffee#gallery)　·　[现场讲解版](https://r130201704.github.io/ppt-step-presentation/examples/coffee.ppt.html?lang=zh-CN)　·　[自动放映版](https://r130201704.github.io/ppt-step-presentation/examples/coffee.film.html?lang=zh-CN)　·　[源分镜](examples/coffee.json)
+
+<details>
+<summary>复制改编提示词</summary>
+
+```text
+$ppt-step-presentation 给咖啡爱好者讲红果怎样变成杯中咖啡。跟拍同一批豆的采收、去果肉、干燥脱壳、烘焙、研磨与冲煮。在地图上用船连接巴西与葡萄牙，注明示例航线，不编造贸易量或实时船位。用全部 10 种语言制作图注、字幕与讲稿，交付并离线测试现场讲解与自动放映两份 HTML。
+```
+
+</details>
+
+### 从串行到 AI 并行探索
+
+[在线体验](https://r130201704.github.io/ppt-step-presentation/?lang=zh-CN&case=parallel#gallery)　·　[现场讲解版](https://r130201704.github.io/ppt-step-presentation/examples/parallel.ppt.html?lang=zh-CN)　·　[自动放映版](https://r130201704.github.io/ppt-step-presentation/examples/parallel.film.html?lang=zh-CN)　·　[源分镜](examples/parallel.json)
+
+<details>
+<summary>复制改编提示词</summary>
+
+```text
+$ppt-step-presentation 给产品与研发团队讲如何并行探索。用虚构团队在同一时间轴对照 A、B、C 串行与并行。产品将场景和需求放进四象限。工程师逐项定路线与一级步骤，AI 并行试做，工程师逐项验证并演示。双方复审四象限后，一次专注一项重构验证。70% 指本轮探索边界，100% 指交付，均为分工比喻，不承诺效率倍数。用全部 10 种语言制作图注、字幕与讲稿，交付并离线测试现场讲解与自动放映两份 HTML。
+```
+
+</details>
 
 
+```sh
+python scripts/build.py examples/story.json --out dist --name rain
+python scripts/build.py examples/flight.json --out dist --name flight
+python scripts/build.py examples/cat.json --out dist --name cat
+python scripts/build.py examples/coffee.json --out dist --name coffee
+python scripts/build.py examples/parallel.json --out dist --name parallel
+```
 
 ## 制作自己的动画
 
-**[下载技能包 · v1.2.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/ppt-step-presentation-v1.2.0.zip)**
+**[下载技能包 · v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)**
 
 安装 Python 3.9 或更新版本。下载并解压技能 ZIP 包。先备份已有的同名文件夹，再把解压出的技能文件夹放到 `~/.codex/skills/ppt-step-presentation`，重启 Codex。
 
@@ -34,7 +110,7 @@
 
 ## 使用指南
 
-[版本说明 v1.2.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.2.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
+[版本说明 v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.3.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
 
 ```sh
 python scripts/build.py examples/story.json --out dist --name rain

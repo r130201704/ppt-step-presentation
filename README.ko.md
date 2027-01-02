@@ -4,7 +4,7 @@
 
 **발표 원고를 AI에 건네면 오프라인에서 열 수 있는 HTML 파일 두 개가 만들어집니다. 현장에서는 직접 진행하고, 발표 후에는 애니메이션과 자막이 자동으로 재생되는 파일을 공유하세요.**
 
-**온라인 체험**　[발표용 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=ko)　·　[자동 재생 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=ko)　·　[스킬 다운로드 ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/ppt-step-presentation-v1.2.0.zip)
+**온라인 체험**　[발표용 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=ko)　·　[자동 재생 ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=ko)　·　[스킬 다운로드 ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)
 
 [![같은 비가 내리는 두 거리를 비교하며 빗물정원이 물을 잠시 머금어 배수관의 부담을 줄이는 과정을 살펴보세요.](assets/demo.gif)](https://r130201704.github.io/ppt-step-presentation/?lang=ko)
 
@@ -18,13 +18,89 @@
 
 예시는 슬라이드 3장, 총 10단계, 82초 분량이며 음성 해설은 없습니다. 플레이어 메뉴는 10개 언어를 지원합니다. 다국어 작품을 만들 때는 AI에 각 언어의 번역표를 스토리보드에 채워 달라고 요청하세요.
 
-**다운로드**　[발표용](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/rain.ppt.html)　·　[자동 재생](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/rain.film.html)　·　[원본 스토리보드](examples/story.json)
+**다운로드**　[발표용](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.ppt.html)　·　[자동 재생](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.film.html)　·　[원본 스토리보드](examples/story.json)
+
+## 사례 갤러리
+
+프롬프트로 내용을 바꾸거나 원본 스토리보드로 같은 작품을 재현하세요.
+
+### 도시는 내리는 비를 어떻게 받아 낼까요?
+
+[온라인 체험](https://r130201704.github.io/ppt-step-presentation/?lang=ko&case=rain#gallery)　·　[발표용](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=ko)　·　[자동 재생](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=ko)　·　[원본 스토리보드](examples/story.json)
+
+<details>
+<summary>응용 프롬프트 복사</summary>
+
+```text
+$ppt-step-presentation 초등학생에게 빗물정원이 물웅덩이를 줄이는 원리를 설명해 주세요. 같은 비가 내리는 두 거리를 나란히 놓고 유출, 저장, 침투, 넘침을 애니메이션으로 보여 주세요. 물의 양은 예시이며 토양과 강수량에 따라 달라진다고 밝혀 주세요. 그림 속 글자, 자막, 발표 대본을 지원하는 10개 언어로 작성하고 발표용 HTML과 자동 재생용 HTML 두 파일을 오프라인에서 테스트해 전달해 주세요.
+```
+
+</details>
+
+### 비행기는 어떻게 날까?
+
+[온라인 체험](https://r130201704.github.io/ppt-step-presentation/?lang=ko&case=flight#gallery)　·　[발표용](https://r130201704.github.io/ppt-step-presentation/examples/flight.ppt.html?lang=ko)　·　[자동 재생](https://r130201704.github.io/ppt-step-presentation/examples/flight.film.html?lang=ko)　·　[원본 스토리보드](examples/flight.json)
+
+<details>
+<summary>응용 프롬프트 복사</summary>
+
+```text
+$ppt-step-presentation 중학생에게 날개의 양력을 설명해 주세요. 날개 단면에 기류, 받음각, 압력의 방향을 표시하세요. 압력의 합력과 아래로 휘는 기류로 같은 양력을 설명하고 중복 계산, 동일 통과 시간, 받음각이 클수록 좋다는 오해를 피하세요. 그림 속 글자, 자막, 발표 대본을 지원하는 10개 언어로 작성하고 발표용 HTML과 자동 재생용 HTML 두 파일을 오프라인에서 테스트해 전달해 주세요.
+```
+
+</details>
+
+### 신경망은 어떻게 고양이를 알아볼까요?
+
+[온라인 체험](https://r130201704.github.io/ppt-step-presentation/?lang=ko&case=cat#gallery)　·　[발표용](https://r130201704.github.io/ppt-step-presentation/examples/cat.ppt.html?lang=ko)　·　[자동 재생](https://r130201704.github.io/ppt-step-presentation/examples/cat.film.html?lang=ko)　·　[원본 스토리보드](examples/cat.json)
+
+<details>
+<summary>응용 프롬프트 복사</summary>
+
+```text
+$ppt-step-presentation 초보자에게 신경망이 고양이를 알아보는 방법을 설명해 주세요. 직접 그린 고양이의 픽셀을 확대하고 합성곱 창을 움직여 경계 반응이 분류 단서로 모이는 과정을 보여 주세요. 원리 예시임을 밝히고 임의의 정확도나 뉴런의 고정된 의미를 제시하지 마세요. 그림 속 글자, 자막, 발표 대본을 지원하는 10개 언어로 작성하고 발표용 HTML과 자동 재생용 HTML 두 파일을 오프라인에서 테스트해 전달해 주세요.
+```
+
+</details>
+
+### 커피 한 잔의 세계 여행
+
+[온라인 체험](https://r130201704.github.io/ppt-step-presentation/?lang=ko&case=coffee#gallery)　·　[발표용](https://r130201704.github.io/ppt-step-presentation/examples/coffee.ppt.html?lang=ko)　·　[자동 재생](https://r130201704.github.io/ppt-step-presentation/examples/coffee.film.html?lang=ko)　·　[원본 스토리보드](examples/coffee.json)
+
+<details>
+<summary>응용 프롬프트 복사</summary>
+
+```text
+$ppt-step-presentation 커피 애호가에게 빨간 열매가 커피 한 잔이 되는 과정을 보여 주세요. 같은 원두의 수확, 과육 제거, 건조, 탈곡, 로스팅, 분쇄, 추출을 따라가세요. 지도에서 브라질부터 포르투갈까지 배를 움직이고 예시 항로라고 밝히세요. 무역량이나 실시간 위치를 꾸며 내지 마세요. 그림 속 글자, 자막, 발표 대본을 지원하는 10개 언어로 작성하고 발표용 HTML과 자동 재생용 HTML 두 파일을 오프라인에서 테스트해 전달해 주세요.
+```
+
+</details>
+
+### 순차 작업에서 AI 병렬 탐색으로
+
+[온라인 체험](https://r130201704.github.io/ppt-step-presentation/?lang=ko&case=parallel#gallery)　·　[발표용](https://r130201704.github.io/ppt-step-presentation/examples/parallel.ppt.html?lang=ko)　·　[자동 재생](https://r130201704.github.io/ppt-step-presentation/examples/parallel.film.html?lang=ko)　·　[원본 스토리보드](examples/parallel.json)
+
+<details>
+<summary>응용 프롬프트 복사</summary>
+
+```text
+$ppt-step-presentation 제품 개발팀에 가상의 A, B, C 업무를 순차로 진행할 때와 병렬로 탐색할 때를 같은 시간축에 비교해 주세요. 기획자가 상황과 요구 사항을 사분면에 넣고 엔지니어가 방법과 주요 단계를 정하면 AI가 병렬로 시제품을 만듭니다. 엔지니어가 각각 검증하고 시연한 뒤 함께 우선순위를 검토하고 한 번에 한 항목씩 재설계하고 검증합니다. 70%는 탐색 한계, 100%는 인도를 뜻하는 역할 분담의 비유입니다. 효율 수치를 꾸며 내지 마세요. 그림 속 글자, 자막, 발표 대본을 지원하는 10개 언어로 작성하고 발표용 HTML과 자동 재생용 HTML 두 파일을 오프라인에서 테스트해 전달해 주세요.
+```
+
+</details>
 
 
+```sh
+python scripts/build.py examples/story.json --out dist --name rain
+python scripts/build.py examples/flight.json --out dist --name flight
+python scripts/build.py examples/cat.json --out dist --name cat
+python scripts/build.py examples/coffee.json --out dist --name coffee
+python scripts/build.py examples/parallel.json --out dist --name parallel
+```
 
 ## 나만의 애니메이션 만들기
 
-**[스킬 다운로드 · v1.2.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/ppt-step-presentation-v1.2.0.zip)**
+**[스킬 다운로드 · v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)**
 
 Python 3.9 이상을 설치하고 스킬 ZIP 파일을 다운로드해 압축을 풉니다. 같은 이름의 폴더가 있다면 먼저 백업하세요. 압축을 푼 스킬 폴더를 `~/.codex/skills/ppt-step-presentation` 경로에 놓고 Codex를 다시 시작하세요.
 
@@ -34,7 +110,7 @@ $ppt-step-presentation 스킬로 손을 손전등에 가까이 대면 벽에 생
 
 ## 사용 안내
 
-[버전 안내 v1.2.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.2.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
+[버전 안내 v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.3.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
 
 ```sh
 python scripts/build.py examples/story.json --out dist --name rain

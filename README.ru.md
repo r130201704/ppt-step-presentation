@@ -4,7 +4,7 @@
 
 **ИИ создаёт по вашему тексту два HTML-файла, которые работают без интернета. На выступлении вы сами управляете каждым шагом, а затем можете поделиться анимацией с субтитрами и автовоспроизведением.**
 
-**Попробовать онлайн**　[Ручной показ ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=ru)　·　[Автопоказ ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=ru)　·　[Скачать навык ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/ppt-step-presentation-v1.2.0.zip)
+**Попробовать онлайн**　[Ручной показ ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=ru)　·　[Автопоказ ↗](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=ru)　·　[Скачать навык ↓](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)
 
 [![Сравните две улицы под одним ливнем и посмотрите, как дождевой сад задерживает часть воды и снижает нагрузку на водосток.](assets/demo.gif)](https://r130201704.github.io/ppt-step-presentation/?lang=ru)
 
@@ -18,13 +18,89 @@
 
 В примере 3 слайда и 10 шагов. Показ длится 82 секунды, без озвучки. Интерфейс поддерживает 10 языков. При создании новой многоязычной презентации попросите ИИ заполнить таблицы переводов в раскадровке.
 
-**Скачать**　[Ручной показ](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/rain.ppt.html)　·　[Автопоказ](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/rain.film.html)　·　[Исходная раскадровка](examples/story.json)
+**Скачать**　[Ручной показ](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.ppt.html)　·　[Автопоказ](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/rain.film.html)　·　[Исходная раскадровка](examples/story.json)
+
+## Галерея примеров
+
+Адаптируйте сюжет с помощью промпта или в точности повторите показ по исходной раскадровке.
+
+### Как город ловит дождь?
+
+[Попробовать онлайн](https://r130201704.github.io/ppt-step-presentation/?lang=ru&case=rain#gallery)　·　[Ручной показ](https://r130201704.github.io/ppt-step-presentation/examples/rain.ppt.html?lang=ru)　·　[Автопоказ](https://r130201704.github.io/ppt-step-presentation/examples/rain.film.html?lang=ru)　·　[Исходная раскадровка](examples/story.json)
+
+<details>
+<summary>Скопировать промпт для адаптации</summary>
+
+```text
+$ppt-step-presentation Объясни детям, как дождевой сад уменьшает лужи. Сравни две улицы под одним ливнем. Покажи сток, накопление, впитывание и перелив воды. Укажи, что объёмы условны и зависят от почвы и осадков. Переведи подписи, субтитры и заметки на все 10 языков. Подготовь два HTML-файла для ручного и автоматического показа и проверь их без интернета.
+```
+
+</details>
+
+### Почему самолёты летают?
+
+[Попробовать онлайн](https://r130201704.github.io/ppt-step-presentation/?lang=ru&case=flight#gallery)　·　[Ручной показ](https://r130201704.github.io/ppt-step-presentation/examples/flight.ppt.html?lang=ru)　·　[Автопоказ](https://r130201704.github.io/ppt-step-presentation/examples/flight.film.html?lang=ru)　·　[Исходная раскадровка](examples/flight.json)
+
+<details>
+<summary>Скопировать промпт для адаптации</summary>
+
+```text
+$ppt-step-presentation Объясни подросткам подъёмную силу крыла. На профиле покажи поток воздуха, угол атаки и силы давления. Объясни одну и ту же подъёмную силу через давление и отклонение потока вниз. Не складывай эти эффекты, не предполагай равного времени обтекания и не утверждай, что рост угла всегда полезен. Переведи подписи, субтитры и заметки на все 10 языков. Подготовь два HTML-файла для ручного и автоматического показа и проверь их без интернета.
+```
+
+</details>
+
+### Как нейросеть узнаёт кошку?
+
+[Попробовать онлайн](https://r130201704.github.io/ppt-step-presentation/?lang=ru&case=cat#gallery)　·　[Ручной показ](https://r130201704.github.io/ppt-step-presentation/examples/cat.ppt.html?lang=ru)　·　[Автопоказ](https://r130201704.github.io/ppt-step-presentation/examples/cat.film.html?lang=ru)　·　[Исходная раскадровка](examples/cat.json)
+
+<details>
+<summary>Скопировать промпт для адаптации</summary>
+
+```text
+$ppt-step-presentation Покажи новичкам, как нейросеть распознаёт кошку. Увеличь пиксели собственного рисунка, перемещай окно свёртки и объедини отклики на границы в признаки для классификации. Обозначь условность схемы, не выдумывай точность и фиксированные значения нейронов. Переведи подписи, субтитры и заметки на все 10 языков. Подготовь два HTML-файла для ручного и автоматического показа и проверь их без интернета.
+```
+
+</details>
+
+### Кругосветное путешествие чашки кофе
+
+[Попробовать онлайн](https://r130201704.github.io/ppt-step-presentation/?lang=ru&case=coffee#gallery)　·　[Ручной показ](https://r130201704.github.io/ppt-step-presentation/examples/coffee.ppt.html?lang=ru)　·　[Автопоказ](https://r130201704.github.io/ppt-step-presentation/examples/coffee.film.html?lang=ru)　·　[Исходная раскадровка](examples/coffee.json)
+
+<details>
+<summary>Скопировать промпт для адаптации</summary>
+
+```text
+$ppt-step-presentation Покажи любителям кофе путь ягоды до чашки. Проследи за одной партией от сбора через удаление мякоти, сушку, шелушение, обжарку и помол до заваривания. На карте проведи корабль из Бразилии в Португалию по условному маршруту без выдуманных торговых данных или отслеживания в реальном времени. Переведи подписи, субтитры и заметки на все 10 языков. Подготовь два HTML-файла для ручного и автоматического показа и проверь их без интернета.
+```
+
+</details>
+
+### От очереди к параллельным пробам с ИИ
+
+[Попробовать онлайн](https://r130201704.github.io/ppt-step-presentation/?lang=ru&case=parallel#gallery)　·　[Ручной показ](https://r130201704.github.io/ppt-step-presentation/examples/parallel.ppt.html?lang=ru)　·　[Автопоказ](https://r130201704.github.io/ppt-step-presentation/examples/parallel.film.html?lang=ru)　·　[Исходная раскадровка](examples/parallel.json)
+
+<details>
+<summary>Скопировать промпт для адаптации</summary>
+
+```text
+$ppt-step-presentation Покажи команде продукта на единой шкале времени последовательную и параллельную работу над A, B и C на вымышленном примере. Менеджер распределяет сценарии и требования по четырём квадрантам. Инженеры выбирают методы и основные шаги. ИИ параллельно создаёт прототипы, инженеры проверяют и показывают каждый из них. Вместе уточните приоритеты, затем перерабатывайте и проверяйте по одному решению. 70% и 100% обозначают границу поиска и поставку как метафоры. Не обещай ускорения. Переведи подписи, субтитры и заметки на все 10 языков. Подготовь два HTML-файла для ручного и автоматического показа и проверь их без интернета.
+```
+
+</details>
 
 
+```sh
+python scripts/build.py examples/story.json --out dist --name rain
+python scripts/build.py examples/flight.json --out dist --name flight
+python scripts/build.py examples/cat.json --out dist --name cat
+python scripts/build.py examples/coffee.json --out dist --name coffee
+python scripts/build.py examples/parallel.json --out dist --name parallel
+```
 
 ## Создайте свою анимацию
 
-**[Скачать навык · v1.2.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.2.0/ppt-step-presentation-v1.2.0.zip)**
+**[Скачать навык · v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/download/v1.3.0/ppt-step-presentation-v1.3.0.zip)**
 
 Установите Python 3.9 или новее. Скачайте и распакуйте ZIP-архив навыка. Если папка с таким именем уже есть, сначала сделайте резервную копию. Поместите распакованную папку навыка по пути `~/.codex/skills/ppt-step-presentation` и перезапустите Codex.
 
@@ -34,7 +110,7 @@
 
 ## Руководство
 
-[Описание версии v1.2.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.2.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
+[Описание версии v1.3.0](https://github.com/r130201704/ppt-step-presentation/releases/tag/v1.3.0)　·　[SKILL.md](SKILL.md)　·　[storyboard.md](references/storyboard.md)　·　[release-checks.md](references/release-checks.md)
 
 ```sh
 python scripts/build.py examples/story.json --out dist --name rain
