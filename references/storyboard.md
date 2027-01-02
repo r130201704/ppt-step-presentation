@@ -1,6 +1,6 @@
 # 分镜格式
 
-一份 UTF-8 JSON 驱动两种播放方式。以下内容保存为 `story.json` 即可试跑。画布为 1280 × 480，背景色为 `#0b2424`。第一层固定河岸，第二步让叶子沿水面运动。箭头和文字给出终点，使用者拖动时间轴时可以回看过程。
+一份 UTF-8 JSON 驱动两种播放方式。以下内容保存为 `story.json` 即可试跑。画布为 1280 × 480，默认画布底色为 `#0b2424`。第一层固定河岸，第二步让叶子沿水面运动。箭头和文字给出终点，使用者拖动时间轴时可以回看过程。
 
 ```json
 {
@@ -85,11 +85,45 @@ python -X utf8 scripts/build.py work/story.json --out dist --name flow
 - 播放器提供十种界面语言。切换时，已有译表的内容同步更新，页、步和播放进度保留。没有对应译表时，控件仍可切换，正文保留原文，并显示内容语言。打开文件时依次采用有效的 `?lang=` 参数、浏览器为同名作品记住的选择、浏览器偏好中有正文的语言、原文语言。
 - 字幕按步骤显示，各语言共用时间轴。缺省 `notes` 时，讲稿面板显示当前字幕。每步最多嵌入一段共用的 PCM WAV，切换语言不会翻译、生成或切换旁白。无音频时按 `seconds` 计时。需要不同语言的配音时，分别替换录音并重新构建、复核时长。
 
+## 从工作台构建示例
+
+在浏览器打开技能根目录的 `index.html#studio`。用 `index.html?lang=en&layout=compare&theme=paper#studio` 可查看英文界面的并排比较模板和纸刊讲义风格。工作台用题目与听众生成提示词。下载的 JSON 是包含所选 `theme` 的十语示例，仍保留原案例的文字和画面。
+
+| 叙事模板 | 原始分镜 | 改编时要保留的关系 |
+|---|---|---|
+| `compare` 并排比较 | [雨水花园](../examples/story.json) | 同一场雨，两条街的径流如何变化 |
+| `explain` 分步讲解 | [认猫](../examples/cat.json) | 局部像素怎样逐步提供分类线索 |
+| `journey` 流程旅程 | [咖啡之旅](../examples/coffee.json) | 同一批咖啡豆在各站的形态变化 |
+
+[案例画廊](../index.html#gallery)还提供[机翼升力](../examples/flight.json)和[并行探索](../examples/parallel.json)。`layout` 用于工作台选模板。叙事写在分镜的页面、步骤和图层中，JSON 顶层不添加 `layout`。
+
+将下载文件另存为 `work/sample.json`，在技能根目录用 Python 3.9 或更高版本运行第一条命令。第二条命令用同一份源稿另建技术蓝图版。
+
+```sh
+python scripts/build.py work/sample.json --out dist/sample --name sample
+python scripts/build.py work/sample.json --out dist/blueprint --name sample --theme blueprint
+```
+
+每个输出目录都应有 `sample.ppt.html` 和 `sample.film.html`，各自可以离线打开。要制作新内容，将工作台提示词粘贴到已安装此技能的 Codex，让 AI 重做图层、字幕、讲稿和全部译文，保存新分镜，再构建并检查两份成品。
+
+### 视觉主题与优先级
+
+顶层可写 `"theme": "paper"`，与 `title`、`pages` 同级。可选值为 `stage` 现场投影、`paper` 纸刊讲义、`blueprint` 技术蓝图。旧分镜无须添加此字段。
+
+打开播放器时，按以下顺序采用第一个有效设置。
+
+1. 播放器地址的 `theme` 查询参数，例如 `sample.film.html?lang=en&theme=stage#film-1-1`。
+2. 构建命令的 `--theme` 覆盖值。只改变这次构建的两个文件，源 JSON 保持不变。
+3. 分镜顶层的 `theme`。
+4. 默认值 `stage`。
+
+非法的分镜主题或命令行参数会导致构建失败。地址中的非法主题会被忽略。打开后可以在播放器内切换风格，当前页、步骤、语言、播放状态和时间进度保持不变。主题选择不持久化，重新打开时按上述顺序确定初始风格。
+
 ## 字段与计时
 
 | 对象 | 必填 | 可选 |
 |---|---|---|
-| 顶层 | `title`、`pages` | `subtitle`、`locale`、`translations` |
+| 顶层 | `title`、`pages` | `subtitle`、`locale`、`translations`、`theme` |
 | 每页 | `title`、`steps`、`layers` | `chapter` |
 | 每步 | 按钮短语 `label`、完整字幕 `caption` | `notes`、`seconds`（默认 6）、`audio` |
 | 每层 | `from`、`alt`、`svg` 或 `src` 二选一 | `to`、`enter`、`delay`、`duration`、`motion`，图片另可用 `x y width height` |
